@@ -49,12 +49,13 @@ export async function GET() {
       }
     );
   } catch (error) {
+    console.error("Health endpoint failed:", error);
     return Response.json(
       {
         ok: false,
         service: "unhealthy",
         database: "unreachable",
-        error: error instanceof Error ? error.message : "Health check failed",
+        error: "Health check failed.",
       },
       {
         status: 503,
