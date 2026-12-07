@@ -43,7 +43,12 @@ type CanonicalMatch = {
   score: string | null;
   surface: string | null;
   venue: string | null;
-  raw_json: WtaMatch;
+  canonical_role: string | null;
+  match_date: string | null;
+  tournament_start: string | null;
+  tournament_end: string | null;
+  raw_match_timestamp: string | null;
+  raw_opponent_name: string | null;
   updated_at: string;
 };
 
@@ -99,11 +104,7 @@ function rawValue(raw: WtaMatch, ...keys: string[]) {
 
 function opponentName(match: CanonicalMatch) {
   if (match.opponent_name?.trim()) return match.opponent_name.trim();
-  const raw = match.raw_json;
-  if (raw.opponent && typeof raw.opponent === "object") {
-    const name = (raw.opponent as Record<string, unknown>).fullName;
-    if (typeof name === "string" && name.trim()) return name.trim();
-  }
+  if (match.raw_opponent_name?.trim()) return match.raw_opponent_name.trim();
   return "Opponent";
 }
 
@@ -120,7 +121,7 @@ function orientedScore(value: string | null, ealaWon: boolean | null) {
 }
 
 function matchTimestamp(match: CanonicalMatch) {
-  for (const value of [match.played_at, match.scheduled_at, match.raw_json.MatchTimeStamp, match.raw_json.matchDate]) {
+  for (const value of [match.played_at, match.scheduled_at, match.raw_match_timestamp]) {
     if (typeof value !== "string" || !value) continue;
     const parsed = Date.parse(value);
     if (!Number.isNaN(parsed)) return parsed;
@@ -133,19 +134,19 @@ function newestFirst(matches: CanonicalMatch[]) {
 }
 
 function uiMatch(match: CanonicalMatch): WtaMatch {
-  const raw = { ...match.raw_json };
+  const timestamp = match.played_at ?? match.scheduled_at ?? match.match_date ?? match.raw_match_timestamp;
+  const opponent = match.opponent_name ?? match.raw_opponent_name;
   return {
-    ...raw,
-    TournamentName: match.tournament_name ?? raw.TournamentName,
-    round_name: match.round_name ?? raw.round_name,
+    TournamentName: match.tournament_name,
+    round_name: match.round_name,
     eala_won: match.eala_won,
-    scores: match.score ?? raw.scores,
+    scores: match.score,
     match_start: match.played_at ?? match.scheduled_at,
-    match_date: match.played_at ?? match.scheduled_at,
-    MatchTimeStamp: match.played_at ?? match.scheduled_at ?? raw.MatchTimeStamp,
-    opponent: raw.opponent ?? (match.opponent_name ? { fullName: match.opponent_name } : undefined),
-    Surface: match.surface ?? raw.Surface,
-    city: match.venue ?? raw.city,
+    match_date: match.match_date ?? timestamp,
+    MatchTimeStamp: timestamp,
+    opponent: opponent ? { fullName: opponent } : undefined,
+    Surface: match.surface,
+    city: match.venue,
   };
 }
 
@@ -234,7 +235,7 @@ export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {
 
   const [matches, rankings] = await Promise.all([
     fetchTable<CanonicalMatch>(
-      `eala_canonical_matches?player_id=eq.${EALA_ID}&select=source,source_match_id,canonical_key,category,state,tournament_name,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,raw_json,updated_at&limit=1000`
+      `eala_canonical_matches?player_id=eq.${EALA_ID}&select=source,source_match_id,canonical_key,category,state,tournament_name,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,canonical_role,match_date,tournament_start,tournament_end,raw_match_timestamp,raw_opponent_name,updated_at&limit=1000`
     ),
     fetchTable<Ranking>(
       `eala_rankings?player_id=eq.${EALA_ID}&select=ranking_type,ranking&order=ranking_date.desc&limit=20`
@@ -248,10 +249,10 @@ export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {
   const careerSingles = records(matches, "singles");
   const careerDoubles = records(matches, "doubles");
   const canonicalNext = matches
-    .filter(m => m.raw_json?.canonical_role === "next_fixture" && m.state !== "completed" && m.state !== "cancelled")
+    .filter(m => m.canonical_role === "next_fixture" && m.state !== "completed" && m.state !== "cancelled")
     .sort((a,b) => {
-      const aTime = Date.parse(a.scheduled_at ?? String(a.raw_json.match_date ?? a.raw_json.tournament_start ?? ""));
-      const bTime = Date.parse(b.scheduled_at ?? String(b.raw_json.match_date ?? b.raw_json.tournament_start ?? ""));
+      const aTime = Date.parse(a.scheduled_at ?? a.match_date ?? a.tournament_start ?? a.raw_match_timestamp ?? "");
+      const bTime = Date.parse(b.scheduled_at ?? b.match_date ?? b.tournament_start ?? b.raw_match_timestamp ?? "");
       return (Number.isFinite(aTime) ? aTime : Number.MAX_SAFE_INTEGER) -
         (Number.isFinite(bTime) ? bTime : Number.MAX_SAFE_INTEGER);
     })[0] ?? null;
@@ -259,12 +260,12 @@ export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {
     tournament: canonicalNext.tournament_name ?? "Upcoming tournament",
     round_name: canonicalNext.round_name,
     opponent: canonicalNext.opponent_name,
-    match_date: typeof canonicalNext.raw_json.match_date === "string" ? canonicalNext.raw_json.match_date : null,
+    match_date: canonicalNext.match_date ?? canonicalNext.raw_match_timestamp,
     match_start: canonicalNext.scheduled_at,
     surface: canonicalNext.surface,
     venue: canonicalNext.venue,
-    tournament_start: typeof canonicalNext.raw_json.tournament_start === "string" ? canonicalNext.raw_json.tournament_start : null,
-    tournament_end: typeof canonicalNext.raw_json.tournament_end === "string" ? canonicalNext.raw_json.tournament_end : null,
+    tournament_start: canonicalNext.tournament_start,
+    tournament_end: canonicalNext.tournament_end,
   } : null;
   const next = candidateNext && isCurrentNextMatch(candidateNext) ? candidateNext : null;
 

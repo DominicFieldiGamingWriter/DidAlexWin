@@ -21,7 +21,7 @@ type Match = {
   eala_won: boolean | null;
   score: string | null;
   updated_at: string;
-  raw_json: Record<string, unknown> | null;
+  canonical_role: string | null;
 };
 
 async function fetchLastStatsUpdate(): Promise<string | null> {
@@ -42,7 +42,7 @@ async function fetchLastStatsUpdate(): Promise<string | null> {
 async function fetchMatches(): Promise<Match[]> {
   const params = new URLSearchParams({
     player_id: "eq." + EALA_ID,
-    select: "source,source_match_id,category,state,tournament_name,round_name,scheduled_at,played_at,opponent_name,eala_won,score,updated_at,raw_json",
+    select: "source,source_match_id,category,state,tournament_name,round_name,scheduled_at,played_at,opponent_name,eala_won,score,updated_at,canonical_role",
     limit: "1000"
   });
   const response = await fetch(SUPABASE_URL + "/rest/v1/eala_canonical_matches?" + params.toString(), {
@@ -67,7 +67,7 @@ function compactMatch(match: Match | null) {
     opponent: match.opponent_name,
     ealaWon: match.eala_won,
     score: match.score,
-    canonicalRole: match.raw_json?.canonical_role ?? null,
+    canonicalRole: match.canonical_role,
     updatedAt: match.updated_at
   };
 }
@@ -93,7 +93,7 @@ export async function GET() {
       });
     const canonicalDataUpdatedAt = matches.reduce<string | null>((latest, match) =>
       !latest || match.updated_at > latest ? match.updated_at : latest, null);
-    const nextFixture = pending.find(match => match.raw_json?.canonical_role === "next_fixture") ?? null;
+    const nextFixture = pending.find(match => match.canonical_role === "next_fixture") ?? null;
     const eventCandidate = pending[0] ?? null;
     const latestMatch = completedSingles[0] ?? null;
 
