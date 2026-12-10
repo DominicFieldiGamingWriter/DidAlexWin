@@ -286,8 +286,9 @@ export default async function Home() {
 
       <section className="season-update" aria-label="Season update">
         <span className="season-update-label">SEASON UPDATE</span>
-        <p>Alex&apos;s 2026 competitive season ended with the Hong Kong Open final on 8 November, where she lost to Claire Liu.</p>
-        <p>Her next match is an exhibition against <strong>Janice Tjen</strong> in Bulacan (8 December) before the new tennis season begins in January.</p>
+        <p>Alex Eala&apos;s 2026 competitive season ended with the Hong Kong Open final on 8 November, where she lost to Claire Liu.</p>
+        <p>On December 8, 2026, Alex defeated Janice Tjen 6–3, 7–6, 3–6 in an exhibition match at the Philippine Arena in Bulacan. The event, called &quot;Alex Eala Live: Game. Set. Celebrate&quot; drew a crowd of 31,128 spectators.</p>
+        <p>The new tennis season begins in January. Stay tuned to see who Alex will play next.</p>
       </section>
 
       <section className="result-section">
