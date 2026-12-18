@@ -1594,3 +1594,81 @@ footer {
     line-height: 1.55;
   }
 }
+
+
+/* Site footer: Facebook link and responsible-betting information. */
+.site-footer {
+  margin-top: 30px;
+  padding: 20px 22px;
+  border: 1px solid #dfe4ea;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #111a29;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.site-footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.site-footer-facebook {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #111a29;
+  font-size: 14px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.site-footer-facebook:hover,
+.site-footer-facebook:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer-facebook:focus-visible {
+  outline: 3px solid rgba(0, 57, 166, .2);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.site-footer-facebook-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.site-footer-responsible,
+.site-footer-copyright {
+  margin: 0;
+  text-align: left;
+}
+
+.site-footer-responsible {
+  color: #52647d;
+  font-size: 12px;
+}
+
+.site-footer-copyright {
+  color: #8995a7;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    margin-top: 24px;
+    padding: 17px 16px;
+  }
+
+  .site-footer-responsible,
+  .site-footer-copyright {
+    max-width: 100%;
+  }
+}

@@ -6,6 +6,8 @@ import type { UpcomingOdds } from "../lib/odds";
 type NextMatch = { tournament: string; opponent: string; matchTime: string | null } | null;
 type Props = { nextMatch: NextMatch };
 
+const ODDS_AFFILIATE_URL = "https://bw-prm.com/generic-sport/?p=%2Fregistration%2F&id=3trp";
+
 function displayPersonName(value: string) {
   if (!value.trim()) return "Opponent";
   return value.trim().replace(/\s+/g, " ").split(" ").map(part => {
@@ -34,20 +36,20 @@ export default function OddsWidget({ nextMatch }: Props) {
       <div className="section-heading-row"><h2 className="section-heading">NEXT MATCH ODDS</h2></div>
       <div className="next-match-odds-card">
         {odds.matchWinner && <div className="upcoming-odds">
-          <a className="odds-section-link" href="https://bet88.ph?ref=didalexwin" target="_blank" rel="noopener noreferrer">MATCH WINNER ODDS</a>
+          <a className="odds-section-link" href="ODDS_AFFILIATE_URL" target="_blank" rel="noopener noreferrer">MATCH WINNER ODDS</a>
           <div className="upcoming-odds-values">
-            <a className="odds-row" href="https://bet88.ph?ref=didalexwin" target="_blank" rel="noopener noreferrer"><span className="odds-player">Alex Eala</span><strong className="odds-price">{odds.matchWinner.eala}</strong></a>
-            <a className="odds-row" href="https://bet88.ph?ref=didalexwin" target="_blank" rel="noopener noreferrer"><span className="odds-player">{displayPersonName(odds.matchWinner.opponentName)}</span><strong className="odds-price">{odds.matchWinner.opponent}</strong></a>
+            <a className="odds-row" href="ODDS_AFFILIATE_URL" target="_blank" rel="noopener noreferrer"><span className="odds-player">Alex Eala</span><strong className="odds-price">{odds.matchWinner.eala}</strong></a>
+            <a className="odds-row" href="ODDS_AFFILIATE_URL" target="_blank" rel="noopener noreferrer"><span className="odds-player">{displayPersonName(odds.matchWinner.opponentName)}</span><strong className="odds-price">{odds.matchWinner.opponent}</strong></a>
           </div>
         </div>}
         {odds.spread && <div className="upcoming-odds">
-          <a className="odds-section-link" href="https://bet88.ph?ref=didalexwin" target="_blank" rel="noopener noreferrer">HANDICAP SPREAD ODDS</a>
+          <a className="odds-section-link" href="ODDS_AFFILIATE_URL" target="_blank" rel="noopener noreferrer">HANDICAP SPREAD ODDS</a>
           <div className="upcoming-odds-values">
-            <a className="odds-row" href="https://bet88.ph?ref=didalexwin" target="_blank" rel="noopener noreferrer"><span className="odds-player">Alex Eala <span className="odds-spread">({odds.spread.ealaPoint > 0 ? "+" : ""}{odds.spread.ealaPoint})</span></span><strong className="odds-price">{odds.spread.eala}</strong></a>
-            <a className="odds-row" href="https://bet88.ph?ref=didalexwin" target="_blank" rel="noopener noreferrer"><span className="odds-player">{displayPersonName(odds.spread.opponentName)} <span className="odds-spread">({odds.spread.opponentPoint > 0 ? "+" : ""}{odds.spread.opponentPoint})</span></span><strong className="odds-price">{odds.spread.opponent}</strong></a>
+            <a className="odds-row" href="ODDS_AFFILIATE_URL" target="_blank" rel="noopener noreferrer"><span className="odds-player">Alex Eala <span className="odds-spread">({odds.spread.ealaPoint > 0 ? "+" : ""}{odds.spread.ealaPoint})</span></span><strong className="odds-price">{odds.spread.eala}</strong></a>
+            <a className="odds-row" href="ODDS_AFFILIATE_URL" target="_blank" rel="noopener noreferrer"><span className="odds-player">{displayPersonName(odds.spread.opponentName)} <span className="odds-spread">({odds.spread.opponentPoint > 0 ? "+" : ""}{odds.spread.opponentPoint})</span></span><strong className="odds-price">{odds.spread.opponent}</strong></a>
           </div>
         </div>}
-        <div className="upcoming-bet-line"><a href="https://bet88.ph?ref=didalexwin" target="_blank" rel="noopener noreferrer">Click here to bet.</a><span> Odds can change. Gamble responsibly. 21+ only</span></div>
+        <div className="upcoming-bet-line"><a href="ODDS_AFFILIATE_URL" target="_blank" rel="noopener noreferrer">Click here to bet.</a><span> Odds can change. Gamble responsibly. 21+ only</span></div>
       </div>
     </section>
   );
