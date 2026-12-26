@@ -75,7 +75,7 @@ function completed(m: Row) {
     .map(text).join(" ").toLowerCase();
   const explicitAdministrativeResult =
     /walk[\s-]?over|\bw\s*\/?\s*o\b|retir(?:e|ed|ement)|default(?:ed)?|disqualif(?:ied|ication)/i.test(resultText) ||
-    reasonCode === "R" ||
+    ["R", "WO", "W/O", "WALKOVER"].includes(reasonCode) ||
     (reasonCode === "D" && text(m.status).toLowerCase() === "completed");
   return (text(m.scores).trim() !== "" || explicitAdministrativeResult) &&
     num(m.winner)!==null && text(m.player_2)!=="BYE";
@@ -1193,9 +1193,14 @@ async function refreshCanonicalMatches() {
           when coalesce(m.raw_json->>'source_match_key',m.custom_id) like 'W.DOUBLES-----------.%' then 'doubles'
           else m.category
         end as category,
-        case when m.eala_won is not null then 'completed'
-             when m.match_start is not null then 'scheduled'
-             else 'event_only' end as state,
+        case
+          -- A populated winner field can also appear on draw/schedule rows.
+          -- Only rows that the ingestion layer has actually marked completed
+          -- are eligible to become canonical match results.
+          when m.status='completed' and m.eala_won is not null then 'completed'
+          when m.status='scheduled' or m.match_start is not null then 'scheduled'
+          else 'event_only'
+        end as state,
         m.tournament_name,m.tournament_id,
         case when m.raw_json->>'TournamentLevel'='GS' or m.raw_json->>'TournamentType'='GS' then 'Grand Slam' else null end as tournament_level,
         coalesce(
@@ -1204,7 +1209,9 @@ async function refreshCanonicalMatches() {
           extract(year from coalesce(m.match_start,m.match_date::timestamptz))::integer
         ) as season_year,
         m.round_name,m.match_start as scheduled_at,
-        case when m.eala_won is not null then coalesce(m.match_start,m.match_date::timestamptz) end as played_at,
+        case when m.status='completed' and m.eala_won is not null
+          then coalesce(m.match_start,m.match_date::timestamptz)
+        end as played_at,
         case
           when coalesce(m.raw_json->>'source_match_key',m.custom_id) like 'W.SINGLES-----------.%'
             or coalesce(m.raw_json->>'source_match_key',m.custom_id) like 'W.DOUBLES-----------.%'
