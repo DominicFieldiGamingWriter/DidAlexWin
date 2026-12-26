@@ -69,7 +69,17 @@ function seasonYear(m: Row) {
   })();
 }
 function tournamentName(m: Row) { const t=tournament(m); return text(m.TournamentName)||text(m.tournamentName)||text(t.name)||text(t.title)||"Unknown tournament"; }
-function completed(m: Row) { return text(m.scores).trim() !== "" && num(m.winner)!==null && text(m.player_2)!=="BYE"; }
+function completed(m: Row) {
+  const reasonCode = text(m.reason_code).trim().toUpperCase();
+  const resultText = [m.status,m.reason,m.reason_text,m.result,m.result_status,m.scores]
+    .map(text).join(" ").toLowerCase();
+  const explicitAdministrativeResult =
+    /walk[\\s-]?over|\\bw\\s*\\/?\\s*o\\b|retir(?:e|ed|ement)|default(?:ed)?|disqualif(?:ied|ication)/i.test(resultText) ||
+    reasonCode === "R" ||
+    (reasonCode === "D" && text(m.status).toLowerCase() === "completed");
+  return (text(m.scores).trim() !== "" || explicitAdministrativeResult) &&
+    num(m.winner)!==null && text(m.player_2)!=="BYE";
+}
 function won(m: Row): boolean|null { const w=num(m.winner); if(w===null)return null; if(w===1)return text(m.player_1)===String(EALA_ID); if(w===2)return text(m.player_2)===String(EALA_ID); return null; }
 function opponent(m: Row) {
   const o=m.opponent;
@@ -1378,11 +1388,66 @@ async function retryPendingRevalidations() {
   }
 }
 
+async function publishAlexFacebookMatches() {
+  try {
+    const secretRows = await q(
+      "select decrypted_secret from vault.decrypted_secrets where name=$1 limit 1",
+      ["alex_facebook_publish_secret"]
+    );
+    const secret = text(secretRows[0]?.decrypted_secret);
+    if (!secret) return { ok: false, disabled: true, reason: "publisher_secret_not_configured" };
+
+    // Send the canonical ledger, not the raw provider feed. This includes
+    // previously published matches so a changed score/winner can update its
+    // existing Facebook post rather than creating a duplicate.
+    const matches = await q(
+      `select canonical_key,category,state,tournament_name,round_name,played_at,scheduled_at,
+              opponent_name,eala_won,score,
+              raw_json->>'reason_code' as reason_code,
+              raw_json->>'reason' as reason,
+              raw_json->>'status' as raw_status,
+              raw_json->>'result' as raw_result
+       from public.eala_canonical_matches
+       where player_id=$1
+       order by coalesce(played_at,scheduled_at) desc nulls last`,
+      [EALA_ID]
+    );
+
+    const response = await fetch("https://www.didhamzaplay.com/api/facebook/alex/publish", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + secret,
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({ matches }),
+      signal: AbortSignal.timeout(30000)
+    });
+    const responseText = await response.text();
+    let result: Row = {};
+    try {
+      const parsed = JSON.parse(responseText);
+      if (parsed && typeof parsed === "object") result = parsed as Row;
+    } catch {
+      result = {};
+    }
+    if (!response.ok) {
+      throw new Error("Facebook publisher returned HTTP " + response.status + ": " + responseText.slice(0, 300));
+    }
+    return result;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error("ALEX_FACEBOOK_PUBLISH_SYNC_FAILED:", message);
+    return { ok: false, error: message.slice(0, 500) };
+  }
+}
+
 async function sync(force=false){
   const previousRevalidationRetries = await retryPendingRevalidations();
   const schedule = await syncSchedule();
   if(force) schedule.due=true;
   if (!schedule.due) {
+    const facebookPublishing = await publishAlexFacebookMatches();
     return {
       ok: true,
       skipped: true,
@@ -1390,7 +1455,8 @@ async function sync(force=false){
       mode: schedule.mode,
       intervalMinutes: schedule.intervalMinutes,
       lastSync: schedule.lastSync,
-      cacheInvalidationRetries: previousRevalidationRetries
+      cacheInvalidationRetries: previousRevalidationRetries,
+      facebookPublishing
     };
   }
 
@@ -1586,7 +1652,8 @@ const nextMatchExists=(await q("select 1 from public.eala_next_match where playe
     const dashboardChanged = beforeDashboardFingerprint !== afterDashboardFingerprint;
     await q("update public.eala_sync_runs set finished_at=now(),success=true,matches_singles=$1,matches_doubles=$2,rankings_updated=$3,next_match_found=$4,revalidation_pending=$5 where id=$6",[sc,dc,rc,nextMatchExists,dashboardChanged,runId]);
     const cacheInvalidation = dashboardChanged ? await retryPendingRevalidations() : { pending: 0, delivered: 0, failed: 0 };
-    return {ok:true,singles:sc+drawResults.singles,doubles:dc+drawResults.doubles,drawResults,nextMatch:nextMatchExists,dashboardChanged,cacheInvalidation};
+    const facebookPublishing = await publishAlexFacebookMatches();
+    return {ok:true,singles:sc+drawResults.singles,doubles:dc+drawResults.doubles,drawResults,nextMatch:nextMatchExists,dashboardChanged,cacheInvalidation,facebookPublishing};
   }catch(e){
     if(runId!==null)await q("update public.eala_sync_runs set finished_at=now(),success=false,error_message=$1 where id=$2",[e instanceof Error?e.message:String(e),runId]);
     throw e;
