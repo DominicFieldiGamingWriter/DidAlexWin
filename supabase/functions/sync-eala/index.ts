@@ -74,7 +74,7 @@ function completed(m: Row) {
   const resultText = [m.status,m.reason,m.reason_text,m.result,m.result_status,m.scores]
     .map(text).join(" ").toLowerCase();
   const explicitAdministrativeResult =
-    /walk[\\s-]?over|\\bw\\s*\\/?\\s*o\\b|retir(?:e|ed|ement)|default(?:ed)?|disqualif(?:ied|ication)/i.test(resultText) ||
+    /walk[\s-]?over|\bw\s*\/?\s*o\b|retir(?:e|ed|ement)|default(?:ed)?|disqualif(?:ied|ication)/i.test(resultText) ||
     reasonCode === "R" ||
     (reasonCode === "D" && text(m.status).toLowerCase() === "completed");
   return (text(m.scores).trim() !== "" || explicitAdministrativeResult) &&
