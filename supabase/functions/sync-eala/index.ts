@@ -6,10 +6,13 @@ const MATCH_PAGE_SIZE = 100;
 const MAX_MATCH_PAGES = 100;
 const MATCH_BATCH_SIZE = 100;
 const WTA = "https://api.wtatennis.com/tennis";
-const EXHIBITION_OR_UNOFFICIAL = /(exhibition|world tennis league|\bwtl\b|six kings|ultimate tennis showdown|\buts\b|hopman|kooyong|charity|invitational|showdown|game\.\s*set\.\s*celebrate|philippine arena|the six|asian games|sea games|southeast asian games)/i;
+const EXHIBITION_EVENT = /(exhibition|world tennis league|\bwtl\b|six kings|ultimate tennis showdown|\buts\b|hopman|kooyong|charity|game\.\s*set\.\s*celebrate|philippine arena|the six)/i;
+const OFFICIAL_NATIONAL_TEAM = /(asian games|sea games|southeast asian games|olympic|united cup|billie jean king cup|fed cup)/i;
 
 function isOfficialMatchName(name: unknown) {
-  return !EXHIBITION_OR_UNOFFICIAL.test(String(name ?? ""));
+  const text = String(name ?? "");
+  if (OFFICIAL_NATIONAL_TEAM.test(text)) return true;
+  return !EXHIBITION_EVENT.test(text);
 }
 const db = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false, ssl: "require", types: { json: { to: 114, from: [114, 3802], serialize: (value: unknown) => value, parse: (value: string) => JSON.parse(value) } } });
 const q = (text: string, params: unknown[] = []) => db.unsafe(text, params);
@@ -463,8 +466,6 @@ function asianExplicitWinner(value:unknown,ealaIsHome:boolean):boolean|null {
 }
 
 async function upsertAsianCompletedResult(match:Row, scheduleRows:Row[], resultPayload:unknown, sourceKey="") {
-  // Asian Games is outside the official WTA/ITF/Grand Slam/BJK Cup/Olympic/United Cup set.
-  return false;
   const info=match.Info&&typeof match.Info==="object"?match.Info as Row:{};
   const key=sourceKey||asianRowKey(match);
   if(!key)return false;
@@ -592,7 +593,6 @@ function asianEntryIsEala(entry:Row):boolean {
 }
 
 async function syncAsianGamesCandidate():Promise<NextMatchCandidate|null>{
-  return null;
   try{
     const existingRows=await q("select raw_json from public.eala_next_match where player_id=$1 limit 1",[EALA_ID]);
     const existingRaw=existingRows[0]?.raw_json&&typeof existingRows[0].raw_json==="object"?existingRows[0].raw_json as Row:{};
@@ -1155,9 +1155,9 @@ async function refreshCanonicalMatches() {
        and (
          tournament_name ~* $2
          or coalesce(raw_json->>'TournamentName','') ~* $2
-         or coalesce(raw_json->>'source','') ilike '%bornan%'
-       )`,
-    [EALA_ID, EXHIBITION_OR_UNOFFICIAL.source]
+       )
+       and coalesce(tournament_name,'') !~* $3`,
+    [EALA_ID, EXHIBITION_EVENT.source, OFFICIAL_NATIONAL_TEAM.source]
   );
   await q(`
     insert into public.eala_canonical_matches
@@ -1249,8 +1249,10 @@ async function refreshCanonicalMatches() {
         m.eala_won,m.raw_json->>'scores' as score,m.surface,m.raw_json->>'city' as venue,m.raw_json
       from public.eala_matches m
       where m.player_id=$1
-        and coalesce(m.tournament_name,'') !~* $2
-        and coalesce(m.raw_json->>'source','') not ilike '%bornan%'
+        and (
+          coalesce(m.tournament_name,'') ~* $3
+          or coalesce(m.tournament_name,'') !~* $2
+        )
     ) x
     order by x.canonical_key,
              (x.eala_won is not null) desc,
@@ -1259,7 +1261,7 @@ async function refreshCanonicalMatches() {
              (nullif(x.round_name,'') is not null and upper(x.round_name)<>'TBA') desc,
              (x.scheduled_at is not null) desc,
              x.source_match_id desc
-  `,[EALA_ID, EXHIBITION_OR_UNOFFICIAL.source]);
+  `,[EALA_ID, EXHIBITION_EVENT.source, OFFICIAL_NATIONAL_TEAM.source]);
 }
 
 const SYNC_INTERVAL_12_HOURS = 12 * 60 * 60 * 1000;
