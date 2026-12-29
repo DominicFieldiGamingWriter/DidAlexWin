@@ -1,0 +1,37 @@
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://didalexwin.com";
+
+export const SITE_NAME = "Did Alex Win?";
+
+export const PLAYER = {
+  id: 330332,
+  fullName: "Alexandra Eala",
+  shortName: "Alex Eala",
+  legalName: "Alexandra Maniego Eala",
+  givenName: "Alexandra",
+  familyName: "Eala",
+  nationality: "Philippines",
+  birthDate: "2005-05-23",
+  birthPlace: "Quezon City, Philippines",
+  wtaUrl: "https://www.wtatennis.com/players/330332/name/alexandra-eala",
+} as const;
+
+export const SHARE_IMAGE = {
+  url: "/og-share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Did Alex Win? Alex Eala result today — Alexandra Eala tennis scores and schedule",
+} as const;
+
+export const NAV_LINKS = [
+  { href: "/", label: "Latest result" },
+  { href: "/matches", label: "Matches" },
+  { href: "/stats", label: "Season record" },
+  { href: "/schedule", label: "Schedule" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/about", label: "About" },
+] as const;
+
+export function absoluteUrl(path = "/") {
+  return new URL(path, SITE_URL).toString();
+}

@@ -1,12 +1,18 @@
 # Did Alex Win?
 
-> Did Alex Win? is a factual reference site for Alexandra Eala, the professional tennis player from the Philippines. It provides her latest completed singles match and result, upcoming fixture information, rankings, 2026 record, and Grand Slam record.
+> Did Alex Win? is a factual reference site for Alexandra Eala, the professional tennis player from the Philippines. It answers whether Alex Eala won her latest match and publishes her results, scores, upcoming schedule, ranking and season record.
 
 The site's primary purpose is to answer whether Alexandra Eala won her latest completed singles match. Match data is sourced from the official WTA data service and updated automatically.
 
 ## Site
 
 - [Did Alex Win?](https://didalexwin.com/): Current Alexandra Eala match result, next fixture, rankings, records and Grand Slam information.
+- [Match results](https://didalexwin.com/matches): Completed singles results with tournament, round, opponent, date and score.
+- [Season record](https://didalexwin.com/stats): Season win-loss record, ranking and Grand Slam results.
+- [Upcoming schedule](https://didalexwin.com/schedule): Next tournament and opponent when published.
+- [FAQ](https://didalexwin.com/faq): Common questions, including "Did Alex win?" and "Who does Alex Eala play next?"
+- [About Alexandra Eala](https://didalexwin.com/about): Player background.
+- [Privacy](https://didalexwin.com/privacy): Privacy policy.
 
 ## Official sources
 
@@ -15,5 +21,6 @@ The site's primary purpose is to answer whether Alexandra Eala won her latest co
 ## Data notes
 
 - The headline result refers to Eala's latest completed singles match.
-- The site's 2026 record is calculated from the available WTA match-history data; it is not labelled as a career record.
+- The site's season record is calculated from the available WTA match-history data; it is not labelled as a career record.
 - Upcoming fixture information can remain TBA until the WTA draw and opponent are published.
+- Alexandra Eala is scheduled to open the 2027 season at the ASB Classic in Auckland on 4 January 2027.

@@ -26,7 +26,7 @@ const SUPABASE_KEY =
 
 const EALA_ID = 330332;
 
-type CanonicalMatch = {
+export type CanonicalMatch = {
   source: "wta" | "bornan";
   source_match_id: string;
   canonical_key: string;
@@ -230,13 +230,20 @@ function latestRanking(rows: Ranking[], type: "singles" | "doubles") {
   return rows.find(r => r.ranking_type === type)?.ranking ?? null;
 }
 
+const MATCH_SELECT =
+  "source,source_match_id,canonical_key,category,state,tournament_name,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,canonical_role,match_date,tournament_start,tournament_end,raw_match_timestamp,raw_opponent_name,updated_at";
+
+export async function getCanonicalMatches(): Promise<CanonicalMatch[]> {
+  return fetchTable<CanonicalMatch>(
+    `eala_canonical_matches?player_id=eq.${EALA_ID}&select=${MATCH_SELECT}&limit=1000`
+  );
+}
+
 export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {
   const seasonYear = new Date().getUTCFullYear();
 
   const [matches, rankings] = await Promise.all([
-    fetchTable<CanonicalMatch>(
-      `eala_canonical_matches?player_id=eq.${EALA_ID}&select=source,source_match_id,canonical_key,category,state,tournament_name,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,canonical_role,match_date,tournament_start,tournament_end,raw_match_timestamp,raw_opponent_name,updated_at&limit=1000`
-    ),
+    getCanonicalMatches(),
     fetchTable<Ranking>(
       `eala_rankings?player_id=eq.${EALA_ID}&select=ranking_type,ranking&order=ranking_date.desc&limit=20`
     ),

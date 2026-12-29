@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { getEalaDashboardFromSupabase } from "../lib/supabase";
+import { getIndexableMatches, getUpcomingFixtures } from "../lib/matches";
+import { graphJsonLd, personJsonLd, sportsEventJsonLd, websiteJsonLd } from "../lib/seo";
+import { SHARE_IMAGE, SITE_NAME, absoluteUrl } from "../lib/site";
+import JsonLd from "./components/json-ld";
+import SiteFooter from "./components/site-footer";
 import OddsWidget from "./odds-widget";
 import RefreshOnInterval from "./refresh";
 import ShareWidget from "./share-widget";
@@ -26,40 +32,35 @@ export async function generateMetadata(): Promise<Metadata> {
     .filter((value): value is string => Boolean(value))
     .join(", ");
 
-  const title =
+  const resultTitle =
     answer === "YES"
-      ? "Alex Eala won! She beat " + opponent + (score ? " " + score : "") + " at the " + tournament + ", " + round
+      ? "Did Alex Win? Yes — Alex Eala beat " + opponent
       : answer === "NO"
-        ? "Alex Eala lost to " + opponent + (score ? " " + score : "") + " at the " + tournament + ", " + round
-        : "Alex Eala latest match result and upcoming schedule";
+        ? "Did Alex Win? No — Alex Eala lost to " + opponent
+        : "Did Alex Win? Alex Eala Result Today";
+  const description =
+    answer === "YES" || answer === "NO"
+      ? "Did Alex Eala win? " + (answer === "YES" ? "Yes. " : "No. ") + "Alex Eala result today: Alexandra Eala " + (answer === "YES" ? "beat " : "lost to ") + opponent + (score ? " " + score : "") + " at the " + tournament + ", " + round + ". See her next match and season record."
+      : "Did Alex Eala win? See Alex Eala's result today, latest score, next opponent and season record.";
 
   return {
+    title: { absolute: resultTitle },
+    description,
+    alternates: { canonical: "/" },
     openGraph: {
       type: "website",
+      locale: "en_PH",
       url: siteUrl,
-      siteName: "Did Alex Win?",
-      title,
-      description:
-        "Did Alexandra Eala win her latest match? See her result, score, next match and more on DidAlexWin.",
-      images: [
-        {
-          url: answer === "YES" ? "/happy-alex.png" : answer === "NO" ? "/sad-alex.png" : "/alex-bio.webp",
-          alt: answer === "YES" ? "Happy Alexandra Eala caricature" : answer === "NO" ? "Sad Alexandra Eala caricature" : "Alexandra Eala",
-        },
-      ],
+      siteName: SITE_NAME,
+      title: resultTitle,
+      description,
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description:
-        "Did Alexandra Eala win her latest match? See her result, score, next match and more on DidAlexWin.",
-      images: [
-        answer === "YES"
-          ? "/happy-alex.png"
-          : answer === "NO"
-            ? "/sad-alex.png"
-            : "/alex-bio.webp",
-      ],
+      title: resultTitle,
+      description,
+      images: [SHARE_IMAGE.url],
     },
   };
 }
@@ -131,6 +132,7 @@ function nameLines(value: unknown) {
 
 function displayPersonName(value: unknown) {
   if (typeof value !== "string" || !value.trim()) return "Opponent";
+  if (value.trim().toUpperCase() === "TBA") return "TBA";
   return value
     .trim()
     .replace(/\s+/g, " ")
@@ -178,6 +180,7 @@ function formatTournament(value: unknown) {
     .trim();
   const concise = withoutSponsor.split(/\s+-\s+/)[0]?.trim() || withoutSponsor;
   if (concise === "Us Open") return "US Open";
+  if (/^Asb Classic$/i.test(concise) || /^Auckland$/i.test(concise)) return "ASB Classic";
   return concise;
 }
 
@@ -227,23 +230,46 @@ function roundText(round: unknown) {
 }
 
 export default async function Home() {
-  const data = await getEalaDashboardFromSupabase();
+  const [data, matches, upcoming] = await Promise.all([
+    getEalaDashboardFromSupabase(),
+    getIndexableMatches(),
+    getUpcomingFixtures(),
+  ]);
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://didalexwin.com";
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Did Alex Win?",
-    url: siteUrl,
-    description:
-      "Alexandra Eala match results, rankings, upcoming fixtures and Grand Slam record.",
-    about: {
-      "@type": "Person",
-      name: "Alexandra Eala",
-      url: "https://www.wtatennis.com/players/330332/name/alexandra-eala",
-      image: new URL("/alex-bio.webp", siteUrl).toString(),
-    },
-  };
+  const latestPage = matches[0] ?? null;
+  const nextFixture = upcoming[0] ?? null;
+  const structuredData = graphJsonLd([
+    websiteJsonLd(),
+    personJsonLd(),
+    ...(latestPage
+      ? [
+          sportsEventJsonLd({
+            name: `Alexandra Eala vs ${latestPage.opponent}, ${latestPage.tournament} ${latestPage.round}`,
+            description: latestPage.summary,
+            startDate: latestPage.dateIso,
+            location: latestPage.venue,
+            opponent: latestPage.opponent,
+            completed: true,
+            url: absoluteUrl(`/matches/${latestPage.slug}`),
+          }),
+        ]
+      : []),
+    ...(nextFixture
+      ? [
+          sportsEventJsonLd({
+            name: `${nextFixture.tournament}${nextFixture.startDate ? ` ${nextFixture.startDate.slice(0, 4)}` : ""}`,
+            description: nextFixture.summary,
+            startDate: nextFixture.startDate,
+            endDate: nextFixture.endDate,
+            location: nextFixture.venue ?? "Auckland, New Zealand",
+            opponent: nextFixture.opponent,
+            completed: false,
+            url: absoluteUrl("/schedule"),
+          }),
+        ]
+      : []),
+  ]);
   const latest = data.latestMatch;
   const answer = resultText(latest);
   const hasResult = answer === "YES" || answer === "NO";
@@ -257,10 +283,7 @@ export default async function Home() {
 
   return (
     <main className="page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
       <RefreshOnInterval matchStart={data.nextMatch?.matchStartIso ?? null} />
 
       <div className="top-row">
@@ -444,6 +467,26 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="section-card explore-card">
+        <h2 className="section-title">MORE ALEX EALA RESULTS</h2>
+        <p className="inner-lead">
+          Check every completed singles match, the season record, the upcoming schedule and answers to common questions.
+        </p>
+        <div className="explore-grid">
+          <Link href="/matches">Match results</Link>
+          <Link href="/stats">Season record</Link>
+          <Link href="/schedule">Upcoming schedule</Link>
+          <Link href="/faq">FAQ</Link>
+          <Link href="/about">About Alex Eala</Link>
+          <Link href="/privacy">Privacy</Link>
+        </div>
+        {latestPage && (
+          <p className="inner-nav-links">
+            <Link href={`/matches/${latestPage.slug}`}>Open the latest match page</Link>
+          </p>
+        )}
+      </section>
+
       <section className="career-card">
         <div className="career-heading-row">
           <div>
@@ -489,27 +532,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="site-footer-content">
-          <a
-            className="site-footer-facebook"
-            href="https://www.facebook.com/profile.php?id=61596355031505"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg className="site-footer-facebook-icon" width="24" height="24" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
-              <path fill="#1877F2" d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h137.3V327.7h-63V256h63v-54.6c0-62.1 37-96.5 93.7-96.5 27.1 0 55.5 4.8 55.5 4.8v61h-31.3c-30.8 0-40.4 19.1-40.4 38.7V256h68.8l-11 71.7h-57.8V480H400c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48z"/>
-            </svg>
-            <strong>Follow on Facebook</strong>
-          </a>
-          <p className="site-footer-responsible">
-            Do not attempt to bet unless gambling is legal in your jurisdiction and you are of legal age. Gamble responsibly.
-          </p>
-          <p className="site-footer-copyright">
-            Copyright © 2026 Did Alex Win. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
