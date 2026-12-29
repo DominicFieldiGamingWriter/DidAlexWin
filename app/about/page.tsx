@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import JsonLd from "../components/json-ld";
 import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
@@ -83,11 +82,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <p className="inner-nav-links">
-        <Link href="/">Latest result</Link>
-        <Link href="/stats">Season record</Link>
-        <Link href="/faq">FAQ</Link>
-      </p>
       <SiteFooter />
     </PageShell>
   );

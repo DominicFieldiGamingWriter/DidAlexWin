@@ -65,6 +65,8 @@ type OddsResponse = {
   bookmakers?: OddsBookmaker[];
 };
 
+import { BETWINNER_AFFILIATE_URL } from "./site";
+
 const API_BASE = "https://api.the-odds-api.com/v4";
 const DEFAULT_REGIONS = "uk,eu,au";
 const SPORTS_CACHE_SECONDS = 24 * 60 * 60;
@@ -171,20 +173,13 @@ export async function getUpcomingMatchWinnerOdds(nextMatch: NextMatch): Promise<
       let bestEala: number | null = null;
       let bestOpponent: number | null = null;
       let resolvedOpponentName = nextMatch.opponent;
-      let bestEalaLink: string | null = null;
-      let fallbackLink: string | null = oddsResponse.link ?? null;
 
       let bestSpreadEalaPrice: number | null = null;
       let bestSpread: UpcomingOdds["spread"] = null;
-      let bestSpreadLink: string | null = null;
 
       for (const bookmaker of oddsResponse.bookmakers) {
         const h2h = bookmaker.markets?.find((item) => item.key === "h2h");
         const spreads = bookmaker.markets?.find((item) => item.key === "spreads");
-
-        if (bookmaker.link) fallbackLink = fallbackLink ?? bookmaker.link;
-        if (h2h?.link) fallbackLink = fallbackLink ?? h2h.link;
-        if (spreads?.link) fallbackLink = fallbackLink ?? spreads.link;
 
         if (h2h) {
           for (const outcome of h2h.outcomes ?? []) {
@@ -193,7 +188,6 @@ export async function getUpcomingMatchWinnerOdds(nextMatch: NextMatch): Promise<
             if (isEala(outcome.name)) {
               if (bestEala === null || outcome.price > bestEala) {
                 bestEala = outcome.price;
-                bestEalaLink = outcome.link ?? h2h.link ?? bookmaker.link ?? null;
               }
             } else if (matchesOpponent(outcome.name, nextMatch.opponent)) {
               bestOpponent = bestOpponent === null ? outcome.price : Math.max(bestOpponent, outcome.price);
@@ -223,8 +217,6 @@ export async function getUpcomingMatchWinnerOdds(nextMatch: NextMatch): Promise<
                 ealaPoint: Number(ealaOutcome.point),
                 opponentPoint: Number(opponentOutcome.point),
               };
-              bestSpreadLink =
-                ealaOutcome.link ?? spreads.link ?? bookmaker.link ?? null;
             }
           }
         }
@@ -239,7 +231,7 @@ export async function getUpcomingMatchWinnerOdds(nextMatch: NextMatch): Promise<
       }
 
       spread = bestSpread;
-      betUrl = bestEalaLink ?? bestSpreadLink ?? fallbackLink;
+      betUrl = BETWINNER_AFFILIATE_URL;
     }
 
     if (!matchWinner && !spread) return null;

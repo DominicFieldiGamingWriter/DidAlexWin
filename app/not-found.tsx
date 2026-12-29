@@ -18,8 +18,8 @@ export default function NotFound() {
         The match or page you asked for is not in the current results list.
       </p>
       <p className="inner-nav-links">
-        <Link href="/">Latest result</Link>
-        <Link href="/matches">Match results</Link>
+        <Link href="/">Home</Link>
+        <Link href="/matches">Matches</Link>
       </p>
       <SiteFooter />
     </PageShell>

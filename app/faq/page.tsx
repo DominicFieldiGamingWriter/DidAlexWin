@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import JsonLd from "../components/json-ld";
 import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
@@ -34,11 +33,6 @@ export default async function FaqPage() {
           </article>
         ))}
       </section>
-      <p className="inner-nav-links">
-        <Link href="/">Latest result</Link>
-        <Link href="/schedule">Upcoming schedule</Link>
-        <Link href="/about">About Alexandra Eala</Link>
-      </p>
       <SiteFooter />
     </PageShell>
   );

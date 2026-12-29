@@ -3,6 +3,9 @@ export const SITE_URL =
 
 export const SITE_NAME = "Did Alex Win?";
 
+export const BETWINNER_AFFILIATE_URL =
+  "https://bw-prm.com/generic-sport/?p=%2Fregistration%2F&id=3trp";
+
 export const PLAYER = {
   id: 330332,
   fullName: "Alexandra Eala",
@@ -24,12 +27,13 @@ export const SHARE_IMAGE = {
 } as const;
 
 export const NAV_LINKS = [
-  { href: "/", label: "Latest result" },
+  { href: "/", label: "Home" },
   { href: "/matches", label: "Matches" },
-  { href: "/stats", label: "Season record" },
+  { href: "/stats", label: "Season stats" },
   { href: "/schedule", label: "Schedule" },
   { href: "/faq", label: "FAQ" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About Alex" },
+  { href: "/privacy", label: "Privacy" },
 ] as const;
 
 export function absoluteUrl(path = "/") {

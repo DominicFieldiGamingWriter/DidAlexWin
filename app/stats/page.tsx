@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
 import JsonLd from "../components/json-ld";
@@ -99,10 +98,6 @@ export default async function StatsPage() {
         </section>
       )}
 
-      <p className="inner-nav-links">
-        <Link href="/matches">Browse match results</Link>
-        <Link href="/schedule">Upcoming schedule</Link>
-      </p>
       <SiteFooter />
     </PageShell>
   );

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "../../components/json-ld";
 import PageShell from "../../components/page-shell";
@@ -110,11 +109,6 @@ export default async function MatchPage({ params }: Props) {
         </div>
       </section>
 
-      <p className="inner-nav-links">
-        <Link href="/matches">All match results</Link>
-        <Link href="/">Latest result</Link>
-        <Link href="/schedule">Upcoming schedule</Link>
-      </p>
       <SiteFooter />
     </PageShell>
   );

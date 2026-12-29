@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import JsonLd from "../components/json-ld";
 import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
@@ -74,10 +73,6 @@ export default async function SchedulePage() {
           The ASB Classic in Auckland runs from 4 to 10 January 2027. Alex Eala&apos;s first-round opponent will be listed here after the draw is published.
         </p>
       )}
-      <p className="inner-nav-links">
-        <Link href="/">Latest result</Link>
-        <Link href="/matches">Match results</Link>
-      </p>
       <SiteFooter />
     </PageShell>
   );
