@@ -10,10 +10,11 @@ import { getEalaDashboardFromSupabase } from "../../lib/supabase";
 export const revalidate = 43200;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Alex Eala Season Record and Stats",
+  title: "Alex Eala Stats & Season Record | Did Alex Win?",
   description:
     "See Alexandra Eala's season record, win rate, ranking, titles and Grand Slam results. Updated from WTA match data.",
   path: "/stats",
+  absoluteTitle: true,
 });
 
 export default async function StatsPage() {

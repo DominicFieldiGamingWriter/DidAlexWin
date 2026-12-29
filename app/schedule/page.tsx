@@ -12,13 +12,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const upcoming = await getUpcomingFixtures();
   const next = upcoming[0];
   return pageMetadata({
-    title: next
-      ? `Alex Eala Schedule: ${next.tournament}`
-      : "Alex Eala Upcoming Schedule",
+    title: "Alex Eala Schedule (PH Time) | Did Alex Win?",
     description: next
       ? next.summary
       : "See Alexandra Eala's upcoming tennis schedule, tournament dates and next opponent when the draw is published.",
     path: "/schedule",
+    absoluteTitle: true,
   });
 }
 

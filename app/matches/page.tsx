@@ -8,10 +8,11 @@ import { pageMetadata } from "../../lib/seo";
 export const revalidate = 43200;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Alex Eala Match Results",
+  title: "Alex Eala Match Results & Archive | Did Alex Win?",
   description:
     "Browse Alexandra Eala match results, scores, opponents and tournaments. See whether Alex Eala won each completed singles match.",
   path: "/matches",
+  absoluteTitle: true,
 });
 
 export default async function MatchesPage() {

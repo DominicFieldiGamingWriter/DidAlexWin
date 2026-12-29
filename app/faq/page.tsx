@@ -8,10 +8,11 @@ import { faqJsonLd, graphJsonLd, pageMetadata, personJsonLd } from "../../lib/se
 export const revalidate = 43200;
 
 export const metadata: Metadata = pageMetadata({
-  title: "FAQ: Did Alex Eala win?",
+  title: "Alex Eala FAQ: Matches & Schedule | Did Alex Win?",
   description:
     "Answers to common questions about Alexandra Eala: did Alex win, her latest result, next match, ranking, season record and the ASB Classic.",
   path: "/faq",
+  absoluteTitle: true,
 });
 
 export default async function FaqPage() {

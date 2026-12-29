@@ -10,11 +10,12 @@ import { getEalaDashboardFromSupabase } from "../../lib/supabase";
 export const revalidate = 43200;
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Alexandra Eala",
+  title: "About Alex Eala | Did Alex Win?",
   description:
     "Alexandra Maniego Eala is a professional tennis player from the Philippines. Read her background, ranking and career highlights.",
   path: "/about",
   type: "profile",
+  absoluteTitle: true,
 });
 
 export default async function AboutPage() {
