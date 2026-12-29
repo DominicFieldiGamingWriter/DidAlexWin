@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getEalaDashboardFromSupabase } from "../lib/supabase";
 import { getIndexableMatches, getUpcomingFixtures } from "../lib/matches";
+import { matchPageBySourceId } from "../lib/match-nav";
 import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-meta";
 import { graphJsonLd, personJsonLd, sportsEventJsonLd, websiteJsonLd } from "../lib/seo";
 import { SHARE_IMAGE, SITE_NAME, absoluteUrl } from "../lib/site";
@@ -243,7 +244,8 @@ export default async function Home() {
   ]);
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://didalexwin.com";
-  const latestPage = matches[0] ?? null;
+  const latest = data.latestMatch;
+  const latestPage = matchPageBySourceId(matches, latest?.source_match_id) ?? matches[0] ?? null;
   const nextFixture = upcoming[0] ?? null;
   const structuredData = graphJsonLd([
     websiteJsonLd(),
@@ -276,7 +278,6 @@ export default async function Home() {
         ]
       : []),
   ]);
-  const latest = data.latestMatch;
   const answer = resultText(latest);
   const hasResult = answer === "YES" || answer === "NO";
   const won = answer === "YES";
@@ -326,7 +327,19 @@ export default async function Home() {
           <div className="match-main">
             <div className="match-context">
               <div className="section-label">TOURNAMENT</div>
-              <div className="match-title">{latest?.TournamentName ? formatTournament(latest.TournamentName) : "Waiting for Eala match data"}</div>
+              <div className="match-title">
+                {latestPage ? (
+                  <Link
+                    href={`/matches/${latestPage.slug}`}
+                    className="match-inline-link"
+                    aria-label={`Alex Eala vs ${latestPage.opponent}, ${latestPage.tournament}`}
+                  >
+                    {latest?.TournamentName ? formatTournament(latest.TournamentName) : "Waiting for Eala match data"}
+                  </Link>
+                ) : (
+                  latest?.TournamentName ? formatTournament(latest.TournamentName) : "Waiting for Eala match data"
+                )}
+              </div>
               <div className="match-date">{latest ? formatDateRange(tournament?.startDate ?? latest.StartDate, tournament?.endDate) : "Automatically updated"}</div>
               <div className="match-summary">
                 {hasResult && <span className={`match-outcome ${won ? "win" : "loss"}`}>{won ? "WIN" : "LOSS"}</span>}
@@ -339,17 +352,35 @@ export default async function Home() {
               <div><span>VENUE</span><strong>{latest?.city ? titleCase(latest.city) : "—"}</strong></div>
             </div>
           </div>
-          <div className="scoreboard">
-            <div className="scoreboard-head"><span></span><span>SET 1</span><span>SET 2</span><span>SET 3</span></div>
-            <div className={`score-row ${hasResult && won ? "score-row-winner" : ""}`}>
-              <div className="score-player"><strong>Alexandra Eala</strong>{hasResult && won && latest && <span className="winner-tag">WINNER</span>}</div>
-              {[0,1,2].map((index)=><strong className="set-score" key={index}>{scores.eala[index] ?? "—"}</strong>)}
+          {latestPage ? (
+            <Link
+              href={`/matches/${latestPage.slug}`}
+              className="scoreboard scoreboard-link"
+              aria-label={`Scoreline: Alex Eala vs ${latestPage.opponent}`}
+            >
+              <div className="scoreboard-head"><span></span><span>SET 1</span><span>SET 2</span><span>SET 3</span></div>
+              <div className={`score-row ${hasResult && won ? "score-row-winner" : ""}`}>
+                <div className="score-player"><strong>Alexandra Eala</strong>{hasResult && won && latest && <span className="winner-tag">WINNER</span>}</div>
+                {[0,1,2].map((index)=><strong className="set-score" key={index}>{scores.eala[index] ?? "—"}</strong>)}
+              </div>
+              <div className={`score-row ${hasResult && !won ? "score-row-winner" : ""}`}>
+                <div className="score-player"><strong>{displayPersonName(latestOpponent(latest))}</strong>{hasResult && !won && latest && <span className="winner-tag">WINNER</span>}</div>
+                {[0,1,2].map((index)=><strong className="set-score" key={index}>{scores.opponent[index] ?? "—"}</strong>)}
+              </div>
+            </Link>
+          ) : (
+            <div className="scoreboard">
+              <div className="scoreboard-head"><span></span><span>SET 1</span><span>SET 2</span><span>SET 3</span></div>
+              <div className={`score-row ${hasResult && won ? "score-row-winner" : ""}`}>
+                <div className="score-player"><strong>Alexandra Eala</strong>{hasResult && won && latest && <span className="winner-tag">WINNER</span>}</div>
+                {[0,1,2].map((index)=><strong className="set-score" key={index}>{scores.eala[index] ?? "—"}</strong>)}
+              </div>
+              <div className={`score-row ${hasResult && !won ? "score-row-winner" : ""}`}>
+                <div className="score-player"><strong>{displayPersonName(latestOpponent(latest))}</strong>{hasResult && !won && latest && <span className="winner-tag">WINNER</span>}</div>
+                {[0,1,2].map((index)=><strong className="set-score" key={index}>{scores.opponent[index] ?? "—"}</strong>)}
+              </div>
             </div>
-            <div className={`score-row ${hasResult && !won ? "score-row-winner" : ""}`}>
-              <div className="score-player"><strong>{displayPersonName(latestOpponent(latest))}</strong>{hasResult && !won && latest && <span className="winner-tag">WINNER</span>}</div>
-              {[0,1,2].map((index)=><strong className="set-score" key={index}>{scores.opponent[index] ?? "—"}</strong>)}
-            </div>
-          </div>
+          )}
         </div>
       </section>
       <ShareWidget
@@ -401,8 +432,10 @@ export default async function Home() {
           <div className="form-grid">
             {data.recentSingles.map((match) => {
               const name = nameLines(match.opponent);
-              return (
-                <div className={`form-match ${match.result === "W" ? "form-match-win" : "form-match-loss"}`} key={`${match.date}-${match.opponent}-${match.round}`}>
+              const matchPage = matchPageBySourceId(matches, match.sourceMatchId);
+              const className = `form-match ${match.result === "W" ? "form-match-win" : "form-match-loss"}`;
+              const content = (
+                <>
                   <span className="form-result">{match.result}</span>
                   <div className="form-match-info">
                     <strong className="form-first-name">{name.first}</strong>
@@ -411,6 +444,20 @@ export default async function Home() {
                     <span className="form-date">{match.date}</span>
                     {match.score && <small className="form-score">{match.score}</small>}
                   </div>
+                </>
+              );
+              return matchPage ? (
+                <Link
+                  href={`/matches/${matchPage.slug}`}
+                  className={className}
+                  key={match.sourceMatchId}
+                  aria-label={`Alex Eala vs ${matchPage.opponent}, ${matchPage.tournament}`}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <div className={className} key={match.sourceMatchId}>
+                  {content}
                 </div>
               );
             })}

@@ -108,6 +108,8 @@ export function sportsEventJsonLd(input: {
   };
 }
 
+export { breadcrumbJsonLd } from "./breadcrumb";
+
 export function faqJsonLd(faqs: Array<{ question: string; answer: string }>) {
   return {
     "@type": "FAQPage",

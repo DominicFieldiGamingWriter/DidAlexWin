@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "../../components/json-ld";
 import PageShell from "../../components/page-shell";
 import SiteFooter from "../../components/site-footer";
-import { getIndexableMatches, getMatchBySlug, shouldRedirectExcludedMatchSlug } from "../../../lib/matches";
-import { graphJsonLd, pageMetadata, personJsonLd, sportsEventJsonLd } from "../../../lib/seo";
+import {
+  getIndexableMatches,
+  shouldRedirectExcludedMatchSlug,
+  type MatchPage as MatchPageData,
+} from "../../../lib/matches";
+import { adjacentMatches, relatedMatches } from "../../../lib/match-nav";
+import { breadcrumbJsonLd, graphJsonLd, pageMetadata, personJsonLd, sportsEventJsonLd } from "../../../lib/seo";
 import { absoluteUrl } from "../../../lib/site";
 
 export const revalidate = 43200;
@@ -22,7 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (await shouldRedirectExcludedMatchSlug(slug)) {
     permanentRedirect("/matches");
   }
-  const match = await getMatchBySlug(slug);
+  const matches = await getIndexableMatches();
+  const match = matches.find((item) => item.slug === slug) ?? null;
   if (!match) {
     return { title: "Match not found", robots: { index: false, follow: false } };
   }
@@ -37,13 +44,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+function matchLinkLabel(match: MatchPageData) {
+  return `${match.won ? "Beat" : "Lost to"} ${match.opponent}${match.scoreLabel ? ` ${match.scoreLabel}` : ""}`;
+}
+
 export default async function MatchPage({ params }: Props) {
   const { slug } = await params;
   if (await shouldRedirectExcludedMatchSlug(slug)) {
     permanentRedirect("/matches");
   }
-  const match = await getMatchBySlug(slug);
+  const matches = await getIndexableMatches();
+  const match = matches.find((item) => item.slug === slug) ?? null;
   if (!match) notFound();
+
+  const { previous, next } = adjacentMatches(matches, match.slug);
+  const related = relatedMatches(matches, match);
+  const relatedFromTournament = related.some(
+    (item) => item.tournament === match.tournament && item.seasonYear === match.seasonYear
+  );
 
   const jsonLd = graphJsonLd([
     personJsonLd(),
@@ -56,6 +74,11 @@ export default async function MatchPage({ params }: Props) {
       completed: true,
       url: absoluteUrl(`/matches/${match.slug}`),
     }),
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Matches", path: "/matches" },
+      { name: `Alex Eala vs ${match.opponent}`, path: `/matches/${match.slug}` },
+    ]),
   ]);
 
   return (
@@ -108,6 +131,57 @@ export default async function MatchPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      {(previous || next) && (
+        <nav
+          className={`match-pager${previous && next ? "" : " match-pager-single"}`}
+          aria-label="Previous and next matches"
+        >
+          {previous ? (
+            <Link href={`/matches/${previous.slug}`} className="match-pager-link">
+              <span>Previous match</span>
+              <strong>{matchLinkLabel(previous)}</strong>
+              <small>{previous.tournament} · {previous.round} · {previous.dateLabel}</small>
+            </Link>
+          ) : null}
+          {next ? (
+            <Link href={`/matches/${next.slug}`} className="match-pager-link match-pager-link-next">
+              <span>Next match</span>
+              <strong>{matchLinkLabel(next)}</strong>
+              <small>{next.tournament} · {next.round} · {next.dateLabel}</small>
+            </Link>
+          ) : null}
+        </nav>
+      )}
+
+      {related.length > 0 && (
+        <section className="section-card related-matches">
+          <h2 className="section-title">
+            {relatedFromTournament
+              ? `More from ${match.tournament}`
+              : match.seasonYear
+                ? `More from the ${match.seasonYear} season`
+                : "Related matches"}
+          </h2>
+          <ol className="match-list">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/matches/${item.slug}`} className="match-list-link">
+                  <span className={`match-outcome ${item.won ? "win" : "loss"}`}>
+                    {item.won ? "WIN" : "LOSS"}
+                  </span>
+                  <span className="match-list-copy">
+                    <strong>{matchLinkLabel(item)}</strong>
+                    <span>
+                      {item.tournament} · {item.round} · {item.dateLabel}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <SiteFooter />
     </PageShell>

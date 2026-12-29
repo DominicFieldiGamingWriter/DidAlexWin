@@ -5,7 +5,7 @@ export type WtaMatch = Record<string, unknown>;
 export type DashboardData = {
   lastUpdated: string | null;
   latestMatch: WtaMatch | null;
-  recentSingles: Array<{ result: "W" | "L"; opponent: string; tournament: string; date: string; round: string; score: string | null }>;
+  recentSingles: Array<{ result: "W" | "L"; opponent: string; tournament: string; date: string; round: string; score: string | null; sourceMatchId: string }>;
   nextMatch: { tournament: string; round: string; opponent: string; date: string; surface: string; venue: string; tournamentStart: string; tournamentEnd: string; timeKnown: boolean; matchStartIso: string | null; matchTime: string | null; matchTimePhilippines: string | null } | null;
   singlesRank: number | null;
   doublesRank: number | null;
@@ -149,6 +149,7 @@ function uiMatch(match: CanonicalMatch): WtaMatch {
     opponent: opponent ? { fullName: opponent } : undefined,
     Surface: match.surface,
     city: match.venue,
+    source_match_id: match.source_match_id,
   };
 }
 
@@ -170,6 +171,7 @@ function recentSingles(matches: CanonicalMatch[]): DashboardData["recentSingles"
         : "—",
       round: m.round_name ?? "—",
       score: orientedScore(m.score, m.eala_won),
+      sourceMatchId: m.source_match_id,
     }));
 }
 
