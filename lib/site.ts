@@ -29,10 +29,10 @@ export const SHARE_IMAGE = {
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/matches", label: "Matches" },
-  { href: "/stats", label: "Season stats" },
+  { href: "/stats", label: "Season" },
   { href: "/schedule", label: "Schedule" },
   { href: "/faq", label: "FAQ" },
-  { href: "/about", label: "About Alex" },
+  { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
 ] as const;
 
