@@ -5,9 +5,11 @@ import { getEalaDashboardFromSupabase } from "../lib/supabase";
 import { getAsbClassic2027Guide } from "../lib/asb-classic-2027-feed";
 import { getIndexableMatches, getUpcomingFixtures } from "../lib/matches";
 import { matchPageBySourceId } from "../lib/match-nav";
+import { resultText } from "../lib/result";
 import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-meta";
 import { graphJsonLd, personJsonLd, sportsEventJsonLd, websiteJsonLd } from "../lib/seo";
 import { SHARE_IMAGE, SITE_NAME, absoluteUrl } from "../lib/site";
+import BrandHero from "./components/brand-hero";
 import JsonLd from "./components/json-ld";
 import SiteFooter from "./components/site-footer";
 import SiteNav from "./components/site-nav";
@@ -216,14 +218,6 @@ function scoreRows(match: Record<string, unknown> | null) {
   };
 }
 
-function resultText(match: Record<string, unknown> | null) {
-  if (!match) return "—";
-  if (typeof match.eala_won === "boolean") return match.eala_won ? "YES" : "NO";
-  const winner = Number(match.winner);
-  const ealaIs1 = String(match.player_1) === "330332";
-  return winner === (ealaIs1 ? 1 : 2) ? "YES" : "NO";
-}
-
 function roundText(round: unknown) {
   const map: Record<string, string> = {
     R128: "Round of 128",
@@ -295,26 +289,7 @@ export default async function Home() {
       <JsonLd data={structuredData} />
       <RefreshOnInterval matchStart={data.nextMatch?.matchStartIso ?? null} />
 
-      <div className="top-row">
-        <h1 className="main-heading">
-          DID <span className="alex-name">ALEX</span> WIN?
-        </h1>
-
-        <div className="top-image-wrap" aria-hidden="true">
-          <Image
-            className="top-image"
-            src={answer === "YES" ? "/happy-alex.png" : answer === "NO" ? "/sad-alex.png" : "/happy-alex.png"}
-            alt=""
-            width={128}
-            height={128}
-            priority
-          />
-        </div>
-
-        <div className={`answer ${answer === "YES" ? "yes" : answer === "NO" ? "no" : "pending"}`}>
-          {answer}
-        </div>
-      </div>
+      <BrandHero answer={answer} />
 
       <SiteNav className="page-nav hero-nav" />
 
