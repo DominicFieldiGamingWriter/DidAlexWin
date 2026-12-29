@@ -1660,8 +1660,7 @@ footer {
 
 .page-nav a,
 .site-footer-links a,
-.inner-nav-links a,
-.explore-grid a {
+.inner-nav-links a {
   color: #0039a6;
   font-size: 13px;
   font-weight: 800;
@@ -1677,8 +1676,7 @@ footer {
 
 .page-nav a:hover,
 .site-footer-links a:hover,
-.inner-nav-links a:hover,
-.explore-grid a:hover {
+.inner-nav-links a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1720,26 +1718,11 @@ footer {
   margin: 0 0 22px;
 }
 
-.explore-card .inner-lead {
-  margin-top: -8px;
-}
-
-.explore-grid,
 .site-footer-links,
 .inner-nav-links {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 16px;
-}
-
-.explore-grid a {
-  min-height: 42px;
-  padding: 10px 14px;
-  display: inline-flex;
-  align-items: center;
-  background: #f3f6f8;
-  border: 1px solid #dfe4ea;
-  border-radius: 11px;
 }
 
 .match-year-card .section-title {
@@ -1822,7 +1805,6 @@ footer {
   font-weight: 900;
 }
 
-.inner-page .explore-grid a,
 .inner-page .page-nav a {
   font-family: Arial, Helvetica, sans-serif;
 }

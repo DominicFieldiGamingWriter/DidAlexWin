@@ -530,21 +530,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section-card explore-card">
-        <h2 className="section-title">MORE ALEX EALA RESULTS</h2>
-        <p className="inner-lead">
-          Check every completed singles match, the season record, the upcoming schedule and answers to common questions.
-        </p>
-        <div className="explore-grid">
-          <Link href="/matches">Matches</Link>
-          <Link href="/stats">Season stats</Link>
-          <Link href="/schedule">Schedule</Link>
-          <Link href="/faq">FAQ</Link>
-          <Link href="/about">About Alex</Link>
-          <Link href="/privacy">Privacy</Link>
-        </div>
-      </section>
-
       <section className="career-card">
         <div className="career-heading-row">
           <div>
