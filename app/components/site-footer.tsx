@@ -1,7 +1,13 @@
+"use client";
+
 import Link from "next/link";
-import { NAV_LINKS } from "../../lib/site";
+import { usePathname } from "next/navigation";
+import { footerNavLinks } from "../../lib/site";
 
 export default function SiteFooter() {
+  const pathname = usePathname();
+  const links = footerNavLinks(pathname);
+
   return (
     <footer className="site-footer">
       <div className="site-footer-content">
@@ -23,7 +29,7 @@ export default function SiteFooter() {
           Copyright © 2026 Did Alex Win. All rights reserved.
         </p>
         <nav className="site-footer-links" aria-label="Footer">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
