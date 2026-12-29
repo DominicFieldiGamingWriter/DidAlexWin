@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   keywords: [
     "did Alex win",
-    "Alex Eala result today",
+    "Alex Eala latest result",
     "Alexandra Eala",
     "Alex Eala score",
     "Alex Eala next match",

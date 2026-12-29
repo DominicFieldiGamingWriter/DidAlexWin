@@ -23,7 +23,7 @@ export const SHARE_IMAGE = {
   url: "/og-share.jpg",
   width: 1200,
   height: 630,
-  alt: "Did Alex Win? Alex Eala result today — Alexandra Eala tennis scores and schedule",
+  alt: "Did Alex Win? — Alexandra Eala tennis scores and schedule",
 } as const;
 
 export const NAV_LINKS = [
