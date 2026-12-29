@@ -1,3 +1,5 @@
+import { isOfficialMatch } from "./official-matches";
+
 export type WtaMatch = Record<string, unknown>;
 
 export type DashboardData = {
@@ -233,10 +235,15 @@ function latestRanking(rows: Ranking[], type: "singles" | "doubles") {
 const MATCH_SELECT =
   "source,source_match_id,canonical_key,category,state,tournament_name,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,canonical_role,match_date,tournament_start,tournament_end,raw_match_timestamp,raw_opponent_name,updated_at";
 
-export async function getCanonicalMatches(): Promise<CanonicalMatch[]> {
+export async function getAllCanonicalMatches(): Promise<CanonicalMatch[]> {
   return fetchTable<CanonicalMatch>(
     `eala_canonical_matches?player_id=eq.${EALA_ID}&select=${MATCH_SELECT}&limit=1000`
   );
+}
+
+export async function getCanonicalMatches(): Promise<CanonicalMatch[]> {
+  const matches = await getAllCanonicalMatches();
+  return matches.filter(isOfficialMatch);
 }
 
 export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {

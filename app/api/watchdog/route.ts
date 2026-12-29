@@ -1,3 +1,5 @@
+import { isOfficialMatch } from "../../../lib/official-matches";
+
 const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL ??
   "https://fsqqngkdwkhkfswgbtyz.supabase.co";
@@ -50,7 +52,8 @@ async function fetchMatches(): Promise<Match[]> {
     cache: "no-store"
   });
   if (!response.ok) throw new Error("Supabase canonical matches returned HTTP " + response.status);
-  return response.json();
+  const rows = await response.json() as Match[];
+  return rows.filter(isOfficialMatch);
 }
 
 function compactMatch(match: Match | null) {

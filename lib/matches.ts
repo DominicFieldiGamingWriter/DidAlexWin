@@ -10,7 +10,8 @@ import {
   slugify,
   titleCase,
 } from "./format";
-import { getCanonicalMatches, type CanonicalMatch } from "./supabase";
+import { isExcludedMatchSlug, isOfficialMatch } from "./official-matches";
+import { getAllCanonicalMatches, getCanonicalMatches, type CanonicalMatch } from "./supabase";
 
 export type MatchPage = {
   slug: string;
@@ -72,7 +73,7 @@ function hasIndexableResult(match: CanonicalMatch) {
   return Boolean(match.score?.trim() || match.round_name);
 }
 
-function matchSlug(match: CanonicalMatch) {
+export function matchSlug(match: CanonicalMatch) {
   const year = match.season_year ? String(match.season_year) : "season";
   const date = matchDateIso(match)?.slice(0, 10) ?? year;
   const tournament = slugify(formatTournament(match.tournament_name) || "tournament");
@@ -150,6 +151,12 @@ export async function getIndexableMatches(): Promise<MatchPage[]> {
 export async function getMatchBySlug(slug: string) {
   const matches = await getIndexableMatches();
   return matches.find((match) => match.slug === slug) ?? null;
+}
+
+export async function shouldRedirectExcludedMatchSlug(slug: string) {
+  if (isExcludedMatchSlug(slug)) return true;
+  const matches = await getAllCanonicalMatches();
+  return matches.some((match) => matchSlug(match) === slug && !isOfficialMatch(match));
 }
 
 function isCurrentUpcoming(match: CanonicalMatch, now = Date.now()) {
