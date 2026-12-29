@@ -1596,40 +1596,19 @@ footer {
 }
 
 
-/* Site header and inner pages */
-.site-header {
-  background: #ffffff;
-  border-bottom: 1px solid #dfe4ea;
-}
-
-.site-header-inner {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 14px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.site-brand {
-  color: #111a29;
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: -0.3px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.site-nav {
+/* Inline page navigation */
+.page-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px 14px;
+  gap: 8px 16px;
+  margin: 0 0 22px;
 }
 
-.site-nav a,
+.hero-nav {
+  margin: 18px 0 0;
+}
+
+.page-nav a,
 .site-footer-links a,
 .inner-nav-links a,
 .explore-grid a {
@@ -1639,18 +1618,17 @@ footer {
   text-decoration: none;
 }
 
-.site-nav a {
+.page-nav a {
   min-height: 36px;
   display: inline-flex;
   align-items: center;
-  padding: 6px 2px;
+  padding: 4px 0;
 }
 
-.site-nav a:hover,
+.page-nav a:hover,
 .site-footer-links a:hover,
 .inner-nav-links a:hover,
-.explore-grid a:hover,
-.site-brand:hover {
+.explore-grid a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1783,14 +1761,12 @@ footer {
 }
 
 @media (max-width: 820px) {
-  .site-header-inner {
-    padding: 12px 18px;
-    align-items: flex-start;
-    flex-direction: column;
+  .hero-nav {
+    margin-top: 16px;
   }
 
-  .site-nav {
-    justify-content: flex-start;
+  .page-nav {
+    gap: 6px 14px;
   }
 }
 

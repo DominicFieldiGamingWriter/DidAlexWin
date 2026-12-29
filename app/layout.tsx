@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
-import SiteHeader from "./components/site-header";
 import { SHARE_IMAGE, SITE_NAME, SITE_URL } from "../lib/site";
 
 export const metadata: Metadata = {
@@ -62,7 +61,6 @@ export default function RootLayout({
   return (
     <html lang="en-PH">
       <body>
-        <SiteHeader />
         {children}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-H8V2X3F2SX"
