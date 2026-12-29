@@ -4,10 +4,11 @@ import SiteFooter from "../components/site-footer";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy | Did Alex Win?",
   description:
     "How DidAlexWin uses analytics, hosting and tennis data when you visit didalexwin.com.",
   path: "/privacy",
+  absoluteTitle: true,
 });
 
 export default function PrivacyPage() {

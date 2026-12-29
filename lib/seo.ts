@@ -6,6 +6,8 @@ type PageMetaInput = {
   description: string;
   path: string;
   type?: "website" | "article" | "profile";
+  /** Skip the layout title template so the rendered document title is exact. */
+  absoluteTitle?: boolean;
 };
 
 export function pageMetadata({
@@ -13,10 +15,11 @@ export function pageMetadata({
   description,
   path,
   type = "website",
+  absoluteTitle = false,
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
