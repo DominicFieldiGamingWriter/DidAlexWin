@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { PLAYER, SHARE_IMAGE, SITE_NAME, SITE_URL, absoluteUrl } from "./site";
 
+type ShareImage = {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
 type PageMetaInput = {
   title: string;
   description: string;
@@ -8,6 +15,8 @@ type PageMetaInput = {
   type?: "website" | "article" | "profile";
   /** Skip the layout title template so the rendered document title is exact. */
   absoluteTitle?: boolean;
+  /** Page-specific Open Graph / Twitter share card. Defaults to the site-wide image. */
+  shareImage?: ShareImage;
 };
 
 export function pageMetadata({
@@ -16,6 +25,7 @@ export function pageMetadata({
   path,
   type = "website",
   absoluteTitle = false,
+  shareImage = SHARE_IMAGE,
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   return {
@@ -29,13 +39,13 @@ export function pageMetadata({
       locale: "en_PH",
       title,
       description,
-      images: [SHARE_IMAGE],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [SHARE_IMAGE.url],
+      images: [shareImage.url],
     },
     robots: { index: true, follow: true },
   };

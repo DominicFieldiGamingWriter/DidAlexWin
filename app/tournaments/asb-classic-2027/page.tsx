@@ -10,6 +10,7 @@ import {
 } from "../../../lib/asb-classic-2027";
 import { getAsbClassic2027Guide } from "../../../lib/asb-classic-2027-feed";
 import { pageMetadata } from "../../../lib/seo";
+import { ASB_CLASSIC_2027_SHARE_IMAGE } from "../../../lib/site";
 
 export const revalidate = 43200;
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
   description: meta.description,
   path: meta.path,
   absoluteTitle: true,
+  shareImage: ASB_CLASSIC_2027_SHARE_IMAGE,
 });
 
 const RECAP_2026 = [
