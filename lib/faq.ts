@@ -2,6 +2,10 @@ import { getEalaDashboardFromSupabase } from "./supabase";
 import { getIndexableMatches, getUpcomingFixtures } from "./matches";
 import { formatTournament, displayPersonName } from "./format";
 
+export function latestResultFaqAnswer(summary: string) {
+  return summary.replace(/^(Yes|No)\.\s+/, "");
+}
+
 export async function getFaqItems() {
   const [data, matches, upcoming] = await Promise.all([
     getEalaDashboardFromSupabase(),
@@ -21,9 +25,9 @@ export async function getFaqItems() {
         : "The latest completed singles result for Alexandra Eala is not available yet. Check back after her next match is recorded.",
     },
     {
-      question: "What was Alex Eala's latest result today?",
+      question: "What was Alex Eala's latest result?",
       answer: latest
-        ? `${latest.summary} That is her most recent completed singles match currently listed on DidAlexWin.`
+        ? `${latestResultFaqAnswer(latest.summary)} That is her most recent completed singles match currently listed on DidAlexWin.`
         : "DidAlexWin updates Alexandra Eala's latest completed singles result automatically from WTA match data.",
     },
     {
