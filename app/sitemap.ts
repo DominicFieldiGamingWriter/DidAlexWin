@@ -1,4 +1,9 @@
 import type { MetadataRoute } from "next";
+import {
+  ASB_CLASSIC_2027_PATH,
+  asbClassic2027LastModified,
+} from "../lib/asb-classic-2027";
+import { getAsbClassic2027Guide } from "../lib/asb-classic-2027-feed";
 import { getIndexableMatches } from "../lib/matches";
 import { hubLastModified } from "../lib/sitemap";
 import { SITE_URL } from "../lib/site";
@@ -7,9 +12,10 @@ import { getEalaDashboardFromSupabase } from "../lib/supabase";
 export const revalidate = 43200;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [matches, data] = await Promise.all([
+  const [matches, data, asbClassic] = await Promise.all([
     getIndexableMatches(),
     getEalaDashboardFromSupabase(),
+    getAsbClassic2027Guide(),
   ]);
   const latestMatch = matches[0] ?? null;
   const lastmodInput = {
@@ -46,5 +52,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...matchPages];
+  const tournamentPages: MetadataRoute.Sitemap = [
+    {
+      url: new URL(ASB_CLASSIC_2027_PATH, SITE_URL).toString(),
+      lastModified: asbClassic2027LastModified(asbClassic),
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+  ];
+
+  return [...staticPages, ...tournamentPages, ...matchPages];
 }

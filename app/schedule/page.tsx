@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import JsonLd from "../components/json-ld";
 import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
+import { getAsbClassic2027Guide } from "../../lib/asb-classic-2027-feed";
 import { getUpcomingFixtures } from "../../lib/matches";
 import { graphJsonLd, pageMetadata, personJsonLd, sportsEventJsonLd } from "../../lib/seo";
 import { absoluteUrl } from "../../lib/site";
@@ -22,8 +24,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SchedulePage() {
-  const upcoming = await getUpcomingFixtures();
+  const [upcoming, asbClassic] = await Promise.all([
+    getUpcomingFixtures(),
+    getAsbClassic2027Guide(),
+  ]);
   const next = upcoming[0] ?? null;
+  const asbClassicListed = upcoming.some((fixture) => fixture.tournament === "ASB Classic");
 
   return (
     <PageShell>
@@ -53,19 +59,44 @@ export default async function SchedulePage() {
       </p>
 
       {upcoming.map((fixture) => (
-        <section className="upcoming-card" key={`${fixture.tournament}-${fixture.dateLabel}`}>
-          <div className="upcoming-main">
-            <div className="upcoming-title">{fixture.opponent}</div>
-            <div className="upcoming-event">{fixture.tournament}</div>
-            <div className="upcoming-meta">
-              <div><span>DATE</span><strong>{fixture.dateLabel}</strong></div>
-              <div><span>ROUND</span><strong>{fixture.round}</strong></div>
-              <div><span>SURFACE</span><strong>{fixture.surface ?? "—"}</strong></div>
-              <div><span>VENUE</span><strong>{fixture.venue ?? "—"}</strong></div>
+        <div key={`${fixture.tournament}-${fixture.dateLabel}`}>
+          {fixture.tournament === "ASB Classic" && (
+            <aside className="guide-callout" aria-label="Alex's Auckland opener">
+              <p>
+                <strong>Alex&apos;s Auckland opener:</strong> {asbClassic.openingMatchScheduleTime}.{" "}
+                <Link href="/tournaments/asb-classic-2027">
+                  See the Alex Eala ASB Classic 2027 guide and where to watch in the Philippines
+                </Link>
+                .
+              </p>
+            </aside>
+          )}
+          <section className="upcoming-card">
+            <div className="upcoming-main">
+              <div className="upcoming-title">{fixture.opponent}</div>
+              <div className="upcoming-event">{fixture.tournament}</div>
+              <div className="upcoming-meta">
+                <div><span>DATE</span><strong>{fixture.dateLabel}</strong></div>
+                <div><span>ROUND</span><strong>{fixture.round}</strong></div>
+                <div><span>SURFACE</span><strong>{fixture.surface ?? "—"}</strong></div>
+                <div><span>VENUE</span><strong>{fixture.venue ?? "—"}</strong></div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       ))}
+
+      {!asbClassicListed && (
+        <aside className="guide-callout" aria-label="Alex's Auckland opener">
+          <p>
+            <strong>Alex&apos;s Auckland opener:</strong> {asbClassic.openingMatchScheduleTime}.{" "}
+            <Link href="/tournaments/asb-classic-2027">
+              See the Alex Eala ASB Classic 2027 guide and where to watch in the Philippines
+            </Link>
+            .
+          </p>
+        </aside>
+      )}
 
       {next?.tournament === "ASB Classic" && (
         <p className="inner-lead schedule-note">

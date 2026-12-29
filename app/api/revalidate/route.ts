@@ -23,6 +23,7 @@ export async function POST(request: Request) {
   revalidatePath("/schedule");
   revalidatePath("/faq");
   revalidatePath("/about");
+  revalidatePath("/tournaments/asb-classic-2027");
   revalidatePath("/sitemap.xml");
   return Response.json({ revalidated: true });
 }
