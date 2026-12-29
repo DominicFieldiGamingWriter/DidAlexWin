@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV_LINKS } from "../../lib/site";
+import { HEADER_NAV_LINKS } from "../../lib/site";
 
 export default function SiteNav({
   className = "page-nav",
@@ -8,7 +8,7 @@ export default function SiteNav({
 }) {
   return (
     <nav className={className} aria-label="Primary">
-      {NAV_LINKS.map((link) => (
+      {HEADER_NAV_LINKS.map((link) => (
         <Link key={link.href} href={link.href}>
           {link.label}
         </Link>

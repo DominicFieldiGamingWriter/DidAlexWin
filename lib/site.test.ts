@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { footerNavLinks, NAV_LINKS } from "./site.ts";
+import { footerNavLinks, HEADER_NAV_LINKS, NAV_LINKS } from "./site.ts";
 
 test("keeps Season and About labels in the shared nav list", () => {
   assert.deepEqual(
@@ -9,9 +9,16 @@ test("keeps Season and About labels in the shared nav list", () => {
   );
 });
 
-test("omits the current page from the footer on every hub page", () => {
+test("omits Home from the top nav list", () => {
+  assert.deepEqual(
+    HEADER_NAV_LINKS.map((link) => link.label),
+    ["Matches", "Season", "Schedule", "FAQ", "About", "Privacy"]
+  );
+});
+
+test("always includes Home in the footer and omits the current subpage", () => {
   const expected = {
-    "/": ["Matches", "Season", "Schedule", "FAQ", "About", "Privacy"],
+    "/": ["Home", "Matches", "Season", "Schedule", "FAQ", "About", "Privacy"],
     "/matches": ["Home", "Season", "Schedule", "FAQ", "About", "Privacy"],
     "/stats": ["Home", "Matches", "Schedule", "FAQ", "About", "Privacy"],
     "/schedule": ["Home", "Matches", "Season", "FAQ", "About", "Privacy"],
