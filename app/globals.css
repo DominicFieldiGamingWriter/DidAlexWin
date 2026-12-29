@@ -440,6 +440,23 @@ body {
   margin-bottom: 0;
 }
 
+.bio-copy a,
+.inner-page .bio-copy a,
+.inner-page .inner-lead a,
+.privacy-copy a {
+  color: #0039a6;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bio-copy a:hover,
+.inner-page .bio-copy a:hover,
+.inner-page .inner-lead a:hover,
+.privacy-copy a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .stats-grid,
 .grand-slam-grid {
   display: grid;
@@ -1633,13 +1650,18 @@ footer {
   text-underline-offset: 3px;
 }
 
+.inner-page {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111a29;
+}
+
 .inner-page .inner-title {
   margin: 8px 0 14px;
   color: #111a29;
-  font-size: clamp(32px, 5vw, 52px);
-  line-height: 0.98;
+  font-size: clamp(29px, 4vw, 43px);
+  line-height: 1;
   font-weight: 900;
-  letter-spacing: -1.8px;
+  letter-spacing: -1.4px;
 }
 
 .eyebrow {
@@ -1653,8 +1675,10 @@ footer {
 .inner-lead,
 .privacy-copy p,
 .faq-item p,
-.schedule-note {
-  color: #27354a;
+.schedule-note,
+.inner-page .bio-copy,
+.inner-page .bio-copy p {
+  color: #263241;
   font-size: 16px;
   line-height: 1.65;
 }
@@ -1742,6 +1766,31 @@ footer {
   color: #111a29;
   font-size: 20px;
   line-height: 1.25;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+}
+
+.inner-page .section-card,
+.inner-page .result-card,
+.inner-page .upcoming-card,
+.inner-page .career-card,
+.inner-page .grand-slam-card {
+  border-radius: 28px;
+}
+
+.inner-page .section-title {
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 900;
+  letter-spacing: -1.4px;
+}
+
+.inner-page .match-list-copy strong {
+  font-weight: 900;
+}
+
+.inner-page .explore-grid a,
+.inner-page .page-nav a {
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .privacy-copy h2 {
@@ -1767,6 +1816,20 @@ footer {
 
   .page-nav {
     gap: 6px 14px;
+  }
+
+  .inner-page .section-card,
+  .inner-page .result-card,
+  .inner-page .upcoming-card,
+  .inner-page .career-card,
+  .inner-page .grand-slam-card {
+    padding: 27px 22px;
+    border-radius: 25px;
+  }
+
+  .inner-page .inner-title,
+  .inner-page .section-title {
+    font-size: 29px;
   }
 }
 

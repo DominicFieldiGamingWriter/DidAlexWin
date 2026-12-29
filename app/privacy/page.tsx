@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
 import { pageMetadata } from "../../lib/seo";
@@ -43,10 +42,6 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      <p className="inner-nav-links">
-        <Link href="/">Back to the latest result</Link>
-        <Link href="/about">About Alexandra Eala</Link>
-      </p>
       <SiteFooter />
     </PageShell>
   );

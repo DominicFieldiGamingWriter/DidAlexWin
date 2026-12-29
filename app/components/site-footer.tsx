@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NAV_LINKS } from "../../lib/site";
 
 export default function SiteFooter() {
   return (
@@ -16,12 +17,11 @@ export default function SiteFooter() {
           <strong>Follow on Facebook</strong>
         </a>
         <nav className="site-footer-links" aria-label="Footer">
-          <Link href="/matches">Match results</Link>
-          <Link href="/stats">Season record</Link>
-          <Link href="/schedule">Upcoming schedule</Link>
-          <Link href="/faq">FAQ</Link>
-          <Link href="/about">About Alex Eala</Link>
-          <Link href="/privacy">Privacy</Link>
+          {NAV_LINKS.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
         </nav>
         <p className="site-footer-responsible">
           Do not attempt to bet unless gambling is legal in your jurisdiction and you are of legal age. Gamble responsibly.

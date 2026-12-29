@@ -187,9 +187,10 @@ export async function getUpcomingFixtures(): Promise<UpcomingFixture[]> {
     const opponentRaw = opponentName(match);
     const opponent = !opponentRaw || opponentRaw.toUpperCase() === "TBA" ? "TBA" : opponentRaw;
     const round = match.round_name && match.round_name !== "TBA" ? roundText(match.round_name) : "TBA";
-    const dateLabel =
-      formatDateRange(match.tournament_start, match.tournament_end) ||
-      (matchDateIso(match) ? formatDate(matchDateIso(match)) : "TBA");
+    const matchIso = matchDateIso(match);
+    const dateLabel = matchIso
+      ? formatDate(matchIso)
+      : formatDateRange(match.tournament_start, match.tournament_end) || "TBA";
     const venue = match.venue ? titleCase(match.venue) : tournament === "ASB Classic" ? "Auckland" : null;
     const summary =
       opponent === "TBA"

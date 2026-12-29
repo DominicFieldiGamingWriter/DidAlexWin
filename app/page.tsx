@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getEalaDashboardFromSupabase } from "../lib/supabase";
 import { getIndexableMatches, getUpcomingFixtures } from "../lib/matches";
+import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-meta";
 import { graphJsonLd, personJsonLd, sportsEventJsonLd, websiteJsonLd } from "../lib/seo";
 import { SHARE_IMAGE, SITE_NAME, absoluteUrl } from "../lib/site";
 import JsonLd from "./components/json-ld";
@@ -38,14 +39,18 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "Did Alex Win? Yes — Alex Eala beat " + opponent
       : answer === "NO"
         ? "Did Alex Win? No — Alex Eala lost to " + opponent
-        : "Did Alex Win? Alex Eala Result Today";
-  const description =
-    answer === "YES" || answer === "NO"
-      ? "Did Alex Eala win? " + (answer === "YES" ? "Yes. " : "No. ") + "Alex Eala result today: Alexandra Eala " + (answer === "YES" ? "beat " : "lost to ") + opponent + (score ? " " + score : "") + " at the " + tournament + ", " + round + ". See her next match and season record."
-      : "Did Alex Eala win? See Alex Eala's result today, latest score, next opponent and season record.";
+        : "Did Alex Win?";
+  const description = homepageResultDescription({
+    answer,
+    opponent,
+    score,
+    tournament,
+    round,
+    playedAt: latestMatchTimestamp(latest),
+  });
 
   return {
-    title: { absolute: resultTitle },
+    title: { absolute: "Did Alex Win?" },
     description,
     alternates: { canonical: "/" },
     openGraph: {
@@ -475,18 +480,13 @@ export default async function Home() {
           Check every completed singles match, the season record, the upcoming schedule and answers to common questions.
         </p>
         <div className="explore-grid">
-          <Link href="/matches">Match results</Link>
-          <Link href="/stats">Season record</Link>
-          <Link href="/schedule">Upcoming schedule</Link>
+          <Link href="/matches">Matches</Link>
+          <Link href="/stats">Season stats</Link>
+          <Link href="/schedule">Schedule</Link>
           <Link href="/faq">FAQ</Link>
-          <Link href="/about">About Alex Eala</Link>
+          <Link href="/about">About Alex</Link>
           <Link href="/privacy">Privacy</Link>
         </div>
-        {latestPage && (
-          <p className="inner-nav-links">
-            <Link href={`/matches/${latestPage.slug}`}>Open the latest match page</Link>
-          </p>
-        )}
       </section>
 
       <section className="career-card">
