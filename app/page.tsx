@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getEalaDashboardFromSupabase } from "../lib/supabase";
+import { getAsbClassic2027Guide } from "../lib/asb-classic-2027-feed";
 import { getIndexableMatches, getUpcomingFixtures } from "../lib/matches";
 import { matchPageBySourceId } from "../lib/match-nav";
 import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-meta";
@@ -237,10 +238,11 @@ function roundText(round: unknown) {
 }
 
 export default async function Home() {
-  const [data, matches, upcoming] = await Promise.all([
+  const [data, matches, upcoming, asbClassic] = await Promise.all([
     getEalaDashboardFromSupabase(),
     getIndexableMatches(),
     getUpcomingFixtures(),
+    getAsbClassic2027Guide(),
   ]);
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://didalexwin.com";
@@ -418,6 +420,13 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <aside className="guide-callout" aria-label="2027 ASB Classic guide">
+        <p>
+          <strong>Alex Eala opens 2027 in Auckland.</strong> The No. 3 seed plays her first match at the ASB Classic on {asbClassic.openingMatchHomepageTime}.{" "}
+          <Link href="/tournaments/asb-classic-2027">Read the Alex Eala ASB Classic 2027 guide</Link>.
+        </p>
+      </aside>
 
       <OddsWidget nextMatch={data.nextMatch ? { tournament: data.nextMatch.tournament, opponent: data.nextMatch.opponent, matchTime: data.nextMatch.matchStartIso } : null} />
       <section className="recent-form-section">

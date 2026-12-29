@@ -35,6 +35,7 @@ export type CanonicalMatch = {
   category: "singles" | "doubles";
   state: "event_only" | "scheduled" | "confirmed" | "completed" | "cancelled";
   tournament_name: string | null;
+  tournament_id?: number | null;
   tournament_level: string | null;
   season_year: number | null;
   round_name: string | null;
@@ -235,7 +236,7 @@ function latestRanking(rows: Ranking[], type: "singles" | "doubles") {
 }
 
 const MATCH_SELECT =
-  "source,source_match_id,canonical_key,category,state,tournament_name,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,canonical_role,match_date,tournament_start,tournament_end,raw_match_timestamp,raw_opponent_name,updated_at";
+  "source,source_match_id,canonical_key,category,state,tournament_name,tournament_id,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,canonical_role,match_date,tournament_start,tournament_end,raw_match_timestamp,raw_opponent_name,updated_at";
 
 export async function getAllCanonicalMatches(): Promise<CanonicalMatch[]> {
   return fetchTable<CanonicalMatch>(
