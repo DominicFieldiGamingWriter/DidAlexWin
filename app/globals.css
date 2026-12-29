@@ -1725,6 +1725,10 @@ footer {
   gap: 10px 16px;
 }
 
+.site-footer-links {
+  width: 100%;
+}
+
 .match-year-card .section-title {
   margin-bottom: 12px;
 }
