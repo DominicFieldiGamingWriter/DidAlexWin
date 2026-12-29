@@ -6,6 +6,11 @@ const MATCH_PAGE_SIZE = 100;
 const MAX_MATCH_PAGES = 100;
 const MATCH_BATCH_SIZE = 100;
 const WTA = "https://api.wtatennis.com/tennis";
+const EXHIBITION_OR_UNOFFICIAL = /(exhibition|world tennis league|\bwtl\b|six kings|ultimate tennis showdown|\buts\b|hopman|kooyong|charity|invitational|showdown|game\.\s*set\.\s*celebrate|philippine arena|the six|asian games|sea games|southeast asian games)/i;
+
+function isOfficialMatchName(name: unknown) {
+  return !EXHIBITION_OR_UNOFFICIAL.test(String(name ?? ""));
+}
 const db = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false, ssl: "require", types: { json: { to: 114, from: [114, 3802], serialize: (value: unknown) => value, parse: (value: string) => JSON.parse(value) } } });
 const q = (text: string, params: unknown[] = []) => db.unsafe(text, params);
 
@@ -458,6 +463,8 @@ function asianExplicitWinner(value:unknown,ealaIsHome:boolean):boolean|null {
 }
 
 async function upsertAsianCompletedResult(match:Row, scheduleRows:Row[], resultPayload:unknown, sourceKey="") {
+  // Asian Games is outside the official WTA/ITF/Grand Slam/BJK Cup/Olympic/United Cup set.
+  return false;
   const info=match.Info&&typeof match.Info==="object"?match.Info as Row:{};
   const key=sourceKey||asianRowKey(match);
   if(!key)return false;
@@ -585,6 +592,7 @@ function asianEntryIsEala(entry:Row):boolean {
 }
 
 async function syncAsianGamesCandidate():Promise<NextMatchCandidate|null>{
+  return null;
   try{
     const existingRows=await q("select raw_json from public.eala_next_match where player_id=$1 limit 1",[EALA_ID]);
     const existingRaw=existingRows[0]?.raw_json&&typeof existingRows[0].raw_json==="object"?existingRows[0].raw_json as Row:{};
@@ -835,7 +843,7 @@ function toMatch(m:Row,category:string,exactMatchStart?:string){
     duration_seconds:num(m.durationSeconds)??num(m.duration_seconds),custom_id:text(m.customId)||null,raw_json:m};
 }
 async function upsertMatches(list:Row[],category:string,exactStarts:Map<string,string>){
-  const rows=list.map(m=>toMatch(m,category,exactStarts.get(matchKey(m,category)))).filter(Boolean) as Row[];
+  const rows=list.map(m=>toMatch(m,category,exactStarts.get(matchKey(m,category)))).filter((row)=>row && isOfficialMatchName(row.tournament_name)) as Row[];
   for(let offset=0;offset<rows.length;offset+=MATCH_BATCH_SIZE){
     const batch=rows.slice(offset,offset+MATCH_BATCH_SIZE);
     const payload=JSON.stringify(batch);
@@ -1141,6 +1149,16 @@ async function refreshCanonicalMatches() {
   // the successfully ingested source rows so stale/duplicate projections cannot
   // survive a source correction.
   await q("delete from public.eala_canonical_matches where player_id=$1",[EALA_ID]);
+  await q(
+    `delete from public.eala_matches
+     where player_id=$1
+       and (
+         tournament_name ~* $2
+         or coalesce(raw_json->>'TournamentName','') ~* $2
+         or coalesce(raw_json->>'source','') ilike '%bornan%'
+       )`,
+    [EALA_ID, EXHIBITION_OR_UNOFFICIAL.source]
+  );
   await q(`
     insert into public.eala_canonical_matches
       (player_id,source,source_match_id,canonical_key,category,state,tournament_name,tournament_id,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,raw_json,source_seen_at,updated_at)
@@ -1231,6 +1249,8 @@ async function refreshCanonicalMatches() {
         m.eala_won,m.raw_json->>'scores' as score,m.surface,m.raw_json->>'city' as venue,m.raw_json
       from public.eala_matches m
       where m.player_id=$1
+        and coalesce(m.tournament_name,'') !~* $2
+        and coalesce(m.raw_json->>'source','') not ilike '%bornan%'
     ) x
     order by x.canonical_key,
              (x.eala_won is not null) desc,
@@ -1239,7 +1259,7 @@ async function refreshCanonicalMatches() {
              (nullif(x.round_name,'') is not null and upper(x.round_name)<>'TBA') desc,
              (x.scheduled_at is not null) desc,
              x.source_match_id desc
-  `,[EALA_ID]);
+  `,[EALA_ID, EXHIBITION_OR_UNOFFICIAL.source]);
 }
 
 const SYNC_INTERVAL_12_HOURS = 12 * 60 * 60 * 1000;

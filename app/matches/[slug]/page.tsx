@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "../../components/json-ld";
 import PageShell from "../../components/page-shell";
 import SiteFooter from "../../components/site-footer";
-import { getIndexableMatches, getMatchBySlug } from "../../../lib/matches";
+import { getIndexableMatches, getMatchBySlug, shouldRedirectExcludedMatchSlug } from "../../../lib/matches";
 import { graphJsonLd, pageMetadata, personJsonLd, sportsEventJsonLd } from "../../../lib/seo";
 import { absoluteUrl } from "../../../lib/site";
 
@@ -20,6 +20,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  if (await shouldRedirectExcludedMatchSlug(slug)) {
+    permanentRedirect("/matches");
+  }
   const match = await getMatchBySlug(slug);
   if (!match) {
     return { title: "Match not found", robots: { index: false, follow: false } };
@@ -37,6 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function MatchPage({ params }: Props) {
   const { slug } = await params;
+  if (await shouldRedirectExcludedMatchSlug(slug)) {
+    permanentRedirect("/matches");
+  }
   const match = await getMatchBySlug(slug);
   if (!match) notFound();
 
