@@ -17,5 +17,12 @@ export async function POST(request: Request) {
   if (!matchesSecret(candidate, expected)) return Response.json({ error: "Unauthorized." }, { status: 401 });
   revalidateTag("eala-dashboard");
   revalidatePath("/");
+  revalidatePath("/matches");
+  revalidatePath("/matches/[slug]", "page");
+  revalidatePath("/stats");
+  revalidatePath("/schedule");
+  revalidatePath("/faq");
+  revalidatePath("/about");
+  revalidatePath("/sitemap.xml");
   return Response.json({ revalidated: true });
 }
