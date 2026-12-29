@@ -26,6 +26,13 @@ export const SHARE_IMAGE = {
   alt: "Did Alex Win? — Alexandra Eala tennis scores and schedule",
 } as const;
 
+export const ASB_CLASSIC_2027_SHARE_IMAGE = {
+  url: "/og-asb-classic-2027.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Alex Eala at the 2027 ASB Classic in Auckland — No. 3 seed, opening match 5 January",
+} as const;
+
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/matches", label: "Matches" },
