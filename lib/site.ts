@@ -36,6 +36,8 @@ export const NAV_LINKS = [
   { href: "/privacy", label: "Privacy" },
 ] as const;
 
+export const HEADER_NAV_LINKS = NAV_LINKS.filter((link) => link.href !== "/");
+
 export function isCurrentFooterPage(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -43,7 +45,10 @@ export function isCurrentFooterPage(pathname: string, href: string) {
 
 export function footerNavLinks(pathname: string | null) {
   if (!pathname) return NAV_LINKS;
-  return NAV_LINKS.filter((link) => !isCurrentFooterPage(pathname, link.href));
+  return NAV_LINKS.filter((link) => {
+    if (link.href === "/") return true;
+    return !isCurrentFooterPage(pathname, link.href);
+  });
 }
 
 export function absoluteUrl(path = "/") {

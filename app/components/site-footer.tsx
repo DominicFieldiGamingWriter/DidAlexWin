@@ -30,7 +30,18 @@ export default function SiteFooter() {
         </p>
         <nav className="site-footer-links" aria-label="Footer">
           {links.map((link) => (
-            <Link key={link.href} href={link.href}>
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={(event) => {
+                if (link.href !== "/" || pathname !== "/") return;
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+                  return;
+                }
+                event.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
               {link.label}
             </Link>
           ))}
