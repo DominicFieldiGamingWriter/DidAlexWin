@@ -7,6 +7,7 @@ import { graphJsonLd, personJsonLd, sportsEventJsonLd, websiteJsonLd } from "../
 import { SHARE_IMAGE, SITE_NAME, absoluteUrl } from "../lib/site";
 import JsonLd from "./components/json-ld";
 import SiteFooter from "./components/site-footer";
+import SiteNav from "./components/site-nav";
 import OddsWidget from "./odds-widget";
 import RefreshOnInterval from "./refresh";
 import ShareWidget from "./share-widget";
@@ -306,6 +307,8 @@ export default async function Home() {
           {answer}
         </div>
       </div>
+
+      <SiteNav className="page-nav hero-nav" />
 
       <section className="season-update" aria-label="Season update">
         <span className="season-update-label">SEASON UPDATE</span>
