@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CtaArrow from "../../components/cta-arrow";
 import JsonLd from "../../components/json-ld";
 import PageShell from "../../components/page-shell";
 import SiteFooter from "../../components/site-footer";
@@ -189,9 +190,12 @@ export default async function AsbClassic2027Page() {
                 The draw is on <strong>Saturday, 2 January 2027</strong>.
               </>
             )}{" "}
-            Follow her opponent and subsequent matches on the{" "}
-            <Link href="/schedule">Alex Eala schedule page</Link>.
+            Follow her opponent and subsequent matches on the Alex Eala schedule page.
           </p>
+          <Link className="action-cta" href="/schedule">
+            Alex Eala schedule page
+            <CtaArrow />
+          </Link>
         </section>
 
         <section className="section-card">
@@ -248,9 +252,12 @@ export default async function AsbClassic2027Page() {
             Noong 2026 ASB Classic, napanood si Alex sa{" "}
             <strong>Premier Sports 2 (Cignal Channel 273 HD)</strong> at <strong>Cignal Play</strong>, at
             nag-anunsyo rin ng live coverage ang <strong>Blast TV</strong>. Abangan ang opisyal na anunsyo
-            bago mag-subscribe, at{" "}
-            <Link href="/schedule">i-check dito ang latest schedule ni Alex Eala</Link>. Laban, Alex!
+            bago mag-subscribe. Laban, Alex!
           </p>
+          <Link className="action-cta" href="/schedule">
+            i-check dito ang latest schedule ni Alex Eala
+            <CtaArrow />
+          </Link>
         </section>
 
         <section className="section-card">

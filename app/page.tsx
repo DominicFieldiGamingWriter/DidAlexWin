@@ -10,6 +10,7 @@ import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-m
 import { graphJsonLd, personJsonLd, sportsEventJsonLd, websiteJsonLd } from "../lib/seo";
 import { SHARE_IMAGE, SITE_NAME, absoluteUrl } from "../lib/site";
 import BrandHero from "./components/brand-hero";
+import CtaArrow from "./components/cta-arrow";
 import JsonLd from "./components/json-ld";
 import SiteFooter from "./components/site-footer";
 import SiteNav from "./components/site-nav";
@@ -398,9 +399,16 @@ export default async function Home() {
 
       <aside className="guide-callout" aria-label="2027 ASB Classic guide">
         <p>
-          <strong>Alex Eala opens 2027 in Auckland.</strong> The No. 3 seed plays her first match at the ASB Classic on {asbClassic.openingMatchHomepageTime}.{" "}
-          <Link href="/tournaments/asb-classic-2027">Read the Alex Eala ASB Classic 2027 guide</Link>.
+          <strong>Alex Eala opens 2027 in Auckland.</strong> The No. 3 seed plays her first match at the ASB Classic on {asbClassic.openingMatchHomepageTime}.
         </p>
+        <Link className="action-cta" href="/tournaments/asb-classic-2027">
+          Read the Alex Eala ASB Classic 2027 guide
+          <CtaArrow />
+        </Link>
+        <Link className="action-cta" href="/schedule">
+          See Alex Eala&apos;s fixtures and where to watch
+          <CtaArrow />
+        </Link>
       </aside>
 
       <OddsWidget nextMatch={data.nextMatch ? { tournament: data.nextMatch.tournament, opponent: data.nextMatch.opponent, matchTime: data.nextMatch.matchStartIso } : null} />
