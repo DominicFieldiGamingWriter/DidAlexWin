@@ -46,18 +46,16 @@ export function OddsCard({ odds }: { odds: UpcomingOdds | null }) {
 
 export default function OddsWidget({ nextMatch }: Props) {
   const [odds, setOdds] = useState<UpcomingOdds | null>(null);
-  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    if (!nextMatch?.opponent || nextMatch.opponent === "TBA") { setOdds(null); setLoaded(true); return; }
+    if (!nextMatch?.opponent || nextMatch.opponent === "TBA") { setOdds(null); return; }
     const params = new URLSearchParams({ tournament: nextMatch.tournament, opponent: nextMatch.opponent });
     if (nextMatch.matchTime) params.set("matchTime", nextMatch.matchTime);
     const controller = new AbortController();
     fetch("/api/odds?" + params.toString(), { signal: controller.signal })
       .then(response => { if (!response.ok) throw new Error("Odds request failed"); return response.json() as Promise<UpcomingOdds | null>; })
-      .then(value => { setOdds(value); setLoaded(true); })
-      .catch(error => { if (error instanceof Error && error.name !== "AbortError") { setOdds(null); setLoaded(true); } });
+      .then(setOdds)
+      .catch(error => { if (error instanceof Error && error.name !== "AbortError") setOdds(null); });
     return () => controller.abort();
   }, [nextMatch?.tournament, nextMatch?.opponent, nextMatch?.matchTime]);
-  if (!loaded) return null;
   return <OddsCard odds={odds} />;
 }

@@ -45,9 +45,9 @@ test("renders the bet CTA arrow even when no odds are showing", () => {
   const fixture = readFileSync(new URL("./fixtures/odds-card-no-odds.html", import.meta.url), "utf8");
 
   assert.match(odds, /export function OddsCard/);
-  assert.match(odds, /if \(!loaded\) return null;/);
   assert.match(odds, /return <OddsCard odds=\{odds\} \/>;/);
   assert.equal(odds.includes("if (!odds?.matchWinner && !odds?.spread) return null;"), false);
+  assert.equal(odds.includes("if (!loaded) return null;"), false);
   assert.match(odds, /Click here to bet\.<CtaArrow \/>/);
   assert.match(odds, /Odds are not available yet/);
 
