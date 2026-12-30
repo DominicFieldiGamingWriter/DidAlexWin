@@ -2020,6 +2020,23 @@ footer {
   }
 }
 
+@media (max-width: 400px) {
+  .site-footer-links {
+    gap: 4px;
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+    padding-inline: 4px;
+  }
+
+  .site-footer-links a {
+    font-size: clamp(10px, 3.1vw, 12px);
+    font-weight: 800;
+    white-space: nowrap;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+}
+
 .guide-callout {
   width: 100%;
   margin-top: 18px;
