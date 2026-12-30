@@ -35,12 +35,23 @@ test("always includes Home in the footer and omits the current subpage", () => {
   }
 });
 
-test("includes Home on subpages and omits Matches on match detail pages", () => {
+test("includes Home and Matches on match detail pages", () => {
   assert.deepEqual(
     footerNavLinks("/matches/claire-liu").map((link) => link.label),
-    ["Home", "Season", "Schedule", "FAQ", "About", "Privacy"]
+    ["Home", "Matches", "Season", "Schedule", "FAQ", "About", "Privacy"]
   );
   assert.equal(footerNavLinks("/matches/claire-liu")[0]?.href, "/");
+});
+
+test("treats a trailing slash as the same footer page", () => {
+  assert.deepEqual(
+    footerNavLinks("/matches/").map((link) => link.label),
+    ["Home", "Season", "Schedule", "FAQ", "About", "Privacy"]
+  );
+  assert.deepEqual(
+    footerNavLinks("/matches/claire-liu/").map((link) => link.label),
+    ["Home", "Matches", "Season", "Schedule", "FAQ", "About", "Privacy"]
+  );
 });
 
 test("keeps the full footer list on pages without a matching nav item", () => {
