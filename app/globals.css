@@ -1460,6 +1460,9 @@ footer {
 .next-match-odds-card .odds-price {
   min-width: 72px;
   padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 8px;
   background: #26364f;
   border: 1px solid #3b4d69;
@@ -2134,6 +2137,22 @@ footer {
     padding: 10px 8px;
     font-size: 13px;
   }
+}
+
+/* Shared trailing arrow for call-to-action buttons. */
+.cta-arrow {
+  display: inline-block;
+  margin-left: 0.4em;
+  color: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.cta-with-arrow:hover .cta-arrow,
+.cta-with-arrow:focus-visible .cta-arrow {
+  transform: translateX(2px);
 }
 
 .inner-page .brand-home-link {

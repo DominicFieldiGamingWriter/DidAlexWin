@@ -1,5 +1,7 @@
 "use client";
 
+import CtaArrow from "./components/cta-arrow";
+
 type ShareWidgetProps = {
   result: string;
   tournament: string;
@@ -54,7 +56,7 @@ export default function ShareWidget({
         </div>
         <div className="share-buttons">
           <a
-            className="share-button share-button-facebook"
+            className="share-button share-button-facebook cta-with-arrow"
             href={facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -62,9 +64,10 @@ export default function ShareWidget({
             onClick={() => trackShare("facebook")}
           >
             FACEBOOK
+            <CtaArrow label="FACEBOOK" />
           </a>
           <a
-            className="share-button share-button-x"
+            className="share-button share-button-x cta-with-arrow"
             href={xUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -72,6 +75,7 @@ export default function ShareWidget({
             onClick={() => trackShare("x")}
           >
             X (TWITTER)
+            <CtaArrow label="X (TWITTER)" />
           </a>
         </div>
       </div>
