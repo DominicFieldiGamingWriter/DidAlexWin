@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CtaArrow from "../components/cta-arrow";
 import JsonLd from "../components/json-ld";
 import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
@@ -63,12 +64,12 @@ export default async function SchedulePage() {
           {fixture.tournament === "ASB Classic" && (
             <aside className="guide-callout" aria-label="Alex's Auckland opener">
               <p>
-                <strong>Alex&apos;s Auckland opener:</strong> {asbClassic.openingMatchScheduleTime}.{" "}
-                <Link href="/tournaments/asb-classic-2027">
-                  See the Alex Eala ASB Classic 2027 guide and where to watch in the Philippines
-                </Link>
-                .
+                <strong>Alex&apos;s Auckland opener:</strong> {asbClassic.openingMatchScheduleTime}.
               </p>
+              <Link className="action-cta" href="/tournaments/asb-classic-2027">
+                See the Alex Eala ASB Classic 2027 guide and where to watch in the Philippines
+                <CtaArrow />
+              </Link>
             </aside>
           )}
           <section className="upcoming-card">
@@ -89,12 +90,12 @@ export default async function SchedulePage() {
       {!asbClassicListed && (
         <aside className="guide-callout" aria-label="Alex's Auckland opener">
           <p>
-            <strong>Alex&apos;s Auckland opener:</strong> {asbClassic.openingMatchScheduleTime}.{" "}
-            <Link href="/tournaments/asb-classic-2027">
-              See the Alex Eala ASB Classic 2027 guide and where to watch in the Philippines
-            </Link>
-            .
+            <strong>Alex&apos;s Auckland opener:</strong> {asbClassic.openingMatchScheduleTime}.
           </p>
+          <Link className="action-cta" href="/tournaments/asb-classic-2027">
+            See the Alex Eala ASB Classic 2027 guide and where to watch in the Philippines
+            <CtaArrow />
+          </Link>
         </aside>
       )}
 
