@@ -40,20 +40,13 @@ test("keeps share buttons and odds chips free of CTA arrows", () => {
   assert.equal(footer.includes("CtaArrow"), false);
 });
 
-test("renders the bet CTA arrow even when no odds are showing", () => {
+test("keeps homepage odds-card visibility the same as main", () => {
   const odds = readFileSync(new URL("../app/odds-widget.tsx", import.meta.url), "utf8");
-  const fixture = readFileSync(new URL("./fixtures/odds-card-no-odds.html", import.meta.url), "utf8");
 
-  assert.match(odds, /export function OddsCard/);
-  assert.match(odds, /return <OddsCard odds=\{odds\} \/>;/);
-  assert.equal(odds.includes("if (!odds?.matchWinner && !odds?.spread) return null;"), false);
-  assert.equal(odds.includes("if (!loaded) return null;"), false);
+  assert.match(odds, /if \(!odds\?\.matchWinner && !odds\?\.spread\) return null;/);
+  assert.equal(odds.includes("Odds are not available yet"), false);
+  assert.equal(odds.includes("odds-unavailable"), false);
   assert.match(odds, /Click here to bet\.<CtaArrow \/>/);
-  assert.match(odds, /Odds are not available yet/);
-
-  assert.match(fixture, /Click here to bet\. →/);
-  assert.equal(fixture.includes("odds-price"), false);
-  assert.equal((fixture.match(/→/g) ?? []).length, 1);
 });
 
 test("adds the shared CTA arrow to fixtures and where-to-watch action buttons", () => {
