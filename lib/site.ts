@@ -45,9 +45,13 @@ export const NAV_LINKS = [
 
 export const HEADER_NAV_LINKS = NAV_LINKS.filter((link) => link.href !== "/");
 
+function normalizeFooterPath(path: string) {
+  if (path.length > 1 && path.endsWith("/")) return path.slice(0, -1);
+  return path;
+}
+
 export function isCurrentFooterPage(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  return normalizeFooterPath(pathname) === normalizeFooterPath(href);
 }
 
 export function footerNavLinks(pathname: string | null) {
