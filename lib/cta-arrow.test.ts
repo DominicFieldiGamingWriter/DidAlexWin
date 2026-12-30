@@ -34,8 +34,11 @@ test("keeps share buttons and odds chips free of CTA arrows", () => {
   assert.match(odds, /<strong className="odds-price">\{odds\.matchWinner\.opponent\}<\/strong>/);
   assert.match(odds, /Click here to bet\.<CtaArrow \/>/);
 
-  assert.equal(css.includes(".cta-arrow"), false);
+  assert.equal(css.includes(".cta-arrow {"), false);
   assert.equal(css.includes("translateX(2px)"), false);
+  assert.match(css, /\.cta-arrow-keep/);
+  assert.match(css, /@media \(max-width: 414px\)/);
+  assert.match(css, /\.page-nav\.hero-nav a \{[\s\S]*min-height: 32px/);
   assert.equal(nav.includes("CtaArrow"), false);
   assert.equal(footer.includes("CtaArrow"), false);
 });
@@ -55,7 +58,9 @@ test("adds the shared CTA arrow to fixtures and where-to-watch action buttons", 
   const asb = readFileSync(new URL("../app/tournaments/asb-classic-2027/page.tsx", import.meta.url), "utf8");
   const arrow = readFileSync(new URL("../app/components/cta-arrow.tsx", import.meta.url), "utf8");
 
-  assert.match(arrow, /return <> →<\/>;/);
+  assert.match(arrow, /\\u00A0/);
+  assert.match(arrow, /cta-arrow-keep/);
+  assert.match(arrow, /→/);
   assert.match(home, /Read the Alex Eala ASB Classic 2027 guide/);
   assert.match(home, /See Alex Eala&apos;s fixtures and where to watch/);
   assert.match(home, /<CtaArrow \/>/);

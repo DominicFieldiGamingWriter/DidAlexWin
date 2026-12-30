@@ -2180,10 +2180,12 @@ footer {
   }
 }
 
+.cta-arrow-keep {
+  white-space: nowrap;
+}
+
 .action-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   margin-top: 12px;
   padding: 10px 16px;
   border-radius: 8px;
@@ -2204,7 +2206,7 @@ footer {
 
 .guide-callout .action-cta,
 .guide-copy .action-cta {
-  display: flex;
+  display: block;
   width: 100%;
   margin-top: 10px;
 }
@@ -2219,5 +2221,23 @@ footer {
 @media (max-width: 820px) {
   .inner-page > .page-nav.hero-nav {
     margin-top: 16px;
+  }
+}
+
+@media (max-width: 414px) {
+  .page-nav.hero-nav {
+    flex-wrap: nowrap;
+    gap: 0 clamp(3px, 1.4vw, 8px);
+    width: calc(100% + 12px);
+    max-width: none;
+    margin-left: -6px;
+    margin-right: -6px;
+  }
+
+  .page-nav.hero-nav a {
+    font-size: clamp(10px, 3.05vw, 12px);
+    min-height: 32px;
+    padding: 4px 0;
+    white-space: nowrap;
   }
 }
