@@ -1,3 +1,8 @@
+import {
+  formatNextMatchDate,
+  formatNextMatchPhilippinesTime,
+  formatNextMatchUtcTime,
+} from "./next-match-time";
 import { isOfficialMatch } from "./official-matches";
 
 export type WtaMatch = Record<string, unknown>;
@@ -295,9 +300,9 @@ export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {
       round: next.round_name ?? "TBA",
       opponent: next.opponent ?? "TBA",
       date: next.match_date
-        ? new Date(next.match_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+        ? formatNextMatchDate(next.match_date)
         : next.match_start
-          ? new Date(next.match_start).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+          ? formatNextMatchDate(next.match_start)
           : next.tournament_start
             ? (() => {
                 const start = new Date(next.tournament_start);
@@ -314,12 +319,8 @@ export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {
       tournamentEnd: next.tournament_end ?? "",
       timeKnown: Boolean(next.match_start),
       matchStartIso: next.match_start ?? null,
-      matchTime: next.match_start
-        ? new Date(next.match_start).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })
-        : null,
-      matchTimePhilippines: next.match_start
-        ? new Date(next.match_start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Manila" }).replace(":00", "").replace(" AM", "am").replace(" PM", "pm") + " PHT"
-        : null,
+      matchTime: next.match_start ? formatNextMatchUtcTime(next.match_start) : null,
+      matchTimePhilippines: next.match_start ? formatNextMatchPhilippinesTime(next.match_start) : null,
     } : null,
     singlesRank: latestRanking(rankings, "singles"),
     doublesRank: latestRanking(rankings, "doubles"),

@@ -6,6 +6,7 @@ import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
 import { getAsbClassic2027Guide } from "../../lib/asb-classic-2027-feed";
 import { getUpcomingFixtures } from "../../lib/matches";
+import { applyAsbClassicOpeningTimeToFixture } from "../../lib/next-match-time";
 import { graphJsonLd, pageMetadata, personJsonLd, sportsEventJsonLd } from "../../lib/seo";
 import { absoluteUrl } from "../../lib/site";
 
@@ -29,8 +30,11 @@ export default async function SchedulePage() {
     getUpcomingFixtures(),
     getAsbClassic2027Guide(),
   ]);
-  const next = upcoming[0] ?? null;
-  const asbClassicListed = upcoming.some((fixture) => fixture.tournament === "ASB Classic");
+  const fixtures = upcoming.map((fixture) =>
+    applyAsbClassicOpeningTimeToFixture(fixture, asbClassic.openingMatchTimeIso)
+  );
+  const next = fixtures[0] ?? null;
+  const asbClassicListed = fixtures.some((fixture) => fixture.tournament === "ASB Classic");
 
   return (
     <PageShell>
@@ -59,7 +63,7 @@ export default async function SchedulePage() {
           : "Alexandra Eala's next opponent has not been published yet. This page will update when the next tournament or draw is confirmed."}
       </p>
 
-      {upcoming.map((fixture) => (
+      {fixtures.map((fixture) => (
         <div key={`${fixture.tournament}-${fixture.dateLabel}`}>
           {fixture.tournament === "ASB Classic" && (
             <aside className="guide-callout" aria-label="Alex's Auckland opener">
