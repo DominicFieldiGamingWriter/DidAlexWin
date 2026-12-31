@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getEalaDashboardFromSupabase } from "../lib/supabase";
 import { getAsbClassic2027Guide } from "../lib/asb-classic-2027-feed";
 import { getIndexableMatches, getUpcomingFixtures } from "../lib/matches";
+import { applyAsbClassicOpeningTimeToNextMatch } from "../lib/next-match-time";
 import { matchPageBySourceId } from "../lib/match-nav";
 import { resultText } from "../lib/result";
 import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-meta";
@@ -244,6 +245,10 @@ export default async function Home() {
   const latest = data.latestMatch;
   const latestPage = matchPageBySourceId(matches, latest?.source_match_id) ?? matches[0] ?? null;
   const nextFixture = upcoming[0] ?? null;
+  const nextMatch = applyAsbClassicOpeningTimeToNextMatch(
+    data.nextMatch,
+    asbClassic.openingMatchTimeIso
+  );
   const structuredData = graphJsonLd([
     websiteJsonLd(),
     personJsonLd(),
@@ -288,7 +293,7 @@ export default async function Home() {
   return (
     <main className="page">
       <JsonLd data={structuredData} />
-      <RefreshOnInterval matchStart={data.nextMatch?.matchStartIso ?? null} />
+      <RefreshOnInterval matchStart={nextMatch?.matchStartIso ?? null} />
 
       <BrandHero answer={answer} />
 
@@ -376,21 +381,21 @@ export default async function Home() {
         <div className="upcoming-card">
           <div className="upcoming-main">
             <div className="upcoming-title">
-              {data.nextMatch ? displayPersonName(data.nextMatch.opponent) : "Waiting for next competitive scheduled fixture"}
+              {nextMatch ? displayPersonName(nextMatch.opponent) : "Waiting for next competitive scheduled fixture"}
             </div>
             <div className="upcoming-event">
-              {data.nextMatch ? formatTournament(data.nextMatch.tournament) : "Next tournament information unavailable"}
+              {nextMatch ? formatTournament(nextMatch.tournament) : "Next tournament information unavailable"}
             </div>
             <div className="upcoming-meta">
-              <div><span>DATE</span><strong>{data.nextMatch?.date ?? "—"}</strong></div>
-              <div><span>ROUND</span><strong>{data.nextMatch?.round ? roundText(data.nextMatch.round) : "—"}</strong></div>
+              <div><span>DATE</span><strong>{nextMatch?.date ?? "—"}</strong></div>
+              <div><span>ROUND</span><strong>{nextMatch?.round ? roundText(nextMatch.round) : "—"}</strong></div>
               <div className="upcoming-time-box">
                 <span>PH TIME</span>
-                <strong>{data.nextMatch?.matchTimePhilippines ?? "TBA"}</strong>
+                <strong>{nextMatch?.matchTimePhilippines ?? "TBA"}</strong>
               </div>
               <div className="upcoming-time-box">
                 <span>UTC</span>
-                <strong>{data.nextMatch?.matchTime ?? "TBA"}</strong>
+                <strong>{nextMatch?.matchTime ?? "TBA"}</strong>
               </div>
             </div>
           </div>
@@ -411,7 +416,7 @@ export default async function Home() {
         </Link>
       </aside>
 
-      <OddsWidget nextMatch={data.nextMatch ? { tournament: data.nextMatch.tournament, opponent: data.nextMatch.opponent, matchTime: data.nextMatch.matchStartIso } : null} />
+      <OddsWidget nextMatch={nextMatch ? { tournament: nextMatch.tournament, opponent: nextMatch.opponent, matchTime: nextMatch.matchStartIso } : null} />
       <section className="recent-form-section">
         <div className="recent-form">
           <div className="recent-form-heading">
