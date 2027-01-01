@@ -268,7 +268,7 @@ export default async function Home() {
     ...(nextFixture
       ? [
           sportsEventJsonLd({
-            name: `${nextFixture.tournament}${nextFixture.startDate ? ` ${nextFixture.startDate.slice(0, 4)}` : ""}`,
+            name: `${nextFixture.tournament}${nextFixture.startDate?.match(/\b(20\d{2})\b/) ? ` ${nextFixture.startDate.match(/\b(20\d{2})\b/)?.[1]}` : ""}`,
             description: nextFixture.summary,
             startDate: nextFixture.startDate,
             endDate: nextFixture.endDate,
@@ -532,7 +532,7 @@ export default async function Home() {
             <div><span>Win rate</span><strong>{(data.singlesRecord.wins + data.singlesRecord.losses) ? ((data.singlesRecord.wins / (data.singlesRecord.wins + data.singlesRecord.losses)) * 100).toFixed(1) + "%" : "—"}</strong></div>
             <div><span>Titles</span><strong>{data.singlesTitles}</strong></div>
             <div className="stat-current"><span>Current ranking</span><strong>{data.singlesRank ? `No. ${data.singlesRank}` : "—"}</strong></div>
-            <div><span>Career high</span><strong>No. {data.highestSinglesRank ?? "—"}</strong></div>
+            {data.highestSinglesRank ? <div><span>Career high</span><strong>No. {data.highestSinglesRank}</strong></div> : null}
           </div></div>
           <div className="stats-column"><h3 className="doubles-heading">DOUBLES</h3><div className="stats-list">
             <div><span>Match record</span><strong>{data.doublesRecord.wins}W – {data.doublesRecord.losses}L</strong></div>
@@ -540,7 +540,7 @@ export default async function Home() {
             <div><span>Win rate</span><strong>{(data.doublesRecord.wins + data.doublesRecord.losses) ? ((data.doublesRecord.wins / (data.doublesRecord.wins + data.doublesRecord.losses)) * 100).toFixed(1) + "%" : "—"}</strong></div>
             <div><span>Titles</span><strong>{data.doublesTitles}</strong></div>
             <div className="stat-current"><span>Current ranking</span><strong>{data.doublesRank ? `No. ${data.doublesRank}` : "—"}</strong></div>
-            <div><span>Career high</span><strong>No. {data.highestDoublesRank ?? "—"}</strong></div>
+            {data.highestDoublesRank ? <div><span>Career high</span><strong>No. {data.highestDoublesRank}</strong></div> : null}
           </div></div>
         </div>
       </section>

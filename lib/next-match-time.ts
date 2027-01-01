@@ -24,6 +24,11 @@ function isAsbClassicTournament(tournament: string) {
   return /\basb classic\b/.test(text) || text === "auckland";
 }
 
+function isAsbClassicOpener(round: string | null | undefined) {
+  const value = (round ?? "").trim().toUpperCase();
+  return !value || value === "TBA" || value === "R32" || value === "ROUND OF 32" || value === "1";
+}
+
 export function formatNextMatchDate(iso: string) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
@@ -74,6 +79,7 @@ export function applyAsbClassicOpeningTimeToNextMatch<T extends NextMatchTimeFie
 ): T | null {
   if (!nextMatch) return null;
   if (!isAsbClassicTournament(nextMatch.tournament)) return nextMatch;
+  if (!isAsbClassicOpener(nextMatch.round)) return nextMatch;
   if (hasClockTime(nextMatch.matchStartIso)) return nextMatch;
   if (!hasClockTime(openingMatchTimeIso)) return nextMatch;
 
@@ -93,6 +99,7 @@ export function applyAsbClassicOpeningTimeToFixture<T extends UpcomingFixtureTim
   openingMatchTimeIso: string | null | undefined
 ): T {
   if (!isAsbClassicTournament(fixture.tournament)) return fixture;
+  if (!isAsbClassicOpener(fixture.round)) return fixture;
   if (hasClockTime(fixture.matchStartIso)) return fixture;
   if (!hasClockTime(openingMatchTimeIso)) return fixture;
 

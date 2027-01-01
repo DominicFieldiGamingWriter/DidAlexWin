@@ -46,21 +46,44 @@ function inclusiveDateEnd(value: unknown) {
   return Date.parse(inclusive);
 }
 const ASB_CLASSIC_2027_OPENING_ISO = "2027-01-05T04:30:00.000Z";
+function isoTimestamp(value: unknown): string | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString();
+  const raw = typeof value === "string" ? value.trim() : value == null ? "" : String(value).trim();
+  if (!raw) return null;
+  const normalized = raw.includes("T") || raw.includes("GMT") ? raw : raw.replace(" ", "T");
+  const withOffset = /[+-]\d{2}$/.test(normalized) ? normalized + ":00" : normalized;
+  const parsed = Date.parse(withOffset);
+  return Number.isNaN(parsed) ? null : new Date(parsed).toISOString();
+}
+function isOpenerRound(round: string | null | undefined) {
+  const value = String(round ?? "").trim().toUpperCase();
+  return !value || value === "TBA" || value === "R32" || value === "1";
+}
 function isAsbClassic2027(match: { tournament:string; tournamentStart:string|null }) {
   const name = match.tournament.toLowerCase();
-  const year = (match.tournamentStart ?? "").slice(0,4);
+  const year = isoTimestamp(match.tournamentStart)?.slice(0,4) ?? "";
   return (/\basb classic\b/.test(name) || /\bauckland\b/.test(name)) && (year === "2027" || year === "");
 }
-function seedAsbClassic2027Opener(match: NextMatchCandidate): NextMatchCandidate {
-  if (!isAsbClassic2027(match) || match.matchStart) return match;
+function withIsoTournamentDates(match: NextMatchCandidate): NextMatchCandidate {
   return {
     ...match,
-    roundName: match.roundName || "TBA",
-    opponent: match.opponent || "TBA",
-    matchDate: match.matchDate || "2027-01-05",
+    matchDate: match.matchDate ? (isoTimestamp(match.matchDate)?.slice(0,10) ?? match.matchDate) : null,
+    matchStart: match.matchStart ? isoTimestamp(match.matchStart) : null,
+    tournamentStart: isoTimestamp(match.tournamentStart),
+    tournamentEnd: isoTimestamp(match.tournamentEnd),
+  };
+}
+function seedAsbClassic2027Opener(match: NextMatchCandidate): NextMatchCandidate {
+  const normalized = withIsoTournamentDates(match);
+  if (!isAsbClassic2027(normalized) || normalized.matchStart || !isOpenerRound(normalized.roundName)) return normalized;
+  return {
+    ...normalized,
+    roundName: normalized.roundName || "TBA",
+    opponent: normalized.opponent || "TBA",
+    matchDate: normalized.matchDate || "2027-01-05",
     matchStart: ASB_CLASSIC_2027_OPENING_ISO,
-    surface: match.surface || "Hard",
-    venue: match.venue || "Auckland",
+    surface: normalized.surface || "Hard",
+    venue: normalized.venue || "Auckland",
   };
 }
 function exactMatchStart(m: Row) {
@@ -1679,11 +1702,11 @@ async function sync(force=false){
           tournament:String(retained.tournament),
           roundName:String(retained.round_name??"TBA"),
           opponent:String(retained.opponent??"TBA"),
-          matchDate:retained.match_date?String(retained.match_date).slice(0,10):null,
-          matchStart:retained.match_start?String(retained.match_start):null,
+          matchDate:isoTimestamp(retained.match_date)?.slice(0,10) ?? null,
+          matchStart:isoTimestamp(retained.match_start),
           confidence:retained.opponent && String(retained.opponent).toUpperCase()!=="TBA"?"match":"event",
-          tournamentStart:retained.tournament_start?String(retained.tournament_start):null,
-          tournamentEnd:retained.tournament_end?String(retained.tournament_end):null,
+          tournamentStart:isoTimestamp(retained.tournament_start),
+          tournamentEnd:isoTimestamp(retained.tournament_end),
           surface:retained.surface?String(retained.surface):null,
           venue:retained.venue?String(retained.venue):null,
           sourceEventId:retained.source_event_id?Number(retained.source_event_id):null,
@@ -1702,7 +1725,7 @@ async function sync(force=false){
     if(selectedNextMatch){
       const nextDate = selectedNextMatch.matchDate || null;
       const nextTime = selectedNextMatch.matchStart || null;
-      const nextSeason = Number((nextDate || selectedNextMatch.tournamentStart || "").slice(0,4)) || null;
+      const nextSeason = Number((isoTimestamp(nextDate) || selectedNextMatch.tournamentStart || "").slice(0,4)) || null;
       const nextSource = selectedNextMatch.source.startsWith("bornan") ? "bornan" : "wta";
       const nextSourceId = text(selectedNextMatch.rawJson.draw_match_id) ||
         text(selectedNextMatch.rawJson.match_key) ||

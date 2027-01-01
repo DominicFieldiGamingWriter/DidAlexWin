@@ -1,5 +1,6 @@
 import {
   canonicalFixtureFromNextMatch,
+  isoTimestamp,
   type NextMatchTableRow,
 } from "./next-match-fallback";
 import {
@@ -65,6 +66,7 @@ export type CanonicalMatch = {
 };
 
 type Ranking = { ranking_type: "singles" | "doubles"; ranking: number | null };
+type StatsRow = { highest_singles_ranking: number | null; highest_doubles_ranking: number | null };
 type NextMatch = {
   tournament: string;
   round_name: string | null;
@@ -260,8 +262,17 @@ async function getRetainedNextMatch(): Promise<NextMatchTableRow | null> {
   return rows[0] ?? null;
 }
 
+function withIsoTournamentDates(match: CanonicalMatch): CanonicalMatch {
+  if (match.canonical_role !== "next_fixture") return match;
+  return {
+    ...match,
+    tournament_start: isoTimestamp(match.tournament_start) ?? match.tournament_start,
+    tournament_end: isoTimestamp(match.tournament_end) ?? match.tournament_end,
+  };
+}
+
 export async function getCanonicalMatches(): Promise<CanonicalMatch[]> {
-  const matches = (await getAllCanonicalMatches()).filter(isOfficialMatch);
+  const matches = (await getAllCanonicalMatches()).filter(isOfficialMatch).map(withIsoTournamentDates);
   if (matches.some((match) => match.canonical_role === "next_fixture" && match.state !== "completed" && match.state !== "cancelled")) {
     return matches;
   }
@@ -274,10 +285,13 @@ export async function getCanonicalMatches(): Promise<CanonicalMatch[]> {
 export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {
   const seasonYear = new Date().getUTCFullYear();
 
-  const [matches, rankings] = await Promise.all([
+  const [matches, rankings, stats] = await Promise.all([
     getCanonicalMatches(),
     fetchTable<Ranking>(
       `eala_rankings?player_id=eq.${EALA_ID}&select=ranking_type,ranking&order=ranking_date.desc&limit=20`
+    ),
+    fetchTable<StatsRow>(
+      `eala_stats?player_id=eq.${EALA_ID}&select=highest_singles_ranking,highest_doubles_ranking&limit=1`
     ),
   ]);
 
@@ -345,8 +359,8 @@ export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {
     doublesRecord: seasonDoubles,
     singlesTitles: titles(matches, "singles", seasonYear),
     doublesTitles: titles(matches, "doubles", seasonYear),
-    highestSinglesRank: null,
-    highestDoublesRank: null,
+    highestSinglesRank: stats[0]?.highest_singles_ranking ?? null,
+    highestDoublesRank: stats[0]?.highest_doubles_ranking ?? null,
     grandSlams: grandSlamYears(matches),
   };
 }
