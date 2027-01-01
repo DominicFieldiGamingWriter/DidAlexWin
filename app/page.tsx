@@ -301,8 +301,17 @@ export default async function Home() {
 
       <section className="season-update" aria-label="Season update">
         <span className="season-update-label">SEASON UPDATE</span>
-        <p>Alex Eala&apos;s 2026 competitive season ended with the Hong Kong Open final on 8 November, where she lost to Claire Liu.</p>
-        <p>The new tennis season begins in January. Stay tuned to see who Alex will play next.</p>
+        {Date.now() < Date.parse("2027-01-11T00:00:00Z") ? (
+          <>
+            <p>Alex Eala opens the 2027 season at the ASB Classic in Auckland.</p>
+            <p>Her first match is Tue 5 Jan.</p>
+          </>
+        ) : (
+          <>
+            <p>Alex Eala&apos;s latest result is shown below.</p>
+            <p>The next match appears here when it is scheduled.</p>
+          </>
+        )}
       </section>
 
       <section className="result-section">
@@ -478,7 +487,7 @@ export default async function Home() {
           <div className="bio-copy">
             <p>
               Alexandra Maniego Eala is a professional tennis player from the
-              Philippines, born in Quezon City, on 23 May 2005. She is left-handed
+              Philippines, born in Quezon City on 23 May 2005. She is left-handed
               and stands 1.75m tall.
             </p>
             <p>
