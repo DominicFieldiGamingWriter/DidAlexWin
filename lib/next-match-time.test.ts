@@ -23,7 +23,7 @@ const tbaNextMatch = {
 };
 
 test("formats the confirmed ASB Classic opener in the homepage card style", () => {
-  assert.equal(formatNextMatchDate(OPENING_ISO), "5 Jan 2027");
+  assert.equal(formatNextMatchDate(OPENING_ISO), "Tue 5 Jan 2027");
   assert.equal(formatNextMatchPhilippinesTime(OPENING_ISO), "12:30pm PHT");
   assert.equal(formatNextMatchUtcTime(OPENING_ISO), "04:30 UTC");
 });
@@ -31,7 +31,7 @@ test("formats the confirmed ASB Classic opener in the homepage card style", () =
 test("fills homepage date and times from the ASB override until live data has a clock time", () => {
   const nextMatch = applyAsbClassicOpeningTimeToNextMatch(tbaNextMatch, OPENING_ISO);
 
-  assert.equal(nextMatch?.date, "5 Jan 2027");
+  assert.equal(nextMatch?.date, "Tue 5 Jan 2027");
   assert.equal(nextMatch?.round, "TBA");
   assert.equal(nextMatch?.opponent, "TBA");
   assert.equal(nextMatch?.matchTimePhilippines, "12:30pm PHT");
@@ -45,7 +45,7 @@ test("lets a live ASB Classic clock time replace the manual override", () => {
   const nextMatch = applyAsbClassicOpeningTimeToNextMatch(
     {
       ...tbaNextMatch,
-      date: "5 Jan 2027",
+      date: "Tue 5 Jan 2027",
       timeKnown: true,
       matchStartIso: liveIso,
       matchTime: "06:00 UTC",
@@ -84,7 +84,7 @@ test("fills the schedule card date from the ASB override until live data has a c
     OPENING_ISO
   );
 
-  assert.equal(fixture.dateLabel, "5 January 2027");
+  assert.equal(fixture.dateLabel, "Tue 5 Jan 2027");
   assert.equal(fixture.round, "TBA");
   assert.equal(fixture.matchStartIso, OPENING_ISO);
 });
@@ -95,13 +95,13 @@ test("lets a live schedule clock time replace the manual override", () => {
     {
       tournament: "ASB Classic",
       round: "R32",
-      dateLabel: "5 January 2027",
+      dateLabel: "Tue 5 Jan 2027",
       matchStartIso: liveIso,
     },
     OPENING_ISO
   );
 
   assert.equal(fixture.matchStartIso, liveIso);
-  assert.equal(fixture.dateLabel, "5 January 2027");
+  assert.equal(fixture.dateLabel, "Tue 5 Jan 2027");
   assert.equal(fixture.round, "R32");
 });

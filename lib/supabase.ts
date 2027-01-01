@@ -1,4 +1,8 @@
 import {
+  canonicalFixtureFromNextMatch,
+  type NextMatchTableRow,
+} from "./next-match-fallback";
+import {
   formatNextMatchDate,
   formatNextMatchPhilippinesTime,
   formatNextMatchUtcTime,
@@ -249,9 +253,22 @@ export async function getAllCanonicalMatches(): Promise<CanonicalMatch[]> {
   );
 }
 
+async function getRetainedNextMatch(): Promise<NextMatchTableRow | null> {
+  const rows = await fetchTable<NextMatchTableRow>(
+    `eala_next_match?player_id=eq.${EALA_ID}&select=tournament,round_name,opponent,match_date,match_start,surface,venue,tournament_start,tournament_end,updated_at&limit=1`
+  );
+  return rows[0] ?? null;
+}
+
 export async function getCanonicalMatches(): Promise<CanonicalMatch[]> {
-  const matches = await getAllCanonicalMatches();
-  return matches.filter(isOfficialMatch);
+  const matches = (await getAllCanonicalMatches()).filter(isOfficialMatch);
+  if (matches.some((match) => match.canonical_role === "next_fixture" && match.state !== "completed" && match.state !== "cancelled")) {
+    return matches;
+  }
+
+  const retained = await getRetainedNextMatch().catch(() => null);
+  const fallback = retained ? canonicalFixtureFromNextMatch(retained) : null;
+  return fallback ? [...matches, fallback] : matches;
 }
 
 export async function getEalaDashboardFromSupabase(): Promise<DashboardData> {

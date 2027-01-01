@@ -45,6 +45,24 @@ function inclusiveDateEnd(value: unknown) {
   const inclusive=/^\d{4}-\d{2}-\d{2}$/.test(s) ? s+"T23:59:59.999Z" : s;
   return Date.parse(inclusive);
 }
+const ASB_CLASSIC_2027_OPENING_ISO = "2027-01-05T04:30:00.000Z";
+function isAsbClassic2027(match: { tournament:string; tournamentStart:string|null }) {
+  const name = match.tournament.toLowerCase();
+  const year = (match.tournamentStart ?? "").slice(0,4);
+  return (/\basb classic\b/.test(name) || /\bauckland\b/.test(name)) && (year === "2027" || year === "");
+}
+function seedAsbClassic2027Opener(match: NextMatchCandidate): NextMatchCandidate {
+  if (!isAsbClassic2027(match) || match.matchStart) return match;
+  return {
+    ...match,
+    roundName: match.roundName || "TBA",
+    opponent: match.opponent || "TBA",
+    matchDate: match.matchDate || "2027-01-05",
+    matchStart: ASB_CLASSIC_2027_OPENING_ISO,
+    surface: match.surface || "Hard",
+    venue: match.venue || "Auckland",
+  };
+}
 function exactMatchStart(m: Row) {
   for(const v of [m.MatchTimeStamp,m.matchTimeStamp,m.scheduledTime,m.scheduled_time]){
     const s=text(v);
@@ -1649,6 +1667,36 @@ async function sync(force=false){
       // Never leave a completed fixture as the "next match". Keep event-only
       // tournament placeholders, but expire any specific match whose start passed.
       await q("delete from public.eala_next_match where player_id=$1 and ((coalesce(match_start,match_date::timestamptz) is not null and coalesce(match_start,match_date::timestamptz)<now()-interval '6 hours') or (coalesce(match_start,match_date::timestamptz) is null and tournament_end is not null and tournament_end<now()-interval '6 hours'))",[EALA_ID]);
+      const retainedRows=await q(
+        "select tournament,round_name,opponent,match_date,match_start,surface,venue,tournament_start,tournament_end,source_event_id,raw_json from public.eala_next_match where player_id=$1 limit 1",
+        [EALA_ID]
+      );
+      const retained=retainedRows[0] as Row|undefined;
+      if(retained && text(retained.tournament)){
+        const raw=retained.raw_json&&typeof retained.raw_json==="object"?retained.raw_json as Row:{};
+        selectedNextMatch={
+          source:text(raw.selected_source)||"wta:tournament",
+          tournament:String(retained.tournament),
+          roundName:String(retained.round_name??"TBA"),
+          opponent:String(retained.opponent??"TBA"),
+          matchDate:retained.match_date?String(retained.match_date).slice(0,10):null,
+          matchStart:retained.match_start?String(retained.match_start):null,
+          confidence:retained.opponent && String(retained.opponent).toUpperCase()!=="TBA"?"match":"event",
+          tournamentStart:retained.tournament_start?String(retained.tournament_start):null,
+          tournamentEnd:retained.tournament_end?String(retained.tournament_end):null,
+          surface:retained.surface?String(retained.surface):null,
+          venue:retained.venue?String(retained.venue):null,
+          sourceEventId:retained.source_event_id?Number(retained.source_event_id):null,
+          rawJson:raw
+        };
+      }
+    }
+    if(selectedNextMatch){
+      selectedNextMatch=seedAsbClassic2027Opener(selectedNextMatch);
+      await q(
+        "update public.eala_next_match set round_name=$2,opponent=$3,match_date=$4,match_start=$5,surface=$6,venue=$7,updated_at=now() where player_id=$1",
+        [EALA_ID,selectedNextMatch.roundName,selectedNextMatch.opponent,selectedNextMatch.matchDate,selectedNextMatch.matchStart,selectedNextMatch.surface,selectedNextMatch.venue]
+      );
     }
         await q("delete from public.eala_canonical_matches where player_id=$1 and raw_json->>'canonical_role'='next_fixture'",[EALA_ID]);
     if(selectedNextMatch){
@@ -1672,8 +1720,8 @@ async function sync(force=false){
         confidence:selectedNextMatch.confidence
       };
       await q(
-        "insert into public.eala_canonical_matches(player_id,source,source_match_id,canonical_key,category,state,tournament_name,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,raw_json,source_seen_at,updated_at) values($1,$2,$3,$4,'singles',$5,$6,$7,$8,$9,null,$10,null,null,$11,$12,$13::jsonb,now(),now())",
-        [EALA_ID,nextSource,nextSourceId,nextKey,nextState,selectedNextMatch.tournament,nextSeason,selectedNextMatch.roundName,nextTime,selectedNextMatch.opponent,selectedNextMatch.surface,selectedNextMatch.venue,JSON.stringify(nextRaw)]
+        "insert into public.eala_canonical_matches(player_id,source,source_match_id,canonical_key,category,state,tournament_name,tournament_id,tournament_level,season_year,round_name,scheduled_at,played_at,opponent_name,eala_won,score,surface,venue,raw_json,source_seen_at,updated_at) values($1,$2,$3,$4,'singles',$5,$6,$7,$8,$9,$10,$11,null,$12,null,null,$13,$14,$15::jsonb,now(),now())",
+        [EALA_ID,nextSource,nextSourceId,nextKey,nextState,selectedNextMatch.tournament,isAsbClassic2027(selectedNextMatch)?1049:null,isAsbClassic2027(selectedNextMatch)?"WTA 250":null,nextSeason,selectedNextMatch.roundName,nextTime,selectedNextMatch.opponent,selectedNextMatch.surface,selectedNextMatch.venue,JSON.stringify(nextRaw)]
       );
     }
 const nextMatchExists=(await q("select 1 from public.eala_next_match where player_id=$1 limit 1",[EALA_ID])).length>0;

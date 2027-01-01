@@ -10,6 +10,7 @@ import {
   slugify,
   titleCase,
 } from "./format";
+import { formatNextMatchDate } from "./next-match-time";
 import { isExcludedMatchSlug, isOfficialMatch } from "./official-matches";
 import { getAllCanonicalMatches, getCanonicalMatches, type CanonicalMatch } from "./supabase";
 
@@ -189,7 +190,7 @@ export async function getUpcomingFixtures(): Promise<UpcomingFixture[]> {
     const round = match.round_name && match.round_name !== "TBA" ? roundText(match.round_name) : "TBA";
     const matchIso = matchDateIso(match);
     const dateLabel = matchIso
-      ? formatDate(matchIso)
+      ? formatNextMatchDate(matchIso)
       : formatDateRange(match.tournament_start, match.tournament_end) || "TBA";
     const venue = match.venue ? titleCase(match.venue) : tournament === "ASB Classic" ? "Auckland" : null;
     const summary =
