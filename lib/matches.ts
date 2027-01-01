@@ -195,7 +195,7 @@ export async function getUpcomingFixtures(): Promise<UpcomingFixture[]> {
     const venue = match.venue ? titleCase(match.venue) : tournament === "ASB Classic" ? "Auckland" : null;
     const summary =
       opponent === "TBA"
-        ? `Alexandra Eala is scheduled to play the ${tournament}${dateLabel !== "TBA" ? ` (${dateLabel})` : ""}. Her opponent and match time will be added when the draw is published.`
+        ? `Alexandra Eala is scheduled to play the ${tournament}${dateLabel !== "TBA" ? ` (${dateLabel})` : ""}. Her opponent will be added when the draw is published.`
         : `Alexandra Eala is scheduled to play ${opponent} at the ${tournament}${dateLabel !== "TBA" ? ` on ${dateLabel}` : ""}.`;
     return {
       tournament,

@@ -26,7 +26,7 @@ export default function SiteFooter() {
           Do not attempt to bet unless gambling is legal in your jurisdiction and you are of legal age. Gamble responsibly.
         </p>
         <p className="site-footer-copyright">
-          Copyright © 2026 Did Alex Win. All rights reserved.
+          Copyright © {new Date().getUTCFullYear()} Did Alex Win. All rights reserved.
         </p>
         <nav className="site-footer-links" aria-label="Footer">
           {links.map((link) => (

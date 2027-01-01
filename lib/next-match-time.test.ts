@@ -89,6 +89,21 @@ test("fills the schedule card date from the ASB override until live data has a c
   assert.equal(fixture.matchStartIso, OPENING_ISO);
 });
 
+test("does not apply the opener time to a later ASB round", () => {
+  const nextMatch = applyAsbClassicOpeningTimeToNextMatch(
+    {
+      ...tbaNextMatch,
+      round: "R16",
+      date: "4 Jan – 10 Jan 2027",
+    },
+    OPENING_ISO
+  );
+
+  assert.equal(nextMatch?.matchStartIso, null);
+  assert.equal(nextMatch?.matchTime, null);
+  assert.equal(nextMatch?.date, "4 Jan – 10 Jan 2027");
+});
+
 test("lets a live schedule clock time replace the manual override", () => {
   const liveIso = "2027-01-05T06:00:00.000Z";
   const fixture = applyAsbClassicOpeningTimeToFixture(

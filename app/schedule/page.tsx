@@ -43,7 +43,7 @@ export default async function SchedulePage() {
           data={graphJsonLd([
             personJsonLd(),
             sportsEventJsonLd({
-              name: `${next.tournament}${next.startDate ? ` ${next.startDate.slice(0, 4)}` : ""}`,
+              name: `${next.tournament}${next.startDate?.match(/\b(20\d{2})\b/) ? ` ${next.startDate.match(/\b(20\d{2})\b/)?.[1]}` : ""}`,
               description: next.summary,
               startDate: next.startDate,
               endDate: next.endDate,

@@ -40,16 +40,29 @@ export type CanonicalNextFixture = {
   updated_at: string;
 };
 
+export function isoTimestamp(value: string | null | undefined) {
+  if (!value?.trim()) return null;
+  const raw = value.trim();
+  const normalized = raw.includes("T") || raw.includes("GMT") ? raw : raw.replace(" ", "T");
+  const withOffset = /[+-]\d{2}$/.test(normalized) ? `${normalized}:00` : normalized;
+  const parsed = Date.parse(withOffset);
+  return Number.isNaN(parsed) ? null : new Date(parsed).toISOString();
+}
+
+function isOpenerRound(round: string | null | undefined) {
+  const value = (round ?? "").trim().toUpperCase();
+  return !value || value === "TBA" || value === "R32" || value === "1";
+}
+
 function isAsbClassic2027(tournament: string | null, tournamentStart: string | null) {
   const name = (tournament ?? "").toLowerCase();
-  const year = (tournamentStart ?? "").slice(0, 4);
+  const year = isoTimestamp(tournamentStart)?.slice(0, 4) ?? "";
   return (/\basb classic\b/.test(name) || /\bauckland\b/.test(name)) && (year === "2027" || year === "");
 }
 
 function parseTimestamp(value: string) {
-  const normalized = value.includes("T") ? value : value.replace(" ", "T");
-  const withOffset = /[+-]\d{2}$/.test(normalized) ? `${normalized}:00` : normalized;
-  return Date.parse(withOffset);
+  const iso = isoTimestamp(value);
+  return iso ? Date.parse(iso) : NaN;
 }
 
 export function isCurrentNextMatchRow(row: NextMatchTableRow, now = Date.now()) {
@@ -68,12 +81,14 @@ export function isCurrentNextMatchRow(row: NextMatchTableRow, now = Date.now()) 
 export function canonicalFixtureFromNextMatch(row: NextMatchTableRow): CanonicalNextFixture | null {
   if (!row.tournament?.trim() || !isCurrentNextMatchRow(row)) return null;
 
-  const asbOpener = isAsbClassic2027(row.tournament, row.tournament_start);
+  const tournamentStart = isoTimestamp(row.tournament_start) ?? row.tournament_start;
+  const tournamentEnd = isoTimestamp(row.tournament_end) ?? row.tournament_end;
+  const asbOpener = isAsbClassic2027(row.tournament, tournamentStart) && isOpenerRound(row.round_name);
   const scheduledAt = row.match_start || (asbOpener ? ASB_CLASSIC_2027_OPENING_ISO : null);
   const matchDate = row.match_date || (asbOpener ? "2027-01-05" : null);
   const roundName = row.round_name?.trim() || "TBA";
   const opponent = row.opponent?.trim() || "TBA";
-  const seasonYear = Number((matchDate || row.tournament_start || "").slice(0, 4)) || null;
+  const seasonYear = Number((isoTimestamp(matchDate) || tournamentStart || "").slice(0, 4)) || null;
   const state = scheduledAt || matchDate ? "scheduled" : opponent.toUpperCase() !== "TBA" ? "confirmed" : "event_only";
 
   return {
@@ -96,8 +111,8 @@ export function canonicalFixtureFromNextMatch(row: NextMatchTableRow): Canonical
     venue: row.venue || (asbOpener ? "Auckland" : null),
     canonical_role: "next_fixture",
     match_date: matchDate,
-    tournament_start: row.tournament_start,
-    tournament_end: row.tournament_end,
+    tournament_start: tournamentStart,
+    tournament_end: tournamentEnd,
     raw_match_timestamp: scheduledAt,
     raw_opponent_name: opponent,
     updated_at: row.updated_at || new Date().toISOString(),

@@ -33,6 +33,34 @@ test("builds a current ASB Classic 2027 opener from the retained next-match row"
   assert.equal(fixture?.surface, "Hard");
   assert.equal(fixture?.tournament_level, "WTA 250");
   assert.equal(fixture?.state, "scheduled");
+  assert.equal(fixture?.season_year, 2027);
+  assert.equal(fixture?.tournament_start, "2027-01-04T00:00:00.000Z");
+});
+
+test("seeds the ASB opener when tournament dates are JavaScript Date strings", () => {
+  const fixture = canonicalFixtureFromNextMatch({
+    ...asbPlaceholder,
+    tournament_start: "Mon Jan 04 2027 00:00:00 GMT+0000 (Coordinated Universal Time)",
+    tournament_end: "Sun Jan 10 2027 00:00:00 GMT+0000 (Coordinated Universal Time)",
+  });
+
+  assert.equal(fixture?.scheduled_at, ASB_CLASSIC_2027_OPENING_ISO);
+  assert.equal(fixture?.match_date, "2027-01-05");
+  assert.equal(fixture?.venue, "Auckland");
+  assert.equal(fixture?.season_year, 2027);
+  assert.equal(fixture?.tournament_start, "2027-01-04T00:00:00.000Z");
+});
+
+test("does not apply the opener time to a later ASB round", () => {
+  const fixture = canonicalFixtureFromNextMatch({
+    ...asbPlaceholder,
+    round_name: "R16",
+    opponent: "Iva Jovic",
+  });
+
+  assert.equal(fixture?.scheduled_at, null);
+  assert.equal(fixture?.match_date, null);
+  assert.equal(fixture?.round_name, "R16");
 });
 
 test("keeps a live next-match clock time instead of the ASB opener seed", () => {
