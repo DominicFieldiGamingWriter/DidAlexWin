@@ -8,18 +8,20 @@ import { applyAsbClassicOpeningTimeToNextMatch } from "../lib/next-match-time";
 import { matchPageBySourceId } from "../lib/match-nav";
 import { resultText } from "../lib/result";
 import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-meta";
+import { ASB_CLASSIC_2027_OPENER_FALLBACK_ISO } from "../lib/season-notice";
 import { graphJsonLd, personJsonLd, sportsEventJsonLd, websiteJsonLd } from "../lib/seo";
 import { SHARE_IMAGE, SITE_NAME, absoluteUrl } from "../lib/site";
 import BrandHero from "./components/brand-hero";
 import CtaArrow from "./components/cta-arrow";
 import JsonLd from "./components/json-ld";
+import SeasonUpdate from "./components/season-update";
 import SiteFooter from "./components/site-footer";
 import SiteNav from "./components/site-nav";
 import OddsWidget from "./odds-widget";
 import RefreshOnInterval from "./refresh";
 import ShareWidget from "./share-widget";
 
-export const revalidate = 43200;
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl =
@@ -299,20 +301,11 @@ export default async function Home() {
 
       <SiteNav className="page-nav hero-nav" />
 
-      <section className="season-update" aria-label="Season update">
-        <span className="season-update-label">SEASON UPDATE</span>
-        {Date.now() < Date.parse("2027-01-11T00:00:00Z") ? (
-          <>
-            <p>Alex Eala opens the 2027 season at the ASB Classic in Auckland.</p>
-            <p>Her first match is Tue 5 Jan.</p>
-          </>
-        ) : (
-          <>
-            <p>Alex Eala&apos;s latest result is shown below.</p>
-            <p>The next match appears here when it is scheduled.</p>
-          </>
-        )}
-      </section>
+      <SeasonUpdate
+        initialNow={Date.now()}
+        scheduledAt={asbClassic.openingMatchTimeIso || ASB_CLASSIC_2027_OPENER_FALLBACK_ISO}
+        openerArchived={asbClassic.results.length > 0}
+      />
 
       <section className="result-section">
         <div className="result-card">
