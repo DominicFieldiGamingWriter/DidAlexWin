@@ -21,7 +21,7 @@ import OddsWidget from "./odds-widget";
 import RefreshOnInterval from "./refresh";
 import ShareWidget from "./share-widget";
 
-export const revalidate = 60;
+export const revalidate = 43200;
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl =
