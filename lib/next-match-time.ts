@@ -25,11 +25,19 @@ function isAsbClassicTournament(tournament: string) {
 }
 
 export function formatNextMatchDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  const weekday = date.toLocaleDateString("en-GB", {
+    weekday: "short",
+    timeZone: "UTC",
+  });
+  const rest = date.toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   });
+  return `${weekday} ${rest}`;
 }
 
 export function formatNextMatchUtcTime(iso: string) {
@@ -57,11 +65,7 @@ export function formatNextMatchPhilippinesTime(iso: string) {
 }
 
 function formatScheduleDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  return formatNextMatchDate(iso);
 }
 
 export function applyAsbClassicOpeningTimeToNextMatch<T extends NextMatchTimeFields>(
