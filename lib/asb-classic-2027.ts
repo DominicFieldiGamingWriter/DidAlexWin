@@ -576,6 +576,9 @@ export function asbClassic2027JsonLd(guide: AsbClassic2027Guide) {
         "@type": "SportsEvent",
         "@id": `${ASB_CLASSIC_2027_URL}#opening-match`,
         name: openingMatchName,
+        description: guide.opponentKnown && guide.opponentName
+          ? `Alexandra Eala v ${guide.opponentName}, Round of 32, ASB Classic 2027 in Auckland.`
+          : "Alexandra Eala v Qualifier, Round of 32, ASB Classic 2027 in Auckland.",
         sport: "Tennis",
         startDate: guide.openingMatchTimeIso,
         eventStatus: "https://schema.org/EventScheduled",
@@ -588,6 +591,11 @@ export function asbClassic2027JsonLd(guide: AsbClassic2027Guide) {
             ? [{ "@type": "Person", name: guide.opponentName }]
             : []),
         ],
+        organizer: {
+          "@type": "Organization",
+          name: "WTA",
+          url: "https://www.wtatennis.com/",
+        },
         superEvent: { "@id": tournamentId },
       },
       {

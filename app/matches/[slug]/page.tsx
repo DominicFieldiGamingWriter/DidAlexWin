@@ -10,7 +10,12 @@ import {
   type MatchPage as MatchPageData,
 } from "../../../lib/matches";
 import { adjacentMatches, relatedMatches } from "../../../lib/match-nav";
-import { breadcrumbJsonLd, graphJsonLd, pageMetadata, personJsonLd, sportsEventJsonLd } from "../../../lib/seo";
+import {
+  eventOrganizer,
+  matchEventDescription,
+  sportsEventJsonLd,
+} from "../../../lib/event-markup";
+import { breadcrumbJsonLd, graphJsonLd, pageMetadata, personJsonLd } from "../../../lib/seo";
 import { absoluteUrl } from "../../../lib/site";
 
 export const revalidate = 43200;
@@ -63,17 +68,29 @@ export default async function MatchPage({ params }: Props) {
     (item) => item.tournament === match.tournament && item.seasonYear === match.seasonYear
   );
 
+  const organizer = eventOrganizer(match.tournament, match.tournamentLevel);
+  const eventJsonLd = sportsEventJsonLd({
+    name: `Alexandra Eala vs ${match.opponent}, ${match.tournament} ${match.round}`,
+    description: matchEventDescription({
+      opponent: match.opponent,
+      round: match.round,
+      tournament: match.tournament,
+      year: match.seasonYear,
+      locality: match.eventLocality,
+    }),
+    startDate: match.eventStartDate,
+    locationName: match.eventLocationName,
+    locality: match.eventLocality,
+    country: match.eventCountry,
+    opponent: match.opponent,
+    completed: true,
+    url: absoluteUrl(`/matches/${match.slug}`),
+    organizerName: organizer.name,
+    organizerUrl: organizer.url,
+  });
   const jsonLd = graphJsonLd([
     personJsonLd(),
-    sportsEventJsonLd({
-      name: `Alexandra Eala vs ${match.opponent}, ${match.tournament} ${match.round}`,
-      description: match.summary,
-      startDate: match.dateIso,
-      location: match.venue,
-      opponent: match.opponent,
-      completed: true,
-      url: absoluteUrl(`/matches/${match.slug}`),
-    }),
+    ...(eventJsonLd ? [eventJsonLd] : []),
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Matches", path: "/matches" },
