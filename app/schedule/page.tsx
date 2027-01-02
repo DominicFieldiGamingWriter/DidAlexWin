@@ -10,7 +10,7 @@ import {
   applyAsbClassicDrawToFixture,
   applyAsbClassicOpeningTimeToFixture,
 } from "../../lib/next-match-time";
-import { matchEventDescription, sportsEventJsonLd } from "../../lib/event-markup";
+import { eventOrganizer, matchEventDescription, sportsEventJsonLd } from "../../lib/event-markup";
 import { graphJsonLd, pageMetadata, personJsonLd } from "../../lib/seo";
 import { absoluteUrl } from "../../lib/site";
 
@@ -57,11 +57,13 @@ export default async function SchedulePage() {
         startDate: next.matchStartIso ?? next.startDate,
         endDate: next.endDate,
         locationName: next.venue ?? "Auckland",
-        locality: next.venue ?? "Auckland",
+        locality: next.tournament === "ASB Classic" ? "Auckland" : next.venue,
         country: next.tournament === "ASB Classic" ? "NZ" : null,
         opponent: next.opponent,
         completed: false,
         url: absoluteUrl("/schedule"),
+        organizerName: eventOrganizer(next.tournament).name,
+        organizerUrl: eventOrganizer(next.tournament).url,
       })
     : null;
 

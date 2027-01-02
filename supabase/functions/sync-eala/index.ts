@@ -1281,7 +1281,13 @@ async function refreshCanonicalMatches() {
           else 'event_only'
         end as state,
         m.tournament_name,m.tournament_id,
-        case when m.raw_json->>'TournamentLevel'='GS' or m.raw_json->>'TournamentType'='GS' then 'Grand Slam' else null end as tournament_level,
+        coalesce(
+          nullif(m.raw_json->'tournament'->>'level',''),
+          case
+            when m.raw_json->>'TournamentLevel'='GS' or m.raw_json->>'TournamentType'='GS' then 'Grand Slam'
+            else nullif(m.raw_json->>'TournamentLevel','')
+          end
+        ) as tournament_level,
         coalesce(
           m.season_id,
           nullif(m.raw_json->>'tourn_year','')::integer,

@@ -28,6 +28,7 @@ type MatchFacts = {
   country: string | null;
   tournament: string | null;
   year: number | null;
+  level: string | null;
 };
 
 const FACTS = JSON.parse(
@@ -52,6 +53,7 @@ const COUNTRY_CODES: Record<string, string> = {
   GERMANY: "DE",
   "GREAT BRITAIN": "GB",
   "HONG KONG": "HK",
+  HKG: "HK",
   INDIA: "IN",
   ITALY: "IT",
   JAPAN: "JP",
@@ -138,25 +140,52 @@ function localityFrom(city: string | null | undefined, tournament: string | null
   return titled ? titleCasePlace(titled) : null;
 }
 
+function knownVenue(tournament: string | null | undefined) {
+  const name = tournament ?? "";
+  if (/\baustralian open\b/i.test(name)) return { name: "Melbourne Park", locality: "Melbourne" };
+  if (/\broland garros\b/i.test(name)) return { name: "Stade Roland-Garros", locality: "Paris" };
+  if (/\bwimbledon\b/i.test(name)) return { name: "All England Lawn Tennis Club", locality: "Wimbledon" };
+  if (/\bus open\b/i.test(name)) {
+    return { name: "USTA Billie Jean King National Tennis Center", locality: "New York" };
+  }
+  if (/\basb classic\b/i.test(name) || /^auckland$/i.test(name.trim())) {
+    return { name: "Manuka Doctor Arena", locality: "Auckland" };
+  }
+  if (/\basian games\b/i.test(name)) {
+    return { name: "Nagoya City Higashiyama Park Tennis Center", locality: "Nagoya" };
+  }
+  return null;
+}
+
+function isHongKongPlace(...values: Array<string | null | undefined>) {
+  return values.some((value) => /\bhong kong\b/i.test(value ?? ""));
+}
+
 export function resolveEventPlace(input: {
   venue?: string | null;
   city?: string | null;
   country?: string | null;
   tournament?: string | null;
 }): EventPlace | null {
-  const locality = localityFrom(input.venue || input.city, input.tournament);
+  const venue = knownVenue(input.tournament);
+  const locality =
+    venue?.locality ||
+    localityFrom(input.city || input.venue, input.tournament);
   if (!locality) return null;
-  const country =
-    normalizeCountry(input.country) ||
-    normalizeCountry(locality) ||
-    PLACE_COUNTRIES[locality.toUpperCase()] ||
-    null;
+  const country = isHongKongPlace(locality, input.city, input.venue, input.tournament, input.country)
+    ? "HK"
+    : normalizeCountry(input.country) ||
+      normalizeCountry(locality) ||
+      PLACE_COUNTRIES[locality.toUpperCase()] ||
+      null;
   if (!country) return null;
-  const name = input.venue?.trim() && !/^asian games\b/i.test(input.venue)
-    ? titleCasePlace(input.venue)
-    : /asian games/i.test(input.tournament ?? "")
-      ? "Nagoya City Higashiyama Park Tennis Center"
-      : locality;
+  const specificVenue =
+    input.venue?.trim() &&
+    !/^asian games\b/i.test(input.venue) &&
+    titleCasePlace(input.venue) !== locality
+      ? titleCasePlace(input.venue)
+      : null;
+  const name = venue?.name || specificVenue || locality;
   return { name, locality, country };
 }
 
@@ -189,12 +218,39 @@ export function matchEventDescription(input: {
   return `Alexandra Eala v ${input.opponent}, ${input.round}, ${input.tournament}${year}${where}.`;
 }
 
+export function resolveMatchTournamentLevel(
+  sourceMatchId?: string | null,
+  tournamentLevel?: string | null
+) {
+  return tournamentLevel?.trim() || matchEventFacts(sourceMatchId)?.level || null;
+}
+
 export function eventOrganizer(tournament?: string | null, level?: string | null) {
-  const text = `${tournament ?? ""} ${level ?? ""}`.toLowerCase();
+  const name = tournament ?? "";
+  const text = `${name} ${level ?? ""}`.toLowerCase();
   if (/\basian games\b/.test(text)) {
     return { name: "Olympic Council of Asia", url: "https://ocasia.org/" };
   }
-  if (/\bitf\b/.test(text) || /\b(w15|w25|w35|w50|w75|w100)\b/.test(text)) {
+  if (/\bbillie jean king cup\b/.test(text) || /\bfed cup\b/.test(text)) {
+    return { name: "ITF", url: "https://www.itftennis.com/" };
+  }
+  if (/\baustralian open\b/.test(text)) {
+    return { name: "Tennis Australia", url: "https://www.tennis.com.au/" };
+  }
+  if (/\broland garros\b/.test(text) || /\bfrench open\b/.test(text)) {
+    return { name: "FFT", url: "https://www.fft.fr/" };
+  }
+  if (/\bwimbledon\b/.test(text)) {
+    return { name: "AELTC", url: "https://www.wimbledon.com/" };
+  }
+  if (/\bus open\b/.test(text)) {
+    return { name: "USTA", url: "https://www.usta.com/" };
+  }
+  if (
+    /^itf$/i.test(level?.trim() ?? "") ||
+    /\bitf\b/.test(text) ||
+    /\b(w15|w25|w35|w50|w75|w100)\b/.test(text)
+  ) {
     return { name: "ITF", url: "https://www.itftennis.com/" };
   }
   return { name: "WTA", url: "https://www.wtatennis.com/" };

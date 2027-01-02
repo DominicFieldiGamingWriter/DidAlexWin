@@ -22,6 +22,7 @@ import {
   matchEventFacts,
   resolveEventPlace,
   resolveMatchEventStart,
+  resolveMatchTournamentLevel,
 } from "./event-markup";
 import { getAllCanonicalMatches, getCanonicalMatches, type CanonicalMatch } from "./supabase";
 
@@ -145,13 +146,13 @@ export function toMatchPage(match: CanonicalMatch): MatchPage | null {
     eventLocationName: null,
     eventLocality: null,
     eventCountry: null,
-    tournamentLevel: match.tournament_level,
+    tournamentLevel: resolveMatchTournamentLevel(match.source_match_id, match.tournament_level),
     updatedAt: match.updated_at,
   };
   const facts = matchEventFacts(match.source_match_id);
   const place = resolveEventPlace({
     venue: base.venue,
-    city: facts?.city,
+    city: facts?.city || match.venue,
     country: facts?.country,
     tournament: match.tournament_name,
   });
