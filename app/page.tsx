@@ -12,7 +12,12 @@ import { matchPageBySourceId } from "../lib/match-nav";
 import { resultText } from "../lib/result";
 import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-meta";
 import { ASB_CLASSIC_2027_OPENER_FALLBACK_ISO } from "../lib/season-notice";
-import { graphJsonLd, personJsonLd, sportsEventJsonLd, websiteJsonLd } from "../lib/seo";
+import {
+  eventOrganizer,
+  matchEventDescription,
+  sportsEventJsonLd,
+} from "../lib/event-markup";
+import { graphJsonLd, personJsonLd, websiteJsonLd } from "../lib/seo";
 import { SHARE_IMAGE, SITE_NAME, absoluteUrl } from "../lib/site";
 import BrandHero from "./components/brand-hero";
 import CtaArrow from "./components/cta-arrow";
@@ -264,28 +269,48 @@ export default async function Home() {
       ? [
           sportsEventJsonLd({
             name: `Alexandra Eala vs ${latestPage.opponent}, ${latestPage.tournament} ${latestPage.round}`,
-            description: latestPage.summary,
-            startDate: latestPage.dateIso,
-            location: latestPage.venue,
+            description: matchEventDescription({
+              opponent: latestPage.opponent,
+              round: latestPage.round,
+              tournament: latestPage.tournament,
+              year: latestPage.seasonYear,
+              locality: latestPage.eventLocality,
+            }),
+            startDate: latestPage.eventStartDate,
+            locationName: latestPage.eventLocationName,
+            locality: latestPage.eventLocality,
+            country: latestPage.eventCountry,
             opponent: latestPage.opponent,
             completed: true,
             url: absoluteUrl(`/matches/${latestPage.slug}`),
+            organizerName: eventOrganizer(latestPage.tournament, latestPage.tournamentLevel).name,
+            organizerUrl: eventOrganizer(latestPage.tournament, latestPage.tournamentLevel).url,
           }),
-        ]
+        ].filter((node): node is NonNullable<typeof node> => Boolean(node))
       : []),
     ...(nextFixture
       ? [
           sportsEventJsonLd({
             name: `${nextFixture.tournament}${nextFixture.startDate?.match(/\b(20\d{2})\b/) ? ` ${nextFixture.startDate.match(/\b(20\d{2})\b/)?.[1]}` : ""}`,
-            description: nextFixture.summary,
-            startDate: nextFixture.startDate,
+            description: matchEventDescription({
+              opponent: nextFixture.opponent,
+              round: nextFixture.round,
+              tournament: nextFixture.tournament,
+              year: nextFixture.startDate?.match(/\b(20\d{2})\b/)?.[1]
+                ? Number(nextFixture.startDate.match(/\b(20\d{2})\b/)?.[1])
+                : null,
+              locality: nextFixture.venue,
+            }),
+            startDate: nextFixture.matchStartIso ?? nextFixture.startDate,
             endDate: nextFixture.endDate,
-            location: nextFixture.venue ?? "Auckland, New Zealand",
+            locationName: nextFixture.venue ?? "Auckland",
+            locality: nextFixture.venue ?? "Auckland",
+            country: "NZ",
             opponent: nextFixture.opponent,
             completed: false,
             url: absoluteUrl("/schedule"),
           }),
-        ]
+        ].filter((node): node is NonNullable<typeof node> => Boolean(node))
       : []),
   ]);
   const answer = resultText(latest);

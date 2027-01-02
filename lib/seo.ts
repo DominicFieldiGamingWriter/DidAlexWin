@@ -83,40 +83,7 @@ export function websiteJsonLd() {
   };
 }
 
-export function sportsEventJsonLd(input: {
-  name: string;
-  description: string;
-  startDate?: string | null;
-  endDate?: string | null;
-  location?: string | null;
-  opponent?: string | null;
-  completed?: boolean;
-  url: string;
-}) {
-  return {
-    "@type": "SportsEvent",
-    name: input.name,
-    description: input.description,
-    sport: "Tennis",
-    url: input.url,
-    startDate: input.startDate ?? undefined,
-    endDate: input.endDate ?? undefined,
-    eventStatus: input.completed
-      ? "https://schema.org/EventCompleted"
-      : "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: input.location
-      ? { "@type": "Place", name: input.location }
-      : undefined,
-    competitor: [
-      { "@id": absoluteUrl("/about#alexandra-eala") },
-      ...(input.opponent && input.opponent !== "TBA" && !/^qualifiers?$/i.test(input.opponent)
-        ? [{ "@type": "Person", name: input.opponent }]
-        : []),
-    ],
-    organizer: { "@type": "Organization", name: "WTA" },
-  };
-}
+export { sportsEventJsonLd } from "./event-markup";
 
 export { breadcrumbJsonLd } from "./breadcrumb";
 

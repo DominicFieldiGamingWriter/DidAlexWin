@@ -18,6 +18,11 @@ import {
 } from "./asb-classic-2027";
 import { asbClassicFixtureSummary, formatNextMatchDate } from "./next-match-time";
 import { isExcludedMatchSlug, isOfficialMatch } from "./official-matches";
+import {
+  matchEventFacts,
+  resolveEventPlace,
+  resolveMatchEventStart,
+} from "./event-markup";
 import { getAllCanonicalMatches, getCanonicalMatches, type CanonicalMatch } from "./supabase";
 
 export type MatchPage = {
@@ -36,6 +41,11 @@ export type MatchPage = {
   resultLabel: "Win" | "Loss";
   surface: string | null;
   venue: string | null;
+  eventStartDate: string | null;
+  eventLocationName: string | null;
+  eventLocality: string | null;
+  eventCountry: string | null;
+  tournamentLevel: string | null;
   summary: string;
   updatedAt: string;
 };
@@ -112,7 +122,7 @@ export function toMatchPage(match: CanonicalMatch): MatchPage | null {
   if (!hasIndexableResult(match) || match.eala_won === null) return null;
   const dateIso = matchDateIso(match);
   const score = orientedScore(match.score, match.eala_won);
-  const base = {
+  const base: Omit<MatchPage, "summary" | "slug"> = {
     sourceMatchId: match.source_match_id,
     tournament: formatTournament(match.tournament_name),
     round: roundText(match.round_name),
@@ -127,8 +137,27 @@ export function toMatchPage(match: CanonicalMatch): MatchPage | null {
     resultLabel: match.eala_won ? ("Win" as const) : ("Loss" as const),
     surface: match.surface ? titleCase(match.surface) : null,
     venue: match.venue ? titleCase(match.venue) : null,
+    eventStartDate: resolveMatchEventStart({
+      dateIso,
+      tournamentStart: match.tournament_start,
+      sourceMatchId: match.source_match_id,
+    }),
+    eventLocationName: null,
+    eventLocality: null,
+    eventCountry: null,
+    tournamentLevel: match.tournament_level,
     updatedAt: match.updated_at,
   };
+  const facts = matchEventFacts(match.source_match_id);
+  const place = resolveEventPlace({
+    venue: base.venue,
+    city: facts?.city,
+    country: facts?.country,
+    tournament: match.tournament_name,
+  });
+  base.eventLocationName = place?.name ?? null;
+  base.eventLocality = place?.locality ?? null;
+  base.eventCountry = place?.country ?? null;
   return {
     ...base,
     slug: matchSlug(match),

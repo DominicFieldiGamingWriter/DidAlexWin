@@ -1,0 +1,2711 @@
+{
+  "1003004877": {
+    "city": null,
+    "country": "TUNISIA",
+    "startDate": "2023-05-22T00:00:00+00:00",
+    "tournament": "MONASTIR 21",
+    "year": 2023
+  },
+  "1006861980": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2024-07-15T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2024
+  },
+  "1024000994": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-01-19T00:00:00+00:00",
+    "tournament": "MANACOR",
+    "year": 2021
+  },
+  "1042640345": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-10-24T00:00:00+00:00",
+    "tournament": "POITIERS",
+    "year": 2022
+  },
+  "1065820819": {
+    "city": "DUBAI",
+    "country": "UNITED ARAB EMIRATES",
+    "startDate": "2026-02-19 15:06:38.14+00",
+    "tournament": "DUBAI",
+    "year": 2026
+  },
+  "1071478337": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2024-09-02T00:00:00+00:00",
+    "tournament": "GUADALAJARA 125",
+    "year": 2024
+  },
+  "1087222039": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-13T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2022
+  },
+  "1093984633": {
+    "city": null,
+    "country": "LUXEMBOURG",
+    "startDate": "2023-11-13T00:00:00+00:00",
+    "tournament": "PETANGE",
+    "year": 2023
+  },
+  "1116280759": {
+    "city": "BAD HOMBURG",
+    "country": "GERMANY",
+    "startDate": "2026-06-22 17:50:21.66+00",
+    "tournament": "BAD HOMBURG",
+    "year": 2026
+  },
+  "1118318441": {
+    "city": "WASHINGTON DC",
+    "country": "DC, UNITED STATES",
+    "startDate": "2026-07-28 17:20:35.773+00",
+    "tournament": "WASHINGTON DC",
+    "year": 2026
+  },
+  "1122624633": {
+    "city": null,
+    "country": "TUNISIA",
+    "startDate": "2020-03-03T00:00:00+00:00",
+    "tournament": "MONASTIR 9",
+    "year": 2020
+  },
+  "1137087706": {
+    "city": "PARIS",
+    "country": "FRANCE",
+    "startDate": "2024-05-26T00:00:00+00:00",
+    "tournament": "ROLAND GARROS",
+    "year": 2024
+  },
+  "1148153658": {
+    "city": "ABU DHABI",
+    "country": "UNITED ARAB EMIRATES",
+    "startDate": "2026-02-04 14:09:20.247+00",
+    "tournament": "ABU DHABI",
+    "year": 2026
+  },
+  "1161743997": {
+    "city": "EASTBOURNE",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-23T00:00:00+00:00",
+    "tournament": "EASTBOURNE",
+    "year": 2025
+  },
+  "1164383583": {
+    "city": null,
+    "country": "INDIA",
+    "startDate": "2024-01-22T00:00:00+00:00",
+    "tournament": "PUNE",
+    "year": 2024
+  },
+  "1168286215": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-05-29T00:00:00+00:00",
+    "tournament": "YECLA",
+    "year": 2023
+  },
+  "1176145256": {
+    "city": null,
+    "country": "SLOVAKIA",
+    "startDate": "2025-03-03T00:00:00+00:00",
+    "tournament": "TRNAVA 2",
+    "year": 2025
+  },
+  "1176344981": {
+    "city": null,
+    "country": "SWITZERLAND",
+    "startDate": "2023-04-10T00:00:00+00:00",
+    "tournament": "CHIASSO",
+    "year": 2023
+  },
+  "1184585524": {
+    "city": "NOTTINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-16T00:00:00+00:00",
+    "tournament": "NOTTINGHAM",
+    "year": 2025
+  },
+  "1186012204": {
+    "city": "GAIBA",
+    "country": "ITALY",
+    "startDate": "2024-06-17T00:00:00+00:00",
+    "tournament": "GAIBA 125",
+    "year": 2024
+  },
+  "1187241279": {
+    "city": "WUHAN",
+    "country": null,
+    "startDate": "2026-10-12 12:59:15.047+00",
+    "tournament": "Dongfeng \u00b7 Voyah Wuhan Open - Wuhan, CHN",
+    "year": 2026
+  },
+  "1192303733": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2021-02-09T00:00:00+00:00",
+    "tournament": "GRENOBLE",
+    "year": 2021
+  },
+  "1194737914": {
+    "city": "GUANGZHOU",
+    "country": "CHINA",
+    "startDate": "2023-09-18T00:00:00+00:00",
+    "tournament": "GUANGZHOU",
+    "year": 2023
+  },
+  "1194838198": {
+    "city": "NOTTINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2024-06-10T00:00:00+00:00",
+    "tournament": "NOTTINGHAM",
+    "year": 2024
+  },
+  "1220962992": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-28T00:00:00+00:00",
+    "tournament": "JOUE-LES-TOURS",
+    "year": 2022
+  },
+  "1227004070": {
+    "city": null,
+    "country": "JAPAN",
+    "startDate": "2024-11-18T00:00:00+00:00",
+    "tournament": "TAKASAKI",
+    "year": 2024
+  },
+  "1232656312": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-07-18T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2022
+  },
+  "1260581098": {
+    "city": null,
+    "country": null,
+    "startDate": "2024-04-08T00:00:00+00:00",
+    "tournament": "BELLINZONA",
+    "year": 2024
+  },
+  "127544535": {
+    "city": null,
+    "country": "DUBAI",
+    "startDate": "2024-12-02T00:00:00+00:00",
+    "tournament": "DUBAI",
+    "year": 2024
+  },
+  "1290037354": {
+    "city": null,
+    "country": "THAILAND",
+    "startDate": "2022-04-04T00:00:00+00:00",
+    "tournament": "CHIANG RAI",
+    "year": 2022
+  },
+  "129371369": {
+    "city": "DOHA",
+    "country": "QATAR",
+    "startDate": "2026-02-09 11:50:59.697+00",
+    "tournament": "DOHA",
+    "year": 2026
+  },
+  "1295093733": {
+    "city": "EASTBOURNE",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-23T00:00:00+00:00",
+    "tournament": "EASTBOURNE",
+    "year": 2025
+  },
+  "1296056211": {
+    "city": null,
+    "country": "SLOVAK REPUBLIC",
+    "startDate": "2024-02-26T00:00:00+00:00",
+    "tournament": "TRNAVA",
+    "year": 2024
+  },
+  "1300213992": {
+    "city": null,
+    "country": "THAILAND",
+    "startDate": "2022-04-11T00:00:00+00:00",
+    "tournament": "CHIANG RAI 2",
+    "year": 2022
+  },
+  "1303504135": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-01-31T00:00:00+00:00",
+    "tournament": "MANACOR 3",
+    "year": 2022
+  },
+  "1321312227": {
+    "city": "CLUJ-NAPOCA",
+    "country": "ROMANIA",
+    "startDate": "2021-08-02T00:00:00+00:00",
+    "tournament": "CLUJ-NAPOCA",
+    "year": 2021
+  },
+  "1326770214": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2022-10-03T00:00:00+00:00",
+    "tournament": "RANCHO SANTA FE",
+    "year": 2022
+  },
+  "1378829537": {
+    "city": "CANBERRA",
+    "country": "AUSTRALIA",
+    "startDate": "2024-12-30T00:00:00+00:00",
+    "tournament": "CANBERRA 125",
+    "year": 2025
+  },
+  "1387242914": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-07-31T00:00:00+00:00",
+    "tournament": "BARCELONA",
+    "year": 2023
+  },
+  "1387854408": {
+    "city": "CANBERRA",
+    "country": "AUSTRALIA",
+    "startDate": "2024-12-30T00:00:00+00:00",
+    "tournament": "CANBERRA 125",
+    "year": 2025
+  },
+  "1388005286": {
+    "city": null,
+    "country": "CARY",
+    "startDate": "2024-08-12T00:00:00+00:00",
+    "tournament": "CARY",
+    "year": 2024
+  },
+  "1389678852": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-13T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2022
+  },
+  "1392448382": {
+    "city": "NINGBO",
+    "country": "CHINA",
+    "startDate": "2024-10-14T00:00:00+00:00",
+    "tournament": "NINGBO",
+    "year": 2024
+  },
+  "1395287365": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-07-25T00:00:00+00:00",
+    "tournament": "EL ESPINAR (SEGOVIA)",
+    "year": 2022
+  },
+  "1422064234": {
+    "city": "INDIAN WELLS",
+    "country": "CA, UNITED STATES",
+    "startDate": "2026-03-09 00:46:36.587+00",
+    "tournament": "INDIAN WELLS",
+    "year": 2026
+  },
+  "1435537304": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2023-10-30T00:00:00+00:00",
+    "tournament": "NANTES",
+    "year": 2023
+  },
+  "1451140535": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2023-10-30T00:00:00+00:00",
+    "tournament": "NANTES",
+    "year": 2023
+  },
+  "1476327669": {
+    "city": "GAIBA",
+    "country": "ITALY",
+    "startDate": "2024-06-17T00:00:00+00:00",
+    "tournament": "GAIBA 125",
+    "year": 2024
+  },
+  "1484730164": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-07-25T00:00:00+00:00",
+    "tournament": "EL ESPINAR (SEGOVIA)",
+    "year": 2022
+  },
+  "1503504564": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-01-17T00:00:00+00:00",
+    "tournament": "MANACOR",
+    "year": 2022
+  },
+  "1511558536": {
+    "city": "WIMBLEDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2024-07-01T00:00:00+00:00",
+    "tournament": "WIMBLEDON",
+    "year": 2024
+  },
+  "151392954": {
+    "city": null,
+    "country": "TUNISIA",
+    "startDate": "2023-05-22T00:00:00+00:00",
+    "tournament": "MONASTIR 21",
+    "year": 2023
+  },
+  "1522984395": {
+    "city": "ILKLEY",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-09T00:00:00+00:00",
+    "tournament": "ILKLEY 125",
+    "year": 2025
+  },
+  "153019331": {
+    "city": "CANBERRA",
+    "country": "AUSTRALIA",
+    "startDate": "2024-12-30T00:00:00+00:00",
+    "tournament": "CANBERRA 125",
+    "year": 2025
+  },
+  "1535481675": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2023-10-30T00:00:00+00:00",
+    "tournament": "NANTES",
+    "year": 2023
+  },
+  "154696370": {
+    "city": "WUHAN",
+    "country": "CHINA",
+    "startDate": "2024-10-07T00:00:00+00:00",
+    "tournament": "WUHAN",
+    "year": 2024
+  },
+  "1565708952": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2024-07-15T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2024
+  },
+  "1568323015": {
+    "city": "JINGSHAN",
+    "country": "CHINA",
+    "startDate": "2025-09-22T00:00:00+00:00",
+    "tournament": "JINGSHAN 125",
+    "year": 2025
+  },
+  "1582173527": {
+    "city": "MELBOURNE",
+    "country": "AUSTRALIA",
+    "startDate": "2024-01-14T00:00:00+00:00",
+    "tournament": "AUSTRALIAN OPEN",
+    "year": 2024
+  },
+  "1582357859": {
+    "city": "NINGBO",
+    "country": null,
+    "startDate": "2026-10-22 08:36:04.503+00",
+    "tournament": "BNB Ningbo Open - Ningbo, CHN",
+    "year": 2026
+  },
+  "1590348969": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2026-03-19 15:58:36.62+00",
+    "tournament": "MIAMI",
+    "year": 2026
+  },
+  "1607103923": {
+    "city": "CINCINNATI",
+    "country": "OH, UNITED STATES",
+    "startDate": "2026-08-18 02:06:47.107+00",
+    "tournament": "CINCINNATI",
+    "year": 2026
+  },
+  "1613072593": {
+    "city": null,
+    "country": "TUNISIA",
+    "startDate": "2020-03-03T00:00:00+00:00",
+    "tournament": "MONASTIR 9",
+    "year": 2020
+  },
+  "1619883962": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-05-29T00:00:00+00:00",
+    "tournament": "YECLA",
+    "year": 2023
+  },
+  "1630784812": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-07-17T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2023
+  },
+  "1636063743": {
+    "city": null,
+    "country": "SLOVAK REPUBLIC",
+    "startDate": "2023-03-06T00:00:00+00:00",
+    "tournament": "TRNAVA 2",
+    "year": 2023
+  },
+  "1663600989": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-10-24T00:00:00+00:00",
+    "tournament": "POITIERS",
+    "year": 2022
+  },
+  "1667181087": {
+    "city": null,
+    "country": "SLOVAK REPUBLIC",
+    "startDate": "2024-02-26T00:00:00+00:00",
+    "tournament": "TRNAVA",
+    "year": 2024
+  },
+  "167635995": {
+    "city": "MELBOURNE",
+    "country": "AUSTRALIA",
+    "startDate": "2023-01-16T00:00:00+00:00",
+    "tournament": "AUSTRALIAN OPEN",
+    "year": 2023
+  },
+  "170448590": {
+    "city": "WIMBLEDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-06-30 16:35:00+00",
+    "tournament": "WIMBLEDON",
+    "year": 2026
+  },
+  "1707455966": {
+    "city": "WASHINGTON DC",
+    "country": "DC, UNITED STATES",
+    "startDate": "2026-08-01 19:40:51.863+00",
+    "tournament": "WASHINGTON DC",
+    "year": 2026
+  },
+  "1717486216": {
+    "city": "BIRMINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-02T00:00:00+00:00",
+    "tournament": "BIRMINGHAM 125",
+    "year": 2025
+  },
+  "172490816": {
+    "city": "HONG KONG",
+    "country": null,
+    "startDate": "2026-11-03 11:33:02.097+00",
+    "tournament": "Prudential Hong Kong Tennis Open - Hong Kong, China",
+    "year": 2026
+  },
+  "1740963777": {
+    "city": "WARSAW",
+    "country": "POLAND",
+    "startDate": "2024-07-22T00:00:00+00:00",
+    "tournament": "WARSAW 125",
+    "year": 2024
+  },
+  "1745912558": {
+    "city": "HUA HIN",
+    "country": "THAILAND",
+    "startDate": "2023-01-30T00:00:00+00:00",
+    "tournament": "HUA HIN",
+    "year": 2023
+  },
+  "1767049881": {
+    "city": "OSAKA",
+    "country": "JAPAN",
+    "startDate": "2023-09-11T00:00:00+00:00",
+    "tournament": "OSAKA",
+    "year": 2023
+  },
+  "1778415236": {
+    "city": "ROME",
+    "country": "ITALY",
+    "startDate": "2026-05-06 08:43:48.623+00",
+    "tournament": "ROME",
+    "year": 2026
+  },
+  "1790759588": {
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "startDate": "2025-02-03T00:00:00+00:00",
+    "tournament": "MUMBAI 125",
+    "year": 2025
+  },
+  "1799308007": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-05-18T00:00:00+00:00",
+    "tournament": "PLATJA D'ARO",
+    "year": 2021
+  },
+  "1809214439": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-10-24T00:00:00+00:00",
+    "tournament": "POITIERS",
+    "year": 2022
+  },
+  "1826009061": {
+    "city": "ABU DHABI",
+    "country": "UNITED ARAB EMIRATES",
+    "startDate": "2026-02-05 12:46:16.467+00",
+    "tournament": "ABU DHABI",
+    "year": 2026
+  },
+  "1838728377": {
+    "city": "PARIS",
+    "country": "FRANCE",
+    "startDate": "2024-05-26T00:00:00+00:00",
+    "tournament": "ROLAND GARROS",
+    "year": 2024
+  },
+  "1846482166": {
+    "city": null,
+    "country": "SLOVAK REPUBLIC",
+    "startDate": "2024-03-04T00:00:00+00:00",
+    "tournament": "TRNAVA 2",
+    "year": 2024
+  },
+  "1858246407": {
+    "city": "EASTBOURNE",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-23T00:00:00+00:00",
+    "tournament": "EASTBOURNE",
+    "year": 2025
+  },
+  "1878774876": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-06-15T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2021
+  },
+  "1888705589": {
+    "city": null,
+    "country": "POLAND",
+    "startDate": "2022-08-01T00:00:00+00:00",
+    "tournament": "GRODZISK MAZOWIECKI",
+    "year": 2022
+  },
+  "1917261529": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-06T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2022
+  },
+  "1922241488": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-13T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2022
+  },
+  "192255227": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2020-11-03T00:00:00+00:00",
+    "tournament": "CASTELLON",
+    "year": 2020
+  },
+  "1923341529": {
+    "city": "MONASTIR",
+    "country": "TUNISIA",
+    "startDate": "2023-10-16T00:00:00+00:00",
+    "tournament": "MONASTIR",
+    "year": 2023
+  },
+  "1933484121": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2020-09-15T00:00:00+00:00",
+    "tournament": "MELILLA",
+    "year": 2020
+  },
+  "1944376126": {
+    "city": "DUBAI",
+    "country": "UNITED ARAB EMIRATES",
+    "startDate": "2026-02-18 17:29:04.65+00",
+    "tournament": "DUBAI",
+    "year": 2026
+  },
+  "196491376": {
+    "city": null,
+    "country": "SLOVAKIA",
+    "startDate": "2025-02-24T00:00:00+00:00",
+    "tournament": "TRNAVA",
+    "year": 2025
+  },
+  "1965519919": {
+    "city": "EASTBOURNE",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-23T00:00:00+00:00",
+    "tournament": "EASTBOURNE",
+    "year": 2025
+  },
+  "1967424000": {
+    "city": null,
+    "country": "DUBAI",
+    "startDate": "2024-12-02T00:00:00+00:00",
+    "tournament": "DUBAI",
+    "year": 2024
+  },
+  "1968599620": {
+    "city": "LONDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-06-09 14:19:56.717+00",
+    "tournament": "QUEENS",
+    "year": 2026
+  },
+  "1979609478": {
+    "city": "MANILA",
+    "country": "PHILIPPINES",
+    "startDate": "2026-01-26 11:59:21.16+00",
+    "tournament": "MANILA 125",
+    "year": 2026
+  },
+  "1994730090": {
+    "city": "WIMBLEDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-07-04 12:30:00+00",
+    "tournament": "WIMBLEDON",
+    "year": 2026
+  },
+  "2003567403": {
+    "city": "MADRID",
+    "country": "SPAIN",
+    "startDate": "2024-04-23T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2024
+  },
+  "202487826": {
+    "city": "HONG KONG",
+    "country": "CHINA",
+    "startDate": "2025-10-27T00:00:00+00:00",
+    "tournament": "HONG KONG",
+    "year": 2025
+  },
+  "2028354425": {
+    "city": "EASTBOURNE",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-23T00:00:00+00:00",
+    "tournament": "EASTBOURNE",
+    "year": 2025
+  },
+  "2030120446": {
+    "city": "OEIRAS",
+    "country": "PORTUGAL",
+    "startDate": "2025-04-14T00:00:00+00:00",
+    "tournament": "OEIRAS 125",
+    "year": 2025
+  },
+  "2033593359": {
+    "city": "NEW YORK",
+    "country": "NY, UNITED STATES",
+    "startDate": "2024-08-26T00:00:00+00:00",
+    "tournament": "US OPEN",
+    "year": 2024
+  },
+  "2037622503": {
+    "city": "ABU DHABI",
+    "country": "UNITED ARAB EMIRATES",
+    "startDate": "2024-02-05T00:00:00+00:00",
+    "tournament": "ABU DHABI",
+    "year": 2024
+  },
+  "2040207155": {
+    "city": null,
+    "country": "POLAND",
+    "startDate": "2022-08-01T00:00:00+00:00",
+    "tournament": "GRODZISK MAZOWIECKI",
+    "year": 2022
+  },
+  "2064043986": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2026-03-21 20:35:43.083+00",
+    "tournament": "MIAMI",
+    "year": 2026
+  },
+  "2075817447": {
+    "city": "TOKYO",
+    "country": null,
+    "startDate": "2026-10-28 09:35:59.593+00",
+    "tournament": "Toray Pan Pacific Open Tennis - Tokyo, JPN",
+    "year": 2026
+  },
+  "2083233871": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2020-09-15T00:00:00+00:00",
+    "tournament": "MELILLA",
+    "year": 2020
+  },
+  "2089757586": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-27T00:00:00+00:00",
+    "tournament": "PALMA DEL RIO",
+    "year": 2022
+  },
+  "210198850": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2020-11-17T00:00:00+00:00",
+    "tournament": "LAS PALMAS DE GRAN CANARIA",
+    "year": 2020
+  },
+  "2111852596": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2024-09-02T00:00:00+00:00",
+    "tournament": "GUADALAJARA 125",
+    "year": 2024
+  },
+  "2121478706": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2025-09-01T00:00:00+00:00",
+    "tournament": "GUADALAJARA 125",
+    "year": 2025
+  },
+  "2122034240": {
+    "city": "CANBERRA",
+    "country": "AUSTRALIA",
+    "startDate": "2024-12-30T00:00:00+00:00",
+    "tournament": "CANBERRA 125",
+    "year": 2025
+  },
+  "2148806193": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-10-23T00:00:00+00:00",
+    "tournament": "GLASGOW 2",
+    "year": 2023
+  },
+  "2150331196": {
+    "city": "ILKLEY",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-09T00:00:00+00:00",
+    "tournament": "ILKLEY 125",
+    "year": 2025
+  },
+  "2155545672": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2021-02-09T00:00:00+00:00",
+    "tournament": "GRENOBLE",
+    "year": 2021
+  },
+  "2157122339": {
+    "city": null,
+    "country": "JAPAN",
+    "startDate": "2024-11-18T00:00:00+00:00",
+    "tournament": "TAKASAKI",
+    "year": 2024
+  },
+  "215922954": {
+    "city": "ROME",
+    "country": "ITALY",
+    "startDate": "2026-05-08 08:43:41.57+00",
+    "tournament": "ROME",
+    "year": 2026
+  },
+  "2164292941": {
+    "city": "ABU DHABI",
+    "country": "UNITED ARAB EMIRATES",
+    "startDate": "2026-02-02 16:39:02.03+00",
+    "tournament": "ABU DHABI",
+    "year": 2026
+  },
+  "2176071056": {
+    "city": null,
+    "country": "LUXEMBOURG",
+    "startDate": "2023-11-13T00:00:00+00:00",
+    "tournament": "PETANGE",
+    "year": 2023
+  },
+  "2183730022": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-02-02T00:00:00+00:00",
+    "tournament": "MANACOR 3",
+    "year": 2021
+  },
+  "2195101124": {
+    "city": null,
+    "country": "INDIA",
+    "startDate": "2024-01-22T00:00:00+00:00",
+    "tournament": "PUNE",
+    "year": 2024
+  },
+  "2196127302": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-14T00:00:00+00:00",
+    "tournament": "ALDERSHOT",
+    "year": 2023
+  },
+  "2201251179": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2024-09-09T00:00:00+00:00",
+    "tournament": "GUADALAJARA 500",
+    "year": 2024
+  },
+  "2221082912": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2021-02-09T00:00:00+00:00",
+    "tournament": "GRENOBLE",
+    "year": 2021
+  },
+  "2222422676": {
+    "city": null,
+    "country": "THAILAND",
+    "startDate": "2022-04-11T00:00:00+00:00",
+    "tournament": "CHIANG RAI 2",
+    "year": 2022
+  },
+  "2224143450": {
+    "city": "INDIAN WELLS",
+    "country": "CA, UNITED STATES",
+    "startDate": "2026-03-07 04:53:46.57+00",
+    "tournament": "INDIAN WELLS",
+    "year": 2026
+  },
+  "2231587867": {
+    "city": "MADRID",
+    "country": "SPAIN",
+    "startDate": "2024-04-23T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2024
+  },
+  "2232466568": {
+    "city": null,
+    "country": "SWITZERLAND",
+    "startDate": "2021-04-05T00:00:00+00:00",
+    "tournament": "BELLINZONA",
+    "year": 2021
+  },
+  "22325809": {
+    "city": null,
+    "country": "SWITZERLAND",
+    "startDate": "2021-04-05T00:00:00+00:00",
+    "tournament": "BELLINZONA",
+    "year": 2021
+  },
+  "2233199025": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-07-18T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2022
+  },
+  "2253762871": {
+    "city": "WIMBLEDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2024-07-01T00:00:00+00:00",
+    "tournament": "WIMBLEDON",
+    "year": 2024
+  },
+  "2266666928": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-07-17T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2023
+  },
+  "2288931368": {
+    "city": "PARIS",
+    "country": "FRANCE",
+    "startDate": "2024-05-26T00:00:00+00:00",
+    "tournament": "ROLAND GARROS",
+    "year": 2024
+  },
+  "2295618533": {
+    "city": "GUANGZHOU",
+    "country": "CHINA",
+    "startDate": "2023-09-18T00:00:00+00:00",
+    "tournament": "GUANGZHOU",
+    "year": 2023
+  },
+  "2306621008": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2025-03-18T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2025
+  },
+  "2306791185": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2022-10-03T00:00:00+00:00",
+    "tournament": "RANCHO SANTA FE",
+    "year": 2022
+  },
+  "2328853457": {
+    "city": null,
+    "country": "INDORE",
+    "startDate": "2024-01-29T00:00:00+00:00",
+    "tournament": "INDORE",
+    "year": 2024
+  },
+  "2329154472": {
+    "city": null,
+    "country": "PORTUGAL",
+    "startDate": "2022-07-04T00:00:00+00:00",
+    "tournament": "CORROIOS-SEIXAL",
+    "year": 2022
+  },
+  "2338930496": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2022-09-26T00:00:00+00:00",
+    "tournament": "TEMPLETON",
+    "year": 2022
+  },
+  "2357408347": {
+    "city": null,
+    "country": "THAILAND",
+    "startDate": "2022-04-04T00:00:00+00:00",
+    "tournament": "CHIANG RAI",
+    "year": 2022
+  },
+  "2369272966": {
+    "city": "HONG KONG",
+    "country": "CHINA",
+    "startDate": "2025-10-27T00:00:00+00:00",
+    "tournament": "HONG KONG",
+    "year": 2025
+  },
+  "2392225605": {
+    "city": null,
+    "country": "SLOVAK REPUBLIC",
+    "startDate": "2024-02-26T00:00:00+00:00",
+    "tournament": "TRNAVA",
+    "year": 2024
+  },
+  "2395517002": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-13T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2022
+  },
+  "2411006120": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2025-03-18T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2025
+  },
+  "2417658519": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-07T00:00:00+00:00",
+    "tournament": "GRENOBLE",
+    "year": 2022
+  },
+  "2421132353": {
+    "city": null,
+    "country": "SLOVAK REPUBLIC",
+    "startDate": "2023-03-06T00:00:00+00:00",
+    "tournament": "TRNAVA 2",
+    "year": 2023
+  },
+  "2424038207": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-01-17T00:00:00+00:00",
+    "tournament": "MANACOR",
+    "year": 2022
+  },
+  "2425117848": {
+    "city": "BERLIN",
+    "country": "GERMANY",
+    "startDate": "2026-06-18 15:21:36.803+00",
+    "tournament": "BERLIN",
+    "year": 2026
+  },
+  "2428549504": {
+    "city": "WIMBLEDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-30T00:00:00+00:00",
+    "tournament": "WIMBLEDON",
+    "year": 2025
+  },
+  "2431900761": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2025-09-01T00:00:00+00:00",
+    "tournament": "GUADALAJARA 125",
+    "year": 2025
+  },
+  "2445252387": {
+    "city": null,
+    "country": "INDIA",
+    "startDate": "2025-01-20T00:00:00+00:00",
+    "tournament": "BENGALURU",
+    "year": 2025
+  },
+  "2449083773": {
+    "city": "BIRMINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-06-07 11:20:24.25+00",
+    "tournament": "BIRMINGHAM 125",
+    "year": 2026
+  },
+  "2452337314": {
+    "city": null,
+    "country": "LUXEMBOURG",
+    "startDate": "2023-11-13T00:00:00+00:00",
+    "tournament": "PETANGE",
+    "year": 2023
+  },
+  "2454275480": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-02-02T00:00:00+00:00",
+    "tournament": "MANACOR 3",
+    "year": 2021
+  },
+  "2477300831": {
+    "city": null,
+    "country": "SLOVAKIA",
+    "startDate": "2025-02-24T00:00:00+00:00",
+    "tournament": "TRNAVA",
+    "year": 2025
+  },
+  "2487628363": {
+    "city": "NEW YORK",
+    "country": "NY, UNITED STATES",
+    "startDate": "2025-08-24T00:00:00+00:00",
+    "tournament": "US OPEN",
+    "year": 2025
+  },
+  "2487967104": {
+    "city": "MIAMI",
+    "country": "UNITED STATES, FL",
+    "startDate": "2022-03-22T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2022
+  },
+  "2511862410": {
+    "city": "ROME",
+    "country": "ITALY",
+    "startDate": "2025-05-06T00:00:00+00:00",
+    "tournament": "ROME",
+    "year": 2025
+  },
+  "2528535590": {
+    "city": "MADRID",
+    "country": "SPAIN",
+    "startDate": "2026-04-22 11:30:27.65+00",
+    "tournament": "MADRID 1000",
+    "year": 2026
+  },
+  "2530219448": {
+    "city": "WASHINGTON DC",
+    "country": "DC, UNITED STATES",
+    "startDate": "2026-07-31 22:48:27.657+00",
+    "tournament": "WASHINGTON DC",
+    "year": 2026
+  },
+  "2537066155": {
+    "city": null,
+    "country": "THAILAND",
+    "startDate": "2022-04-04T00:00:00+00:00",
+    "tournament": "CHIANG RAI",
+    "year": 2022
+  },
+  "2545101675": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-07-31T00:00:00+00:00",
+    "tournament": "BARCELONA",
+    "year": 2023
+  },
+  "2551602816": {
+    "city": null,
+    "country": "INDORE",
+    "startDate": "2024-01-29T00:00:00+00:00",
+    "tournament": "INDORE",
+    "year": 2024
+  },
+  "2567719753": {
+    "city": null,
+    "country": "SWITZERLAND",
+    "startDate": "2021-04-05T00:00:00+00:00",
+    "tournament": "BELLINZONA",
+    "year": 2021
+  },
+  "2568483555": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-07-25T00:00:00+00:00",
+    "tournament": "EL ESPINAR (SEGOVIA)",
+    "year": 2022
+  },
+  "257099550": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2024-08-05T00:00:00+00:00",
+    "tournament": "LANDISVILLE",
+    "year": 2024
+  },
+  "2574051121": {
+    "city": "GUANGZHOU",
+    "country": "CHINA",
+    "startDate": "2024-10-21T00:00:00+00:00",
+    "tournament": "GUANGZHOU",
+    "year": 2024
+  },
+  "2596284786": {
+    "city": "GUANGZHOU",
+    "country": "CHINA",
+    "startDate": "2024-10-21T00:00:00+00:00",
+    "tournament": "GUANGZHOU",
+    "year": 2024
+  },
+  "2596924529": {
+    "city": "STUTTGART",
+    "country": "GERMANY",
+    "startDate": "2026-04-14 14:49:34.697+00",
+    "tournament": "STUTTGART",
+    "year": 2026
+  },
+  "2597277655": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2024-03-19T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2024
+  },
+  "2625509631": {
+    "city": "NOTTINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2024-06-10T00:00:00+00:00",
+    "tournament": "NOTTINGHAM",
+    "year": 2024
+  },
+  "2633776797": {
+    "city": "BIRMINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-06-04 12:42:49.317+00",
+    "tournament": "BIRMINGHAM 125",
+    "year": 2026
+  },
+  "2634973166": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-01-19T00:00:00+00:00",
+    "tournament": "MANACOR",
+    "year": 2021
+  },
+  "2649919881": {
+    "city": "SUZHOU",
+    "country": "CHINA",
+    "startDate": "2025-09-29T00:00:00+00:00",
+    "tournament": "SUZHOU 125",
+    "year": 2025
+  },
+  "2654294298": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-05-29T00:00:00+00:00",
+    "tournament": "YECLA",
+    "year": 2023
+  },
+  "2660910092": {
+    "city": "SINGAPORE",
+    "country": "SINGAPORE",
+    "startDate": "2025-01-27T00:00:00+00:00",
+    "tournament": "SINGAPORE",
+    "year": 2025
+  },
+  "2684084880": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2024-09-09T00:00:00+00:00",
+    "tournament": "GUADALAJARA 500",
+    "year": 2024
+  },
+  "2697925502": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-06T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2022
+  },
+  "2698064656": {
+    "city": "HONG KONG",
+    "country": null,
+    "startDate": "2026-11-05 10:58:21.62+00",
+    "tournament": "Prudential Hong Kong Tennis Open - Hong Kong, China",
+    "year": 2026
+  },
+  "2717768696": {
+    "city": "HUA HIN",
+    "country": "THAILAND",
+    "startDate": "2023-01-30T00:00:00+00:00",
+    "tournament": "HUA HIN",
+    "year": 2023
+  },
+  "2735651532": {
+    "city": "LINZ",
+    "country": "AUSTRIA",
+    "startDate": "2026-04-08 12:38:41.62+00",
+    "tournament": "LINZ",
+    "year": 2026
+  },
+  "2754973266": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2024-09-09T00:00:00+00:00",
+    "tournament": "GUADALAJARA 500",
+    "year": 2024
+  },
+  "2768358926": {
+    "city": "MAKARSKA",
+    "country": "CROATIA",
+    "startDate": "2024-06-04T00:00:00+00:00",
+    "tournament": "MAKARSKA 125",
+    "year": 2024
+  },
+  "2782747997": {
+    "city": "WIMBLEDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-07-06 12:35:00+00",
+    "tournament": "WIMBLEDON",
+    "year": 2026
+  },
+  "282345558": {
+    "city": "WASHINGTON DC",
+    "country": "DC, UNITED STATES",
+    "startDate": "2026-07-29 14:47:02.003+00",
+    "tournament": "WASHINGTON DC",
+    "year": 2026
+  },
+  "2838915148": {
+    "city": "BERLIN",
+    "country": "GERMANY",
+    "startDate": "2026-06-17 08:45:36.31+00",
+    "tournament": "BERLIN",
+    "year": 2026
+  },
+  "2839653346": {
+    "city": null,
+    "country": "PORTUGAL",
+    "startDate": "2024-02-19T00:00:00+00:00",
+    "tournament": "PORTO 3",
+    "year": 2024
+  },
+  "2845025687": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2020-09-15T00:00:00+00:00",
+    "tournament": "MELILLA",
+    "year": 2020
+  },
+  "2853026223": {
+    "city": "TORONTO",
+    "country": "CANADA",
+    "startDate": "2026-08-08 00:26:27.143+00",
+    "tournament": "TORONTO",
+    "year": 2026
+  },
+  "2855431736": {
+    "city": null,
+    "country": "TUNISIA",
+    "startDate": "2023-05-22T00:00:00+00:00",
+    "tournament": "MONASTIR 21",
+    "year": 2023
+  },
+  "2862792716": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2023-10-30T00:00:00+00:00",
+    "tournament": "NANTES",
+    "year": 2023
+  },
+  "2865996564": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-01-17T00:00:00+00:00",
+    "tournament": "MANACOR",
+    "year": 2022
+  },
+  "2870769452": {
+    "city": "MUMBAI",
+    "country": "INDIA",
+    "startDate": "2025-02-03T00:00:00+00:00",
+    "tournament": "MUMBAI 125",
+    "year": 2025
+  },
+  "2890481901": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-01-19T00:00:00+00:00",
+    "tournament": "MANACOR",
+    "year": 2021
+  },
+  "2897465604": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2025-03-18T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2025
+  },
+  "2909759268": {
+    "city": "OSAKA",
+    "country": "JAPAN",
+    "startDate": "2025-10-13T00:00:00+00:00",
+    "tournament": "OSAKA",
+    "year": 2025
+  },
+  "2912602891": {
+    "city": null,
+    "country": "JAPAN",
+    "startDate": "2024-11-18T00:00:00+00:00",
+    "tournament": "TAKASAKI",
+    "year": 2024
+  },
+  "2918934151": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-01-19T00:00:00+00:00",
+    "tournament": "MANACOR",
+    "year": 2021
+  },
+  "2919715462": {
+    "city": "EASTBOURNE",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-23T00:00:00+00:00",
+    "tournament": "EASTBOURNE",
+    "year": 2025
+  },
+  "2929799544": {
+    "city": null,
+    "country": "SLOVAKIA",
+    "startDate": "2025-03-03T00:00:00+00:00",
+    "tournament": "TRNAVA 2",
+    "year": 2025
+  },
+  "2933909006": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-10-24T00:00:00+00:00",
+    "tournament": "POITIERS",
+    "year": 2022
+  },
+  "2940293775": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-06-19T00:00:00+00:00",
+    "tournament": "TAUSTE-ZARAGOZA",
+    "year": 2023
+  },
+  "2954091417": {
+    "city": null,
+    "country": "PORTUGAL",
+    "startDate": "2024-02-19T00:00:00+00:00",
+    "tournament": "PORTO 3",
+    "year": 2024
+  },
+  "2954314806": {
+    "city": "AUCKLAND",
+    "country": "NEW ZEALAND",
+    "startDate": "2026-01-06 06:30:43.873+00",
+    "tournament": "AUCKLAND",
+    "year": 2026
+  },
+  "2968541": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-07T00:00:00+00:00",
+    "tournament": "GRENOBLE",
+    "year": 2022
+  },
+  "2968754163": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-07T00:00:00+00:00",
+    "tournament": "GRENOBLE",
+    "year": 2022
+  },
+  "2971509525": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-07T00:00:00+00:00",
+    "tournament": "ROEHAMPTON 2",
+    "year": 2023
+  },
+  "2988462396": {
+    "city": "CANBERRA",
+    "country": "AUSTRALIA",
+    "startDate": "2024-12-30T00:00:00+00:00",
+    "tournament": "CANBERRA 125",
+    "year": 2025
+  },
+  "2991317011": {
+    "city": null,
+    "country": "DUBAI",
+    "startDate": "2024-12-02T00:00:00+00:00",
+    "tournament": "DUBAI",
+    "year": 2024
+  },
+  "3000127910": {
+    "city": "EASTBOURNE",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-23T00:00:00+00:00",
+    "tournament": "EASTBOURNE",
+    "year": 2025
+  },
+  "3006850667": {
+    "city": "OEIRAS",
+    "country": "PORTUGAL",
+    "startDate": "2025-04-14T00:00:00+00:00",
+    "tournament": "OEIRAS 125",
+    "year": 2025
+  },
+  "3025537745": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-07T00:00:00+00:00",
+    "tournament": "ROEHAMPTON 2",
+    "year": 2023
+  },
+  "3057000587": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-05-29T00:00:00+00:00",
+    "tournament": "YECLA",
+    "year": 2023
+  },
+  "3057454736": {
+    "city": "NOTTINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-16T00:00:00+00:00",
+    "tournament": "NOTTINGHAM",
+    "year": 2025
+  },
+  "3078924401": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-07-25T00:00:00+00:00",
+    "tournament": "EL ESPINAR (SEGOVIA)",
+    "year": 2022
+  },
+  "3090969665": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-07T00:00:00+00:00",
+    "tournament": "ROEHAMPTON 2",
+    "year": 2023
+  },
+  "310615120": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2022-10-03T00:00:00+00:00",
+    "tournament": "RANCHO SANTA FE",
+    "year": 2022
+  },
+  "310868990": {
+    "city": "PARIS",
+    "country": "FRANCE",
+    "startDate": "2026-05-26 09:00:00+00",
+    "tournament": "ROLAND GARROS",
+    "year": 2026
+  },
+  "3116352131": {
+    "city": "DUBAI",
+    "country": "UNITED ARAB EMIRATES",
+    "startDate": "2026-02-15 14:44:43.587+00",
+    "tournament": "DUBAI",
+    "year": 2026
+  },
+  "3143651667": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2025-09-01T00:00:00+00:00",
+    "tournament": "GUADALAJARA 125",
+    "year": 2025
+  },
+  "3144608390": {
+    "city": null,
+    "country": "PORTUGAL",
+    "startDate": "2022-07-04T00:00:00+00:00",
+    "tournament": "CORROIOS-SEIXAL",
+    "year": 2022
+  },
+  "315704539": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-13T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2022
+  },
+  "3169520332": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-14T00:00:00+00:00",
+    "tournament": "ALDERSHOT",
+    "year": 2023
+  },
+  "3190989468": {
+    "city": null,
+    "country": "EUROPE",
+    "startDate": "2023-06-05T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2023
+  },
+  "3210006567": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-13T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2022
+  },
+  "3225978258": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-01-19T00:00:00+00:00",
+    "tournament": "MANACOR",
+    "year": 2021
+  },
+  "3239609163": {
+    "city": "MANILA",
+    "country": "PHILIPPINES",
+    "startDate": "2026-01-28 09:53:53.22+00",
+    "tournament": "MANILA 125",
+    "year": 2026
+  },
+  "3241699163": {
+    "city": "AUCKLAND",
+    "country": "NEW ZEALAND",
+    "startDate": "2026-01-10 04:18:40.42+00",
+    "tournament": "AUCKLAND",
+    "year": 2026
+  },
+  "3272700545": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-28T00:00:00+00:00",
+    "tournament": "JOUE-LES-TOURS",
+    "year": 2022
+  },
+  "3281551034": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-06T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2022
+  },
+  "328199846": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-03-02T00:00:00+00:00",
+    "tournament": "MANACOR 4",
+    "year": 2021
+  },
+  "3283450620": {
+    "city": "WUHAN",
+    "country": "CHINA",
+    "startDate": "2025-10-06T00:00:00+00:00",
+    "tournament": "WUHAN",
+    "year": 2025
+  },
+  "3283537755": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2024-08-05T00:00:00+00:00",
+    "tournament": "LANDISVILLE",
+    "year": 2024
+  },
+  "3284173386": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-08-17T00:00:00+00:00",
+    "tournament": "OURENSE",
+    "year": 2021
+  },
+  "3289360356": {
+    "city": "MIAMI",
+    "country": "UNITED STATES, FL",
+    "startDate": "2021-03-23T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2021
+  },
+  "3301200273": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-07T00:00:00+00:00",
+    "tournament": "ROEHAMPTON 2",
+    "year": 2023
+  },
+  "3302044888": {
+    "city": null,
+    "country": "JAPAN",
+    "startDate": "2023-09-04T00:00:00+00:00",
+    "tournament": "TOKYO 2",
+    "year": 2023
+  },
+  "3302948650": {
+    "city": null,
+    "country": "INDORE",
+    "startDate": "2024-01-29T00:00:00+00:00",
+    "tournament": "INDORE",
+    "year": 2024
+  },
+  "331017721": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-28T00:00:00+00:00",
+    "tournament": "JOUE-LES-TOURS",
+    "year": 2022
+  },
+  "3315635659": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-03-02T00:00:00+00:00",
+    "tournament": "MANACOR 4",
+    "year": 2021
+  },
+  "3316058833": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-06-26T00:00:00+00:00",
+    "tournament": "PALMA DEL RIO",
+    "year": 2023
+  },
+  "3334417648": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-07-18T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2022
+  },
+  "3344590002": {
+    "city": "DUBAI",
+    "country": "UNITED ARAB EMIRATES",
+    "startDate": "2026-02-17 16:14:14.493+00",
+    "tournament": "DUBAI",
+    "year": 2026
+  },
+  "3347821261": {
+    "city": "SUZHOU",
+    "country": "CHINA",
+    "startDate": "2025-09-29T00:00:00+00:00",
+    "tournament": "SUZHOU 125",
+    "year": 2025
+  },
+  "3369203161": {
+    "city": null,
+    "country": "LUXEMBOURG",
+    "startDate": "2023-11-13T00:00:00+00:00",
+    "tournament": "PETANGE",
+    "year": 2023
+  },
+  "3375903051": {
+    "city": "ILKLEY",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-09T00:00:00+00:00",
+    "tournament": "ILKLEY 125",
+    "year": 2025
+  },
+  "3388540977": {
+    "city": null,
+    "country": "CARY",
+    "startDate": "2024-08-12T00:00:00+00:00",
+    "tournament": "CARY",
+    "year": 2024
+  },
+  "3393995121": {
+    "city": "NEW YORK",
+    "country": "NY, UNITED STATES",
+    "startDate": "2026-09-02 01:50:00+00",
+    "tournament": "US OPEN",
+    "year": 2026
+  },
+  "3400816656": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-07-17T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2023
+  },
+  "3429035952": {
+    "city": "GUANGZHOU",
+    "country": "CHINA",
+    "startDate": "2024-10-21T00:00:00+00:00",
+    "tournament": "GUANGZHOU",
+    "year": 2024
+  },
+  "3434325539": {
+    "city": "TOKYO",
+    "country": null,
+    "startDate": "2026-10-30 07:47:21.303+00",
+    "tournament": "Toray Pan Pacific Open Tennis - Tokyo, JPN",
+    "year": 2026
+  },
+  "3444175062": {
+    "city": null,
+    "country": "CZECH REPUBLIC",
+    "startDate": "2021-11-22T00:00:00+00:00",
+    "tournament": "MILOVICE",
+    "year": 2021
+  },
+  "3452090174": {
+    "city": "HONG KONG",
+    "country": null,
+    "startDate": "2026-11-06 12:14:22.377+00",
+    "tournament": "Prudential Hong Kong Tennis Open - Hong Kong, China",
+    "year": 2026
+  },
+  "3465556223": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2024-07-15T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2024
+  },
+  "3473474671": {
+    "city": null,
+    "country": "INDORE",
+    "startDate": "2024-01-29T00:00:00+00:00",
+    "tournament": "INDORE",
+    "year": 2024
+  },
+  "3477938026": {
+    "city": null,
+    "country": "JAPAN",
+    "startDate": "2023-09-04T00:00:00+00:00",
+    "tournament": "TOKYO 2",
+    "year": 2023
+  },
+  "3487060991": {
+    "city": "TOKYO",
+    "country": null,
+    "startDate": "2026-10-26 07:48:53.92+00",
+    "tournament": "Toray Pan Pacific Open Tennis - Tokyo, JPN",
+    "year": 2026
+  },
+  "3511058572": {
+    "city": null,
+    "country": "INDIA",
+    "startDate": "2024-01-22T00:00:00+00:00",
+    "tournament": "PUNE",
+    "year": 2024
+  },
+  "3545972018": {
+    "city": "MONTREAL",
+    "country": "CANADA",
+    "startDate": "2025-07-27T00:00:00+00:00",
+    "tournament": "MONTREAL",
+    "year": 2025
+  },
+  "3562617736": {
+    "city": "NEW YORK",
+    "country": "NY, UNITED STATES",
+    "startDate": "2026-09-03 18:50:00+00",
+    "tournament": "US OPEN",
+    "year": 2026
+  },
+  "3595939864": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2025-03-18T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2025
+  },
+  "3614160111": {
+    "city": null,
+    "country": "BELGIUM",
+    "startDate": "2021-08-09T00:00:00+00:00",
+    "tournament": "KOKSIJDE",
+    "year": 2021
+  },
+  "3624770663": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-03-09T00:00:00+00:00",
+    "tournament": "MANACOR 5",
+    "year": 2021
+  },
+  "3639556395": {
+    "city": null,
+    "country": "EUROPE",
+    "startDate": "2023-06-05T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2023
+  },
+  "3668659551": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2022-10-31T00:00:00+00:00",
+    "tournament": "SHREWSBURY",
+    "year": 2022
+  },
+  "3678343711": {
+    "city": "WIMBLEDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2024-07-01T00:00:00+00:00",
+    "tournament": "WIMBLEDON",
+    "year": 2024
+  },
+  "3684489990": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2026-03-23 14:48:17.367+00",
+    "tournament": "MIAMI",
+    "year": 2026
+  },
+  "3688514513": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2022-10-31T00:00:00+00:00",
+    "tournament": "SHREWSBURY",
+    "year": 2022
+  },
+  "3697205628": {
+    "city": "HONG KONG",
+    "country": null,
+    "startDate": "2026-11-08 07:48:47.867+00",
+    "tournament": "Prudential Hong Kong Tennis Open - Hong Kong, China",
+    "year": 2026
+  },
+  "3701605644": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-07-31T00:00:00+00:00",
+    "tournament": "BARCELONA",
+    "year": 2023
+  },
+  "3706533005": {
+    "city": null,
+    "country": "LUXEMBOURG",
+    "startDate": "2023-11-13T00:00:00+00:00",
+    "tournament": "PETANGE",
+    "year": 2023
+  },
+  "3727248029": {
+    "city": "NOTTINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2025-06-16T00:00:00+00:00",
+    "tournament": "NOTTINGHAM",
+    "year": 2025
+  },
+  "3733830371": {
+    "city": "HONG KONG",
+    "country": null,
+    "startDate": "2026-11-07 08:10:02.51+00",
+    "tournament": "Prudential Hong Kong Tennis Open - Hong Kong, China",
+    "year": 2026
+  },
+  "3743132566": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-05-29T00:00:00+00:00",
+    "tournament": "YECLA",
+    "year": 2023
+  },
+  "3746631307": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2024-07-15T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2024
+  },
+  "3761709812": {
+    "city": "ROME",
+    "country": "ITALY",
+    "startDate": "2026-05-10 13:47:58.193+00",
+    "tournament": "ROME",
+    "year": 2026
+  },
+  "3763027290": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-10-24T00:00:00+00:00",
+    "tournament": "POITIERS",
+    "year": 2022
+  },
+  "3763910356": {
+    "city": "CANBERRA",
+    "country": "AUSTRALIA",
+    "startDate": "2024-01-01T00:00:00+00:00",
+    "tournament": "CANBERRA 125",
+    "year": 2024
+  },
+  "3768199434": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-07-17T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2023
+  },
+  "3773983478": {
+    "city": "CLUJ-NAPOCA",
+    "country": "ROMANIA",
+    "startDate": "2021-08-02T00:00:00+00:00",
+    "tournament": "CLUJ-NAPOCA",
+    "year": 2021
+  },
+  "3775324618": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-07T00:00:00+00:00",
+    "tournament": "GRENOBLE",
+    "year": 2022
+  },
+  "3782136413": {
+    "city": "MELBOURNE",
+    "country": "AUSTRALIA",
+    "startDate": "2025-01-12T00:00:00+00:00",
+    "tournament": "AUSTRALIAN OPEN",
+    "year": 2025
+  },
+  "380572136": {
+    "city": "LONDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-06-10 10:23:27.32+00",
+    "tournament": "QUEENS",
+    "year": 2026
+  },
+  "3807087651": {
+    "city": "SAO PAULO",
+    "country": "BRAZIL",
+    "startDate": "2025-09-08T00:00:00+00:00",
+    "tournament": "SAO PAULO",
+    "year": 2025
+  },
+  "3842952084": {
+    "city": "OSAKA",
+    "country": "JAPAN",
+    "startDate": "2023-09-11T00:00:00+00:00",
+    "tournament": "OSAKA",
+    "year": 2023
+  },
+  "384529027": {
+    "city": "MADRID",
+    "country": "SPAIN",
+    "startDate": "2025-04-22T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2025
+  },
+  "3849107528": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-10-24T00:00:00+00:00",
+    "tournament": "POITIERS",
+    "year": 2022
+  },
+  "3858710725": {
+    "city": "GUANGZHOU",
+    "country": "CHINA",
+    "startDate": "2023-09-18T00:00:00+00:00",
+    "tournament": "GUANGZHOU",
+    "year": 2023
+  },
+  "3867343935": {
+    "city": "CANBERRA",
+    "country": "AUSTRALIA",
+    "startDate": "2024-12-30T00:00:00+00:00",
+    "tournament": "CANBERRA 125",
+    "year": 2025
+  },
+  "3872815623": {
+    "city": null,
+    "country": "SLOVAK REPUBLIC",
+    "startDate": "2024-03-04T00:00:00+00:00",
+    "tournament": "TRNAVA 2",
+    "year": 2024
+  },
+  "3896940858": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-01-26T00:00:00+00:00",
+    "tournament": "MANACOR 2",
+    "year": 2021
+  },
+  "3908986821": {
+    "city": "PARIS",
+    "country": "FRANCE",
+    "startDate": "2025-05-25T00:00:00+00:00",
+    "tournament": "ROLAND GARROS",
+    "year": 2025
+  },
+  "3922797251": {
+    "city": "GAIBA",
+    "country": "ITALY",
+    "startDate": "2024-06-17T00:00:00+00:00",
+    "tournament": "GAIBA 125",
+    "year": 2024
+  },
+  "392576819": {
+    "city": null,
+    "country": "DUBAI",
+    "startDate": "2024-12-02T00:00:00+00:00",
+    "tournament": "DUBAI",
+    "year": 2024
+  },
+  "3928795954": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-01-26T00:00:00+00:00",
+    "tournament": "MANACOR 2",
+    "year": 2021
+  },
+  "3945428032": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-07T00:00:00+00:00",
+    "tournament": "ROEHAMPTON 2",
+    "year": 2023
+  },
+  "3949926780": {
+    "city": "MANILA",
+    "country": "PHILIPPINES",
+    "startDate": "2026-01-29 12:28:47.81+00",
+    "tournament": "MANILA 125",
+    "year": 2026
+  },
+  "3967004805": {
+    "city": null,
+    "country": "GERMANY",
+    "startDate": "2022-10-17T00:00:00+00:00",
+    "tournament": "HAMBURG",
+    "year": 2022
+  },
+  "3972413941": {
+    "city": "BIRMINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-06-06 09:49:30.24+00",
+    "tournament": "BIRMINGHAM 125",
+    "year": 2026
+  },
+  "397967437": {
+    "city": "STRASBOURG",
+    "country": "FRANCE",
+    "startDate": "2026-05-18 12:15:42.837+00",
+    "tournament": "STRASBOURG",
+    "year": 2026
+  },
+  "398634582": {
+    "city": null,
+    "country": "INDIA",
+    "startDate": "2025-01-20T00:00:00+00:00",
+    "tournament": "BENGALURU",
+    "year": 2025
+  },
+  "3992119916": {
+    "city": "CINCINNATI",
+    "country": "OH, UNITED STATES",
+    "startDate": "2026-08-15 14:46:14.487+00",
+    "tournament": "CINCINNATI",
+    "year": 2026
+  },
+  "3996790584": {
+    "city": "WIMBLEDON",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-07-02 12:10:00+00",
+    "tournament": "WIMBLEDON",
+    "year": 2026
+  },
+  "4005961352": {
+    "city": "JINGSHAN",
+    "country": "CHINA",
+    "startDate": "2025-09-22T00:00:00+00:00",
+    "tournament": "JINGSHAN 125",
+    "year": 2025
+  },
+  "4021200707": {
+    "city": null,
+    "country": "PORTUGAL",
+    "startDate": "2024-02-19T00:00:00+00:00",
+    "tournament": "PORTO 3",
+    "year": 2024
+  },
+  "4026369094": {
+    "city": "TORONTO",
+    "country": "CANADA",
+    "startDate": "2026-08-06 00:34:24.3+00",
+    "tournament": "TORONTO",
+    "year": 2026
+  },
+  "4044044496": {
+    "city": null,
+    "country": "GERMANY",
+    "startDate": "2022-10-17T00:00:00+00:00",
+    "tournament": "HAMBURG",
+    "year": 2022
+  },
+  "4046304931": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2024-03-19T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2024
+  },
+  "4047803474": {
+    "city": null,
+    "country": "SLOVAK REPUBLIC",
+    "startDate": "2024-03-04T00:00:00+00:00",
+    "tournament": "TRNAVA 2",
+    "year": 2024
+  },
+  "4056395933": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2020-11-17T00:00:00+00:00",
+    "tournament": "LAS PALMAS DE GRAN CANARIA",
+    "year": 2020
+  },
+  "405700696": {
+    "city": "MONASTIR",
+    "country": "TUNISIA",
+    "startDate": "2023-10-16T00:00:00+00:00",
+    "tournament": "MONASTIR",
+    "year": 2023
+  },
+  "4073379018": {
+    "city": null,
+    "country": "CROATIA",
+    "startDate": "2024-05-13T00:00:00+00:00",
+    "tournament": "ZAGREB",
+    "year": 2024
+  },
+  "4074232703": {
+    "city": "JIUJIANG",
+    "country": "CHINA",
+    "startDate": "2024-10-28T00:00:00+00:00",
+    "tournament": "JIUJIANG",
+    "year": 2024
+  },
+  "4082735699": {
+    "city": null,
+    "country": "SWITZERLAND",
+    "startDate": "2023-04-17T00:00:00+00:00",
+    "tournament": "BELLINZONA",
+    "year": 2023
+  },
+  "4083034400": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-01-26T00:00:00+00:00",
+    "tournament": "MANACOR 2",
+    "year": 2021
+  },
+  "4084558356": {
+    "city": "LINZ",
+    "country": "AUSTRIA",
+    "startDate": "2026-04-07 16:35:17.197+00",
+    "tournament": "LINZ",
+    "year": 2026
+  },
+  "4085672518": {
+    "city": null,
+    "country": "JAPAN",
+    "startDate": "2023-09-04T00:00:00+00:00",
+    "tournament": "TOKYO 2",
+    "year": 2023
+  },
+  "4093431910": {
+    "city": "HUA HIN",
+    "country": "THAILAND",
+    "startDate": "2023-01-30T00:00:00+00:00",
+    "tournament": "HUA HIN",
+    "year": 2023
+  },
+  "4102691922": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-14T00:00:00+00:00",
+    "tournament": "ALDERSHOT",
+    "year": 2023
+  },
+  "4108015800": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-07-18T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2022
+  },
+  "4145108960": {
+    "city": "SAO PAULO",
+    "country": "BRAZIL",
+    "startDate": "2025-09-08T00:00:00+00:00",
+    "tournament": "SAO PAULO",
+    "year": 2025
+  },
+  "4153635151": {
+    "city": "MELBOURNE",
+    "country": "AUSTRALIA",
+    "startDate": "2026-01-19 03:45:00+00",
+    "tournament": "AUSTRALIAN OPEN",
+    "year": 2026
+  },
+  "4154148837": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2024-08-05T00:00:00+00:00",
+    "tournament": "LANDISVILLE",
+    "year": 2024
+  },
+  "4164437208": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-14T00:00:00+00:00",
+    "tournament": "ALDERSHOT",
+    "year": 2023
+  },
+  "4199252611": {
+    "city": null,
+    "country": "THAILAND",
+    "startDate": "2022-04-11T00:00:00+00:00",
+    "tournament": "CHIANG RAI 2",
+    "year": 2022
+  },
+  "4199802288": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2022-09-26T00:00:00+00:00",
+    "tournament": "TEMPLETON",
+    "year": 2022
+  },
+  "4214032664": {
+    "city": "AUCKLAND",
+    "country": "NEW ZEALAND",
+    "startDate": "2026-01-07 23:48:27.24+00",
+    "tournament": "AUCKLAND",
+    "year": 2026
+  },
+  "4217305717": {
+    "city": null,
+    "country": "PORTUGAL",
+    "startDate": "2023-07-10T00:00:00+00:00",
+    "tournament": "CORROIOS-SEIXAL",
+    "year": 2023
+  },
+  "4220743228": {
+    "city": "GUANGZHOU",
+    "country": "CHINA",
+    "startDate": "2025-10-20T00:00:00+00:00",
+    "tournament": "GUANGZHOU",
+    "year": 2025
+  },
+  "4222413745": {
+    "city": "MADRID",
+    "country": "SPAIN",
+    "startDate": "2026-04-24 10:42:17.783+00",
+    "tournament": "MADRID 1000",
+    "year": 2026
+  },
+  "4275572548": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2022-06-27T00:00:00+00:00",
+    "tournament": "PALMA DEL RIO",
+    "year": 2022
+  },
+  "4276037772": {
+    "city": "INDIAN WELLS",
+    "country": "CA, UNITED STATES",
+    "startDate": "2026-03-11 03:21:37.457+00",
+    "tournament": "INDIAN WELLS",
+    "year": 2026
+  },
+  "437775679": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-06-26T00:00:00+00:00",
+    "tournament": "PALMA DEL RIO",
+    "year": 2023
+  },
+  "450106941": {
+    "city": "MADRID",
+    "country": "SPAIN",
+    "startDate": "2025-04-22T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2025
+  },
+  "474142550": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-02-02T00:00:00+00:00",
+    "tournament": "MANACOR 3",
+    "year": 2021
+  },
+  "526026122": {
+    "city": "JINGSHAN",
+    "country": "CHINA",
+    "startDate": "2025-09-22T00:00:00+00:00",
+    "tournament": "JINGSHAN 125",
+    "year": 2025
+  },
+  "53607452": {
+    "city": "BIRMINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-06-02 09:14:56.08+00",
+    "tournament": "BIRMINGHAM 125",
+    "year": 2026
+  },
+  "544000910": {
+    "city": null,
+    "country": "GREAT BRITAIN",
+    "startDate": "2023-08-14T00:00:00+00:00",
+    "tournament": "ALDERSHOT",
+    "year": 2023
+  },
+  "562936154": {
+    "city": "NEW YORK",
+    "country": "NY, UNITED STATES",
+    "startDate": "2026-09-05 23:15:00+00",
+    "tournament": "US OPEN",
+    "year": 2026
+  },
+  "569613030": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2022-10-03T00:00:00+00:00",
+    "tournament": "RANCHO SANTA FE",
+    "year": 2022
+  },
+  "57607780": {
+    "city": "SINGAPORE",
+    "country": "SINGAPORE",
+    "startDate": "2025-01-27T00:00:00+00:00",
+    "tournament": "SINGAPORE",
+    "year": 2025
+  },
+  "583567575": {
+    "city": "NINGBO",
+    "country": null,
+    "startDate": "2026-10-19 11:28:14.113+00",
+    "tournament": "BNB Ningbo Open - Ningbo, CHN",
+    "year": 2026
+  },
+  "597650416": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2023-06-26T00:00:00+00:00",
+    "tournament": "PALMA DEL RIO",
+    "year": 2023
+  },
+  "605401894": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-21T00:00:00+00:00",
+    "tournament": "MACON",
+    "year": 2022
+  },
+  "60906992": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2023-03-21T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2023
+  },
+  "620246848": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2020-11-24T00:00:00+00:00",
+    "tournament": "LAS PALMAS DE GRAN CANARIA 2",
+    "year": 2020
+  },
+  "646394118": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-28T00:00:00+00:00",
+    "tournament": "JOUE-LES-TOURS",
+    "year": 2022
+  },
+  "650452851": {
+    "city": null,
+    "country": "AUSTRALIA",
+    "startDate": "2023-01-02T00:00:00+00:00",
+    "tournament": "CANBERRA",
+    "year": 2023
+  },
+  "66345250": {
+    "city": "JINGSHAN",
+    "country": "CHINA",
+    "startDate": "2025-09-22T00:00:00+00:00",
+    "tournament": "JINGSHAN 125",
+    "year": 2025
+  },
+  "664197700": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2024-03-18T00:00:00+00:00",
+    "tournament": "CROISSY-BEAUBOURG",
+    "year": 2024
+  },
+  "68179692": {
+    "city": "NEW YORK",
+    "country": "NY, UNITED STATES",
+    "startDate": "2025-08-24T00:00:00+00:00",
+    "tournament": "US OPEN",
+    "year": 2025
+  },
+  "683186205": {
+    "city": null,
+    "country": "UNITED STATES",
+    "startDate": "2022-10-03T00:00:00+00:00",
+    "tournament": "RANCHO SANTA FE",
+    "year": 2022
+  },
+  "683744604": {
+    "city": "OSAKA",
+    "country": "JAPAN",
+    "startDate": "2023-09-11T00:00:00+00:00",
+    "tournament": "OSAKA",
+    "year": 2023
+  },
+  "703570895": {
+    "city": "TORONTO",
+    "country": "CANADA",
+    "startDate": "2026-08-10 00:34:12.937+00",
+    "tournament": "TORONTO",
+    "year": 2026
+  },
+  "706178184": {
+    "city": null,
+    "country": "THAILAND",
+    "startDate": "2022-04-04T00:00:00+00:00",
+    "tournament": "CHIANG RAI",
+    "year": 2022
+  },
+  "743875635": {
+    "city": null,
+    "country": "BELGIUM",
+    "startDate": "2021-08-09T00:00:00+00:00",
+    "tournament": "KOKSIJDE",
+    "year": 2021
+  },
+  "745173695": {
+    "city": "NEW YORK",
+    "country": "NY, UNITED STATES",
+    "startDate": "2024-08-26T00:00:00+00:00",
+    "tournament": "US OPEN",
+    "year": 2024
+  },
+  "769473919": {
+    "city": "BERLIN",
+    "country": "GERMANY",
+    "startDate": "2026-06-19 16:07:31.833+00",
+    "tournament": "BERLIN",
+    "year": 2026
+  },
+  "796826640": {
+    "city": null,
+    "country": "CARY",
+    "startDate": "2024-08-12T00:00:00+00:00",
+    "tournament": "CARY",
+    "year": 2024
+  },
+  "79687883": {
+    "city": "SUZHOU",
+    "country": "CHINA",
+    "startDate": "2025-09-29T00:00:00+00:00",
+    "tournament": "SUZHOU 125",
+    "year": 2025
+  },
+  "799484252": {
+    "city": null,
+    "country": "EUROPE",
+    "startDate": "2023-06-05T00:00:00+00:00",
+    "tournament": "MADRID 2",
+    "year": 2023
+  },
+  "800682162": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2024-03-18T00:00:00+00:00",
+    "tournament": "CROISSY-BEAUBOURG",
+    "year": 2024
+  },
+  "802434503": {
+    "city": "SAO PAULO",
+    "country": "BRAZIL",
+    "startDate": "2025-09-08T00:00:00+00:00",
+    "tournament": "SAO PAULO",
+    "year": 2025
+  },
+  "825819184": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-21T00:00:00+00:00",
+    "tournament": "MACON",
+    "year": 2022
+  },
+  "826291558": {
+    "city": "MADRID",
+    "country": "SPAIN",
+    "startDate": "2023-04-25T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2023
+  },
+  "830261589": {
+    "city": "NEW YORK",
+    "country": "NY, UNITED STATES",
+    "startDate": "2024-08-26T00:00:00+00:00",
+    "tournament": "US OPEN",
+    "year": 2024
+  },
+  "859244181": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2025-09-01T00:00:00+00:00",
+    "tournament": "GUADALAJARA 125",
+    "year": 2025
+  },
+  "862081591": {
+    "city": "OEIRAS",
+    "country": "PORTUGAL",
+    "startDate": "2024-04-15T00:00:00+00:00",
+    "tournament": "OEIRAS 125",
+    "year": 2024
+  },
+  "867800694": {
+    "city": null,
+    "country": "FRANCE",
+    "startDate": "2022-02-21T00:00:00+00:00",
+    "tournament": "MACON",
+    "year": 2022
+  },
+  "87519089": {
+    "city": null,
+    "country": "JAPAN",
+    "startDate": "2023-09-04T00:00:00+00:00",
+    "tournament": "TOKYO 2",
+    "year": 2023
+  },
+  "893470368": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2024-07-15T00:00:00+00:00",
+    "tournament": "VITORIA-GASTEIZ",
+    "year": 2024
+  },
+  "898059074": {
+    "city": "MONASTIR",
+    "country": "TUNISIA",
+    "startDate": "2023-10-16T00:00:00+00:00",
+    "tournament": "MONASTIR",
+    "year": 2023
+  },
+  "904323745": {
+    "city": "AUCKLAND",
+    "country": "NEW ZEALAND",
+    "startDate": "2026-01-09 00:26:59.013+00",
+    "tournament": "AUCKLAND",
+    "year": 2026
+  },
+  "912843156": {
+    "city": "BERLIN",
+    "country": "GERMANY",
+    "startDate": "2026-06-20 14:42:54.023+00",
+    "tournament": "BERLIN",
+    "year": 2026
+  },
+  "917646962": {
+    "city": "MIAMI",
+    "country": "FL, UNITED STATES",
+    "startDate": "2025-03-18T00:00:00+00:00",
+    "tournament": "MIAMI",
+    "year": 2025
+  },
+  "93892811": {
+    "city": null,
+    "country": "SPAIN",
+    "startDate": "2021-05-18T00:00:00+00:00",
+    "tournament": "PLATJA D'ARO",
+    "year": 2021
+  },
+  "939137425": {
+    "city": "BIRMINGHAM",
+    "country": "GREAT BRITAIN",
+    "startDate": "2026-06-05 16:19:59.013+00",
+    "tournament": "BIRMINGHAM 125",
+    "year": 2026
+  },
+  "950820812": {
+    "city": "GUADALAJARA",
+    "country": "MEXICO",
+    "startDate": "2025-09-01T00:00:00+00:00",
+    "tournament": "GUADALAJARA 125",
+    "year": 2025
+  },
+  "957213462": {
+    "city": null,
+    "country": "THAILAND",
+    "startDate": "2022-04-04T00:00:00+00:00",
+    "tournament": "CHIANG RAI",
+    "year": 2022
+  },
+  "964726925": {
+    "city": "WASHINGTON DC",
+    "country": "DC, UNITED STATES",
+    "startDate": "2026-08-02 15:53:12.32+00",
+    "tournament": "WASHINGTON DC",
+    "year": 2026
+  },
+  "971133980": {
+    "city": "MADRID",
+    "country": "SPAIN",
+    "startDate": "2022-04-28T00:00:00+00:00",
+    "tournament": "MADRID",
+    "year": 2022
+  },
+  "975971266": {
+    "city": null,
+    "country": "AUSTRALIA",
+    "startDate": "2023-01-02T00:00:00+00:00",
+    "tournament": "CANBERRA",
+    "year": 2023
+  },
+  "LS013": {
+    "city": "SINGAPORE",
+    "country": null,
+    "startDate": "2026-09-24 10:19:40.097+00",
+    "tournament": "Singapore Tennis Open presented by BNP Paribas - Singapore, SGP",
+    "year": 2026
+  },
+  "W.SINGLES-----------.8FNL.000100--": {
+    "city": "Asian Games 2026",
+    "country": null,
+    "startDate": "2026-09-28 11:00:00+00",
+    "tournament": "Asian Games 2026",
+    "year": 2026
+  },
+  "W.SINGLES-----------.QFNL.000100--": {
+    "city": "Asian Games 2026",
+    "country": null,
+    "startDate": "2026-09-30 09:00:00+00",
+    "tournament": "Asian Games 2026",
+    "year": 2026
+  },
+  "W.SINGLES-----------.SFNL.000100--": {
+    "city": "Asian Games 2026",
+    "country": null,
+    "startDate": "2026-10-01 10:00:00+00",
+    "tournament": "Asian Games 2026",
+    "year": 2026
+  }
+}

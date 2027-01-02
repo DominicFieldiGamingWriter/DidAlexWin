@@ -190,9 +190,19 @@ test("never puts a TBA opponent into opening-match JSON-LD", () => {
   const jsonLd = asbClassic2027JsonLd(guide);
   const opening = jsonLd["@graph"].find(
     (node) => "name" in node && node.name === "Alexandra Eala – 2027 ASB Classic opening singles match"
-  ) as { name: string; competitor: Array<{ name?: string }>; startDate: string };
+  ) as {
+    name: string;
+    description: string;
+    competitor: Array<{ name?: string }>;
+    startDate: string;
+    location: { address: { addressLocality: string } };
+    organizer: { name: string };
+  };
   assert.equal(opening.name, "Alexandra Eala – 2027 ASB Classic opening singles match");
   assert.equal(opening.startDate, "2027-01-05T12:30:00+08:00");
+  assert.equal(opening.description, "Alexandra Eala v Qualifier, Round of 32, ASB Classic 2027 in Auckland.");
+  assert.equal(opening.location.address.addressLocality, "Auckland");
+  assert.equal(opening.organizer.name, "WTA");
   assert.equal(opening.competitor.length, 1);
   assert.equal(
     JSON.stringify(jsonLd).includes("TBA"),

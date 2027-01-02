@@ -10,7 +10,8 @@ import {
   applyAsbClassicDrawToFixture,
   applyAsbClassicOpeningTimeToFixture,
 } from "../../lib/next-match-time";
-import { graphJsonLd, pageMetadata, personJsonLd, sportsEventJsonLd } from "../../lib/seo";
+import { matchEventDescription, sportsEventJsonLd } from "../../lib/event-markup";
+import { graphJsonLd, pageMetadata, personJsonLd } from "../../lib/seo";
 import { absoluteUrl } from "../../lib/site";
 
 export const revalidate = 43200;
@@ -41,23 +42,36 @@ export default async function SchedulePage() {
   );
   const next = fixtures[0] ?? null;
   const asbClassicListed = fixtures.some((fixture) => fixture.tournament === "ASB Classic");
+  const nextEvent = next
+    ? sportsEventJsonLd({
+        name: `${next.tournament}${next.startDate?.match(/\b(20\d{2})\b/) ? ` ${next.startDate.match(/\b(20\d{2})\b/)?.[1]}` : ""}`,
+        description: matchEventDescription({
+          opponent: next.opponent,
+          round: next.round,
+          tournament: next.tournament,
+          year: next.startDate?.match(/\b(20\d{2})\b/)?.[1]
+            ? Number(next.startDate.match(/\b(20\d{2})\b/)?.[1])
+            : null,
+          locality: next.venue,
+        }),
+        startDate: next.matchStartIso ?? next.startDate,
+        endDate: next.endDate,
+        locationName: next.venue ?? "Auckland",
+        locality: next.venue ?? "Auckland",
+        country: next.tournament === "ASB Classic" ? "NZ" : null,
+        opponent: next.opponent,
+        completed: false,
+        url: absoluteUrl("/schedule"),
+      })
+    : null;
 
   return (
     <PageShell>
-      {next && (
+      {nextEvent && (
         <JsonLd
           data={graphJsonLd([
             personJsonLd(),
-            sportsEventJsonLd({
-              name: `${next.tournament}${next.startDate?.match(/\b(20\d{2})\b/) ? ` ${next.startDate.match(/\b(20\d{2})\b/)?.[1]}` : ""}`,
-              description: next.summary,
-              startDate: next.startDate,
-              endDate: next.endDate,
-              location: next.venue ?? "Auckland, New Zealand",
-              opponent: next.opponent,
-              completed: false,
-              url: absoluteUrl("/schedule"),
-            }),
+            nextEvent,
           ])}
         />
       )}
