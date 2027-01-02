@@ -4,7 +4,10 @@ import Link from "next/link";
 import { getEalaDashboardFromSupabase } from "../lib/supabase";
 import { getAsbClassic2027Guide } from "../lib/asb-classic-2027-feed";
 import { getIndexableMatches, getUpcomingFixtures } from "../lib/matches";
-import { applyAsbClassicOpeningTimeToNextMatch } from "../lib/next-match-time";
+import {
+  applyAsbClassicDrawToNextMatch,
+  applyAsbClassicOpeningTimeToNextMatch,
+} from "../lib/next-match-time";
 import { matchPageBySourceId } from "../lib/match-nav";
 import { resultText } from "../lib/result";
 import { homepageResultDescription, latestMatchTimestamp } from "../lib/result-meta";
@@ -247,9 +250,12 @@ export default async function Home() {
   const latest = data.latestMatch;
   const latestPage = matchPageBySourceId(matches, latest?.source_match_id) ?? matches[0] ?? null;
   const nextFixture = upcoming[0] ?? null;
-  const nextMatch = applyAsbClassicOpeningTimeToNextMatch(
-    data.nextMatch,
-    asbClassic.openingMatchTimeIso
+  const nextMatch = applyAsbClassicDrawToNextMatch(
+    applyAsbClassicOpeningTimeToNextMatch(
+      data.nextMatch,
+      asbClassic.openingMatchTimeIso
+    ),
+    asbClassic
   );
   const structuredData = graphJsonLd([
     websiteJsonLd(),
@@ -406,7 +412,12 @@ export default async function Home() {
 
       <aside className="guide-callout" aria-label="2027 ASB Classic guide">
         <p>
-          <strong>Alex Eala opens 2027 in Auckland.</strong> The No. 3 seed plays her first match at the ASB Classic on {asbClassic.openingMatchHomepageTime}.
+          <strong>Alex Eala opens 2027 in Auckland.</strong>{" "}
+          {asbClassic.opponentKnown && asbClassic.opponentName
+            ? `The draw was published on 2 January. The No. 3 seed plays ${asbClassic.opponentName} in the first round on ${asbClassic.openingMatchHomepageTime}.`
+            : asbClassic.opponentQualifier || asbClassic.drawPublished
+              ? `The draw was published on 2 January. The No. 3 seed plays a qualifier in the first round on ${asbClassic.openingMatchHomepageTime}. The opponent's name will be added once qualifying ends.`
+              : `The No. 3 seed plays her first match at the ASB Classic on ${asbClassic.openingMatchHomepageTime}.`}
         </p>
         <Link className="action-cta" href="/tournaments/asb-classic-2027">
           Read the Alex Eala ASB Classic 2027 guide

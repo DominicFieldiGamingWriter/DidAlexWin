@@ -58,8 +58,13 @@ export const ASB_CLASSIC_TOURNAMENT_ID = 1049;
 export const ASB_CLASSIC_YEAR = 2027;
 export const ASB_CLASSIC_PAGE_DATE = "2026-12-30";
 
+export const ASB_CLASSIC_2027_DRAW_PUBLISHED_AT = "2027-01-02T00:00:00.000Z";
+export const ASB_CLASSIC_2027_QUALIFIER_LABEL =
+  "Qualifier – name to be added once qualifying ends";
+
 export const ASB_CLASSIC_2027_FALLBACK = {
   opponentLabel: "TBA (draw on Saturday, 2 Jan 2027)",
+  qualifierOpponentLabel: ASB_CLASSIC_2027_QUALIFIER_LABEL,
   openingMatchTimeIso: "2027-01-05T12:30:00+08:00",
   openingMatchTimeLabel:
     "Tuesday, 5 January 2027, 12:30 PM Philippine time (UTC+8); 5:30 PM in Auckland",
@@ -80,7 +85,7 @@ export const ASB_CLASSIC_2027_FAQS = [
   {
     question: "When is Alex Eala's first match in 2027?",
     answer:
-      "Alex Eala's first match of 2027 is her opening singles match at the ASB Classic in Auckland on Tuesday, 5 January 2027. The women's tournament runs from 4 to 10 January 2027.",
+      "The draw was published on 2 January 2027. Alex Eala, the No. 3 seed, opens in the first round against a qualifier on Tuesday, 5 January 2027. The opponent's name will be added once qualifying ends. The women's tournament runs from 4 to 10 January 2027.",
   },
   {
     question: "What time does Alex Eala play in Philippine time?",
@@ -146,6 +151,8 @@ export type AsbClassic2027Guide = {
   opponentName: string | null;
   opponentLabel: string;
   opponentKnown: boolean;
+  opponentQualifier: boolean;
+  drawPublished: boolean;
   opponentSlug: string | null;
   openingMatchTimeIso: string;
   openingMatchTimeLabel: string;
@@ -158,14 +165,54 @@ export type AsbClassic2027Guide = {
   lastModified: string;
 };
 
+export function isQualifierOpponent(name: string | null | undefined) {
+  const value = name?.trim() ?? "";
+  return /^qualifiers?$/i.test(value);
+}
+
 export function isKnownOpponent(name: string | null | undefined) {
   const value = name?.trim() ?? "";
   if (!value) return false;
   const upper = value.toUpperCase();
   if (upper === "TBA" || upper === "OPPONENT" || upper === "BYE" || upper === "N/A") return false;
+  if (isQualifierOpponent(value)) return false;
   if (/^winner of\b/i.test(value)) return false;
   if (/^tba\b/i.test(value)) return false;
   return true;
+}
+
+export function isPostDrawOpponent(name: string | null | undefined) {
+  return isKnownOpponent(name) || isQualifierOpponent(name);
+}
+
+export function drawHasBeenPublished(now = Date.now()) {
+  return now >= Date.parse(ASB_CLASSIC_2027_DRAW_PUBLISHED_AT);
+}
+
+export function opponentFromDrawSlot(name: string | null | undefined, playerId?: number | null) {
+  const label = name?.trim() ?? "";
+  if (isQualifierOpponent(label)) return "Qualifier";
+  if ((playerId === null || playerId === undefined || playerId === 0) && !label) return "";
+  if (isKnownOpponent(label)) return label;
+  return "";
+}
+
+export function asbClassicOpenerRound(round: string | null | undefined, drawPublished: boolean) {
+  const value = (round ?? "").trim();
+  if (!drawPublished) return value || "TBA";
+  if (!value || value.toUpperCase() === "TBA") return "R32";
+  return value;
+}
+
+export function asbClassicOpenerOpponent(
+  opponent: string | null | undefined,
+  drawPublished: boolean
+) {
+  const value = opponent?.trim() ?? "";
+  if (isKnownOpponent(value) || isQualifierOpponent(value)) {
+    return isQualifierOpponent(value) ? "Qualifier" : value;
+  }
+  return drawPublished ? "Qualifier" : value || "TBA";
 }
 
 export function isAsbClassic2027Match(match: {
@@ -341,17 +388,26 @@ export function resolveAsbClassic2027Guide(input: {
   override?: typeof asbClassic2027Override;
   liveMatches: AsbClassicLiveMatch[];
   pages?: AsbClassicMatchPage[];
+  now?: number;
 }): AsbClassic2027Guide {
   const override = input.override ?? asbClassic2027Override;
   const pages = input.pages ?? [];
+  const now = input.now ?? Date.now();
   const opening = pickOpeningMatch(input.liveMatches);
   const liveOpponent = opening?.opponent && isKnownOpponent(opening.opponent) ? opening.opponent : null;
+  const liveQualifier = Boolean(opening?.opponent && isQualifierOpponent(opening.opponent));
   const overrideOpponent =
     override.opponentOverride && isKnownOpponent(override.opponentOverride)
       ? displayPersonName(override.opponentOverride)
       : null;
   const opponentName = overrideOpponent ?? liveOpponent;
   const opponentKnown = Boolean(opponentName);
+  const drawPublished =
+    opponentKnown ||
+    liveQualifier ||
+    Boolean(opening && normalizeRound(opening.round) !== "TBA") ||
+    drawHasBeenPublished(now);
+  const opponentQualifier = !opponentKnown && (liveQualifier || drawPublished);
 
   const liveTimeIso = opening?.startIso && hasClockTime(opening.startIso) ? opening.startIso : null;
   const overrideTimeIso = override.openingMatchTimeIso?.trim() || null;
@@ -413,8 +469,11 @@ export function resolveAsbClassic2027Guide(input: {
 
   return {
     opponentName,
-    opponentLabel: opponentName ?? ASB_CLASSIC_2027_FALLBACK.opponentLabel,
+    opponentLabel: opponentName
+      ?? (opponentQualifier ? ASB_CLASSIC_2027_FALLBACK.qualifierOpponentLabel : ASB_CLASSIC_2027_FALLBACK.opponentLabel),
     opponentKnown,
+    opponentQualifier,
+    drawPublished,
     opponentSlug: openingPageMatch ? findMatchSlug(pages, openingPageMatch) : null,
     openingMatchTimeIso,
     openingMatchTimeLabel,
@@ -422,8 +481,8 @@ export function resolveAsbClassic2027Guide(input: {
     openingMatchScheduleTime,
     usedFallbackTime: !liveTimeIso && !overrideTimeForced,
     feedHasOpenerWithoutTime: Boolean(opening && !opening.startIso),
-    drawSentence: opponentKnown
-      ? "The draw was held on Saturday, 2 January 2027."
+    drawSentence: drawPublished
+      ? "The draw was published on Saturday, 2 January 2027."
       : "The draw is on Saturday, 2 January 2027.",
     results,
     lastModified: latestMatchDate ?? ASB_CLASSIC_PAGE_DATE,
@@ -455,6 +514,26 @@ function faqJsonLd(faqs: Array<{ question: string; answer: string }>) {
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
   };
+}
+
+export function asbClassic2027Faqs(guide: AsbClassic2027Guide) {
+  return ASB_CLASSIC_2027_FAQS.map((item) => {
+    if (item.question !== "When is Alex Eala's first match in 2027?") return item;
+    if (guide.opponentKnown && guide.opponentName) {
+      return {
+        ...item,
+        answer: `The draw was published on 2 January 2027. Alex Eala, the No. 3 seed, opens in the first round against ${guide.opponentName} on Tuesday, 5 January 2027. The women's tournament runs from 4 to 10 January 2027.`,
+      };
+    }
+    if (guide.opponentQualifier || guide.drawPublished) {
+      return item;
+    }
+    return {
+      ...item,
+      answer:
+        "Alex Eala's first match of 2027 is her opening singles match at the ASB Classic in Auckland on Tuesday, 5 January 2027. The women's tournament runs from 4 to 10 January 2027.",
+    };
+  });
 }
 
 export function asbClassic2027JsonLd(guide: AsbClassic2027Guide) {
@@ -512,7 +591,7 @@ export function asbClassic2027JsonLd(guide: AsbClassic2027Guide) {
         superEvent: { "@id": tournamentId },
       },
       {
-        ...faqJsonLd([...ASB_CLASSIC_2027_FAQS]),
+        ...faqJsonLd([...asbClassic2027Faqs(guide)]),
         "@id": `${ASB_CLASSIC_2027_URL}#faq`,
       },
       breadcrumbJsonLd([
@@ -528,7 +607,7 @@ export function asbClassic2027Metadata() {
   return {
     title: "Alex Eala ASB Classic 2027 Schedule | Did Alex Win?",
     description:
-      "Alex Eala is the No. 3 seed at the 2027 ASB Classic. Her first match is 5 January at 12:30 PM Philippine time. See where to watch in the Philippines.",
+      "Alex Eala is the No. 3 seed at the 2027 ASB Classic. The draw was published on 2 January. She opens against a qualifier on 5 January at 12:30 PM Philippine time.",
     path: ASB_CLASSIC_2027_PATH,
   };
 }

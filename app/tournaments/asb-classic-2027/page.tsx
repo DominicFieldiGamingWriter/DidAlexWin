@@ -5,7 +5,7 @@ import JsonLd from "../../components/json-ld";
 import PageShell from "../../components/page-shell";
 import SiteFooter from "../../components/site-footer";
 import {
-  ASB_CLASSIC_2027_FAQS,
+  asbClassic2027Faqs,
   asbClassic2027JsonLd,
   asbClassic2027Metadata,
 } from "../../../lib/asb-classic-2027";
@@ -138,7 +138,7 @@ export default async function AsbClassic2027Page() {
                 </tr>
                 <tr>
                   <th scope="row">Philippine TV and live stream</th>
-                  <td>To confirm closer to draw day</td>
+                  <td>Not yet confirmed</td>
                 </tr>
               </tbody>
             </table>
@@ -183,13 +183,18 @@ export default async function AsbClassic2027Page() {
           <p>
             Alex is seeded behind defending champion Elina Svitolina (No. 1) and Iva Jovic (No. 2). ASB
             Classic organisers set her opening time in advance so that her fans could plan ahead.{" "}
-            {guide.opponentKnown ? (
-              <strong>The draw was held on Saturday, 2 January 2027.</strong>
+            {guide.drawPublished ? (
+              <strong>The draw was published on Saturday, 2 January 2027.</strong>
             ) : (
               <>
                 The draw is on <strong>Saturday, 2 January 2027</strong>.
               </>
             )}{" "}
+            {guide.opponentKnown && guide.opponentName
+              ? `Alex opens in the first round against ${guide.opponentName}. `
+              : guide.opponentQualifier
+                ? "Alex, the No. 3 seed, opens in the first round against a qualifier. The opponent's name will be added once qualifying ends. "
+                : ""}
             Follow her opponent and subsequent matches on the Alex Eala schedule page.
           </p>
           <Link className="action-cta" href="/schedule">
@@ -202,8 +207,7 @@ export default async function AsbClassic2027Page() {
           <h2 className="section-title">Where to watch Alex Eala in the Philippines</h2>
           <p>
             <strong>
-              Philippine TV and streaming for the 2027 ASB Classic: to confirm closer to draw day (2
-              January).
+              Philippine TV and streaming for the 2027 ASB Classic are not yet confirmed.
             </strong>
           </p>
           <p>
@@ -357,7 +361,7 @@ export default async function AsbClassic2027Page() {
 
         <section className="section-card faq-list">
           <h2 className="section-title">Alex Eala ASB Classic 2027 FAQ</h2>
-          {ASB_CLASSIC_2027_FAQS.map((item) => (
+          {asbClassic2027Faqs(guide).map((item) => (
             <article className="faq-item" key={item.question}>
               <h3>{item.question}</h3>
               <p>{item.answer}</p>

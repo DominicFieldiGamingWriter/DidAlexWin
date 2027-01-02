@@ -6,7 +6,10 @@ import PageShell from "../components/page-shell";
 import SiteFooter from "../components/site-footer";
 import { getAsbClassic2027Guide } from "../../lib/asb-classic-2027-feed";
 import { getUpcomingFixtures } from "../../lib/matches";
-import { applyAsbClassicOpeningTimeToFixture } from "../../lib/next-match-time";
+import {
+  applyAsbClassicDrawToFixture,
+  applyAsbClassicOpeningTimeToFixture,
+} from "../../lib/next-match-time";
 import { graphJsonLd, pageMetadata, personJsonLd, sportsEventJsonLd } from "../../lib/seo";
 import { absoluteUrl } from "../../lib/site";
 
@@ -31,7 +34,10 @@ export default async function SchedulePage() {
     getAsbClassic2027Guide(),
   ]);
   const fixtures = upcoming.map((fixture) =>
-    applyAsbClassicOpeningTimeToFixture(fixture, asbClassic.openingMatchTimeIso)
+    applyAsbClassicDrawToFixture(
+      applyAsbClassicOpeningTimeToFixture(fixture, asbClassic.openingMatchTimeIso),
+      asbClassic
+    )
   );
   const next = fixtures[0] ?? null;
   const asbClassicListed = fixtures.some((fixture) => fixture.tournament === "ASB Classic");
@@ -105,7 +111,11 @@ export default async function SchedulePage() {
 
       {next?.tournament === "ASB Classic" && (
         <p className="inner-lead schedule-note">
-          The ASB Classic in Auckland runs from 4 to 10 January 2027. Alex Eala&apos;s first-round opponent will be listed here after the draw is published.
+          {asbClassic.opponentKnown && asbClassic.opponentName
+            ? `The ASB Classic in Auckland runs from 4 to 10 January 2027. The draw was published on 2 January. Alex Eala plays ${asbClassic.opponentName} in the first round.`
+            : asbClassic.opponentQualifier || asbClassic.drawPublished
+              ? "The ASB Classic in Auckland runs from 4 to 10 January 2027. The draw was published on 2 January. Alex Eala plays a qualifier in the first round. The opponent's name will be added once qualifying ends."
+              : "The ASB Classic in Auckland runs from 4 to 10 January 2027. Alex Eala's first-round opponent will be listed here after the draw is published."}
         </p>
       )}
       <SiteFooter />

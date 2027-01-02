@@ -4,8 +4,11 @@ import {
   hasClockTime,
   isAsbClassic2027Match,
   isKnownOpponent,
+  isPostDrawOpponent,
+  isQualifierOpponent,
   mergeAsbClassicMatches,
   normalizeRound,
+  opponentFromDrawSlot,
   resolveAsbClassic2027Guide,
   type AsbClassic2027Guide,
   type AsbClassicLiveMatch,
@@ -54,7 +57,7 @@ function canonicalDateIso(match: CanonicalMatch) {
 function fromCanonical(match: CanonicalMatch): AsbClassicLiveMatch {
   const opponent = canonicalOpponent(match);
   return {
-    opponent: isKnownOpponent(opponent) ? opponent : null,
+    opponent: isPostDrawOpponent(opponent) ? (isQualifierOpponent(opponent) ? "Qualifier" : opponent) : null,
     round: normalizeRound(match.round_name),
     startIso: canonicalStartIso(match),
     dateIso: canonicalDateIso(match),
@@ -112,7 +115,7 @@ function fromWtaMatch(match: Row): AsbClassicLiveMatch | null {
   const start = text(match.MatchTimeStamp);
   const opponent = wtaOpponent(match);
   return {
-    opponent: isKnownOpponent(opponent) ? opponent : null,
+    opponent: isPostDrawOpponent(opponent) ? (isQualifierOpponent(opponent) ? "Qualifier" : opponent) : null,
     round: normalizeRound(text(match.RoundID) || text(match.RoundDesc)),
     startIso: hasClockTime(start) ? start : null,
     dateIso: start || text(match.MatchDate) || null,
@@ -195,12 +198,10 @@ function drawRoundName(roundId: number) {
 
 function findDrawOpponent(current: Row) {
   const players = drawMatchPlayers(current);
-  const direct = players.find((pt) => {
-    const id = drawPlayerId(pt);
-    return id !== null && id !== 0 && id !== PLAYER.id && !/^bye$|^n\/a$/i.test(drawPlayerName(pt));
-  });
-  if (direct) return displayPersonName(drawPlayerName(direct));
-  return "";
+  const direct = players.find((pt) => drawPlayerId(pt) !== PLAYER.id);
+  if (!direct) return "";
+  const opponent = opponentFromDrawSlot(drawPlayerName(direct), drawPlayerId(direct));
+  return opponent && isKnownOpponent(opponent) ? displayPersonName(opponent) : opponent;
 }
 
 function fromWtaDraw(payload: unknown): AsbClassicLiveMatch[] {
@@ -215,7 +216,7 @@ function fromWtaDraw(payload: unknown): AsbClassicLiveMatch[] {
       const start = text(item.match.MatchTimeStamp);
       const finished = num(item.match.finished) === 1 || text(item.match.mState).toUpperCase() === "F";
       matches.push({
-        opponent: isKnownOpponent(opponent) ? opponent : null,
+        opponent: isPostDrawOpponent(opponent) ? opponent : null,
         round: drawRoundName(item.roundId),
         startIso: hasClockTime(start) ? start : null,
         dateIso: start || null,

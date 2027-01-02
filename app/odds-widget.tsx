@@ -20,7 +20,7 @@ function displayPersonName(value: string) {
 export default function OddsWidget({ nextMatch }: Props) {
   const [odds, setOdds] = useState<UpcomingOdds | null>(null);
   useEffect(() => {
-    if (!nextMatch?.opponent || nextMatch.opponent === "TBA") { setOdds(null); return; }
+    if (!nextMatch?.opponent || nextMatch.opponent === "TBA" || /^qualifiers?$/i.test(nextMatch.opponent)) { setOdds(null); return; }
     const params = new URLSearchParams({ tournament: nextMatch.tournament, opponent: nextMatch.opponent });
     if (nextMatch.matchTime) params.set("matchTime", nextMatch.matchTime);
     const controller = new AbortController();

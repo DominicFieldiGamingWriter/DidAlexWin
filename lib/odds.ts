@@ -122,7 +122,7 @@ async function getJson<T>(url: string, revalidateSeconds: number): Promise<T | n
 
 export async function getUpcomingMatchWinnerOdds(nextMatch: NextMatch): Promise<UpcomingOdds | null> {
   const apiKey = process.env.THE_ODDS_API_KEY;
-  if (!apiKey || !nextMatch?.opponent || nextMatch.opponent === "TBA") return null;
+  if (!apiKey || !nextMatch?.opponent || nextMatch.opponent === "TBA" || /^qualifiers?$/i.test(nextMatch.opponent)) return null;
 
   const tournamentKey = await resolveSportKey(nextMatch.tournament, apiKey);
   if (!tournamentKey) return null;
