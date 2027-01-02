@@ -59,6 +59,13 @@ function isOpenerRound(round: string | null | undefined) {
   const value = String(round ?? "").trim().toUpperCase();
   return !value || value === "TBA" || value === "R32" || value === "1";
 }
+function isQualifierOpponent(name: unknown) {
+  return /^qualifiers?$/i.test(String(name ?? "").trim());
+}
+function isUnnamedOpponent(name: unknown) {
+  const value = String(name ?? "").trim();
+  return !value || value.toUpperCase() === "TBA" || isQualifierOpponent(value);
+}
 function isAsbClassic2027(match: { tournament:string; tournamentStart:string|null }) {
   const name = match.tournament.toLowerCase();
   const year = isoTimestamp(match.tournamentStart)?.slice(0,4) ?? "";
@@ -75,11 +82,23 @@ function withIsoTournamentDates(match: NextMatchCandidate): NextMatchCandidate {
 }
 function seedAsbClassic2027Opener(match: NextMatchCandidate): NextMatchCandidate {
   const normalized = withIsoTournamentDates(match);
-  if (!isAsbClassic2027(normalized) || normalized.matchStart || !isOpenerRound(normalized.roundName)) return normalized;
+  if (!isAsbClassic2027(normalized) || !isOpenerRound(normalized.roundName)) return normalized;
+  const drawPublished = Date.now() >= Date.parse("2027-01-02T00:00:00.000Z");
+  const opponent = isQualifierOpponent(normalized.opponent)
+    ? "Qualifier"
+    : (!normalized.opponent || normalized.opponent.toUpperCase() === "TBA") && drawPublished
+      ? "Qualifier"
+      : (normalized.opponent || "TBA");
+  const roundName = (!normalized.roundName || normalized.roundName.toUpperCase() === "TBA") && drawPublished
+    ? "R32"
+    : (normalized.roundName || "TBA");
+  if (normalized.matchStart) {
+    return { ...normalized, roundName, opponent };
+  }
   return {
     ...normalized,
-    roundName: normalized.roundName || "TBA",
-    opponent: normalized.opponent || "TBA",
+    roundName,
+    opponent,
     matchDate: normalized.matchDate || "2027-01-05",
     matchStart: ASB_CLASSIC_2027_OPENING_ISO,
     surface: normalized.surface || "Hard",
@@ -1005,8 +1024,9 @@ async function discoverWtaMatchFeedCandidate(tournament: Row): Promise<NextMatch
 
     const opponentFirst = text(ealaOnA ? match.PlayerNameFirstB : match.PlayerNameFirstA);
     const opponentLast = text(ealaOnA ? match.PlayerNameLastB : match.PlayerNameLastA);
-    const opponentName = [opponentFirst, opponentLast].filter(Boolean).join(" ").trim() ||
+    const rawOpponent = [opponentFirst, opponentLast].filter(Boolean).join(" ").trim() ||
       text(ealaOnA ? match.PlayerNameB : match.PlayerNameA) || "TBA";
+    const opponentName = isQualifierOpponent(rawOpponent) ? "Qualifier" : rawOpponent;
 
     return {
       source: "wta:match_feed",
@@ -1704,7 +1724,7 @@ async function sync(force=false){
           opponent:String(retained.opponent??"TBA"),
           matchDate:isoTimestamp(retained.match_date)?.slice(0,10) ?? null,
           matchStart:isoTimestamp(retained.match_start),
-          confidence:retained.opponent && String(retained.opponent).toUpperCase()!=="TBA"?"match":"event",
+          confidence:retained.opponent && !isUnnamedOpponent(retained.opponent)?"match":"event",
           tournamentStart:isoTimestamp(retained.tournament_start),
           tournamentEnd:isoTimestamp(retained.tournament_end),
           surface:retained.surface?String(retained.surface):null,
@@ -1732,7 +1752,7 @@ async function sync(force=false){
         String(selectedNextMatch.sourceEventId ?? [selectedNextMatch.tournament,selectedNextMatch.roundName,selectedNextMatch.opponent].join("|"));
       const nextKey = ["next",nextSource,selectedNextMatch.tournament,selectedNextMatch.roundName,selectedNextMatch.opponent,nextDate || selectedNextMatch.tournamentStart || ""].join("|");
       const nextState = nextTime || nextDate ? "scheduled" :
-        selectedNextMatch.opponent.trim().toUpperCase() !== "TBA" ? "confirmed" : "event_only";
+        !isUnnamedOpponent(selectedNextMatch.opponent) ? "confirmed" : "event_only";
       const nextRaw = {
         ...selectedNextMatch.rawJson,
         canonical_role:"next_fixture",
@@ -1861,6 +1881,14 @@ function drawLinePositions(event: Row) {
 
 function findDrawOpponent(event: Row, current: Row, currentRoundId: number) {
   const players = drawMatchPlayers(current);
+  const other = players.find(pt => drawPlayerId(pt) !== EALA_ID);
+  if (other) {
+    const name = drawPlayerName(other);
+    if (isQualifierOpponent(name)) return "Qualifier";
+    const id = drawPlayerId(other);
+    if (id !== null && id !== 0 && name && !/^bye$|^n\/a$/i.test(name)) return name;
+    if (name && !/^bye$|^n\/a$/i.test(name) && !isQualifierOpponent(name)) return name;
+  }
   const direct = players.find(pt => {
     const id = drawPlayerId(pt);
     return id !== null && id !== 0 && id !== EALA_ID && !/^bye$|^n\/a$/i.test(drawPlayerName(pt));
@@ -1940,7 +1968,9 @@ async function discoverWtaTournamentCandidate():Promise<NextMatchCandidate|null>
           if (t.groupId === null || t.year === null) continue;
           try {
             const feedCandidate = await discoverWtaMatchFeedCandidate(t as Row);
-            if (feedCandidate) return feedCandidate;
+            if (feedCandidate && (!isUnnamedOpponent(feedCandidate.opponent) || isQualifierOpponent(feedCandidate.opponent))) {
+              return feedCandidate;
+            }
           } catch (error) {
             console.error("WTA upcoming match-feed lookup failed:",t.groupId,t.year,error);
           }

@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { ASB_CLASSIC_2027_FALLBACK } from "./asb-classic-2027.ts";
 import {
+  applyAsbClassicDrawToFixture,
+  applyAsbClassicDrawToNextMatch,
   applyAsbClassicOpeningTimeToFixture,
   applyAsbClassicOpeningTimeToNextMatch,
   formatNextMatchDate,
@@ -102,6 +104,50 @@ test("does not apply the opener time to a later ASB round", () => {
   assert.equal(nextMatch?.matchStartIso, null);
   assert.equal(nextMatch?.matchTime, null);
   assert.equal(nextMatch?.date, "4 Jan – 10 Jan 2027");
+});
+
+test("shows Qualifier and the first round after the ASB draw is published", () => {
+  const nextMatch = applyAsbClassicDrawToNextMatch(tbaNextMatch, {
+    opponentName: null,
+    opponentQualifier: true,
+    drawPublished: true,
+  });
+  const fixture = applyAsbClassicDrawToFixture(
+    {
+      tournament: "ASB Classic",
+      round: "TBA",
+      opponent: "TBA",
+      dateLabel: "Tue 5 Jan 2027",
+      matchStartIso: OPENING_ISO,
+      summary: "",
+    },
+    {
+      opponentName: null,
+      opponentQualifier: true,
+      drawPublished: true,
+    }
+  );
+
+  assert.equal(nextMatch?.opponent, "Qualifier");
+  assert.equal(nextMatch?.round, "R32");
+  assert.equal(fixture.opponent, "Qualifier");
+  assert.equal(fixture.round, "Round of 32");
+  assert.match(fixture.summary ?? "", /against a qualifier/);
+  assert.match(fixture.summary ?? "", /once qualifying ends/);
+});
+
+test("replaces the Qualifier card with a named opponent", () => {
+  const nextMatch = applyAsbClassicDrawToNextMatch(
+    { ...tbaNextMatch, opponent: "Qualifier", round: "R32" },
+    {
+      opponentName: "Donna Vekic",
+      opponentQualifier: false,
+      drawPublished: true,
+    }
+  );
+
+  assert.equal(nextMatch?.opponent, "Donna Vekic");
+  assert.equal(nextMatch?.round, "R32");
 });
 
 test("lets a live schedule clock time replace the manual override", () => {

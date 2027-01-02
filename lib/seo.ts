@@ -110,7 +110,7 @@ export function sportsEventJsonLd(input: {
       : undefined,
     competitor: [
       { "@id": absoluteUrl("/about#alexandra-eala") },
-      ...(input.opponent && input.opponent !== "TBA"
+      ...(input.opponent && input.opponent !== "TBA" && !/^qualifiers?$/i.test(input.opponent)
         ? [{ "@type": "Person", name: input.opponent }]
         : []),
     ],

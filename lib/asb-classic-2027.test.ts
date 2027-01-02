@@ -7,14 +7,28 @@ import {
   asbClassic2027Override,
   isAsbClassic2027Match,
   isKnownOpponent,
+  isQualifierOpponent,
+  opponentFromDrawSlot,
   resolveAsbClassic2027Guide,
 } from "./asb-classic-2027.ts";
+
+const PRE_DRAW_NOW = Date.parse("2027-01-01T12:00:00.000Z");
+const POST_DRAW_NOW = Date.parse("2027-01-02T04:40:00.000Z");
 
 test("treats TBA and unknown draw placeholders as unknown opponents", () => {
   assert.equal(isKnownOpponent("TBA"), false);
   assert.equal(isKnownOpponent("TBA (draw on Saturday, 2 Jan 2027)"), false);
   assert.equal(isKnownOpponent("Winner of A / B"), false);
+  assert.equal(isKnownOpponent("Qualifier"), false);
+  assert.equal(isQualifierOpponent("Qualifier"), true);
   assert.equal(isKnownOpponent("Donna Vekic"), true);
+});
+
+test("treats a Qualifier slot with no player id as a post-draw opponent", () => {
+  assert.equal(opponentFromDrawSlot("Qualifier", null), "Qualifier");
+  assert.equal(opponentFromDrawSlot("Qualifier", 0), "Qualifier");
+  assert.equal(opponentFromDrawSlot("", null), "");
+  assert.equal(opponentFromDrawSlot("Donna Vekic", 123), "Donna Vekic");
 });
 
 test("identifies 2027 Auckland archive rows even when tournament_id is missing", () => {
@@ -38,6 +52,7 @@ test("identifies 2027 Auckland archive rows even when tournament_id is missing",
 
 test("uses organiser fallbacks until the draw or a manual override is available", () => {
   const guide = resolveAsbClassic2027Guide({
+    now: PRE_DRAW_NOW,
     liveMatches: [
       {
         opponent: null,
@@ -78,7 +93,56 @@ test("lets a manual opponent override beat the live feed", () => {
   });
 
   assert.equal(guide.opponentName, "Iva Jovic");
-  assert.equal(guide.drawSentence, "The draw was held on Saturday, 2 January 2027.");
+  assert.equal(guide.drawSentence, "The draw was published on Saturday, 2 January 2027.");
+});
+
+test("treats Qualifier as a published draw and keeps the opening time", () => {
+  const guide = resolveAsbClassic2027Guide({
+    now: POST_DRAW_NOW,
+    liveMatches: [
+      {
+        opponent: "Qualifier",
+        round: "R32",
+        startIso: "2027-01-05T04:30:00.000Z",
+        dateIso: "2027-01-05T04:30:00.000Z",
+        completed: false,
+        won: null,
+        score: null,
+        sourceMatchId: "LS027",
+      },
+    ],
+  });
+
+  assert.equal(guide.opponentKnown, false);
+  assert.equal(guide.opponentQualifier, true);
+  assert.equal(guide.drawPublished, true);
+  assert.equal(guide.opponentLabel, ASB_CLASSIC_2027_FALLBACK.qualifierOpponentLabel);
+  assert.equal(guide.drawSentence, "The draw was published on Saturday, 2 January 2027.");
+  assert.equal(guide.openingMatchTimeIso, "2027-01-05T04:30:00.000Z");
+});
+
+test("replaces Qualifier with a named player once the WTA feed has the opponent", () => {
+  const guide = resolveAsbClassic2027Guide({
+    now: POST_DRAW_NOW,
+    liveMatches: [
+      {
+        opponent: "Donna Vekic",
+        round: "R32",
+        startIso: "2027-01-05T04:30:00.000Z",
+        dateIso: "2027-01-05T04:30:00.000Z",
+        completed: false,
+        won: null,
+        score: null,
+        sourceMatchId: "LS027",
+      },
+    ],
+  });
+
+  assert.equal(guide.opponentKnown, true);
+  assert.equal(guide.opponentQualifier, false);
+  assert.equal(guide.opponentName, "Donna Vekic");
+  assert.equal(guide.opponentLabel, "Donna Vekic");
+  assert.equal(guide.drawSentence, "The draw was published on Saturday, 2 January 2027.");
 });
 
 test("updates opponent, draw tense, JSON-LD and results from the live feed", () => {
@@ -108,7 +172,7 @@ test("updates opponent, draw tense, JSON-LD and results from the live feed", () 
 
   assert.equal(guide.opponentName, "Donna Vekic");
   assert.equal(guide.opponentSlug, "2027-01-05-asb-classic-round-of-32-donna-vekic-ls027");
-  assert.equal(guide.drawSentence, "The draw was held on Saturday, 2 January 2027.");
+  assert.equal(guide.drawSentence, "The draw was published on Saturday, 2 January 2027.");
   assert.equal(guide.results.length, 1);
   assert.equal(guide.results[0]?.round, "Round of 32");
   assert.equal(guide.lastModified, "2027-01-05T04:30:00.000Z");
@@ -122,7 +186,7 @@ test("updates opponent, draw tense, JSON-LD and results from the live feed", () 
 });
 
 test("never puts a TBA opponent into opening-match JSON-LD", () => {
-  const guide = resolveAsbClassic2027Guide({ liveMatches: [] });
+  const guide = resolveAsbClassic2027Guide({ liveMatches: [], now: PRE_DRAW_NOW });
   const jsonLd = asbClassic2027JsonLd(guide);
   const opening = jsonLd["@graph"].find(
     (node) => "name" in node && node.name === "Alexandra Eala – 2027 ASB Classic opening singles match"
@@ -137,7 +201,7 @@ test("never puts a TBA opponent into opening-match JSON-LD", () => {
 });
 
 test("keeps FAQ copy identical for the page and FAQPage schema", () => {
-  const guide = resolveAsbClassic2027Guide({ liveMatches: [] });
+  const guide = resolveAsbClassic2027Guide({ liveMatches: [], now: POST_DRAW_NOW });
   const jsonLd = asbClassic2027JsonLd(guide);
   const faq = jsonLd["@graph"].find((node) => node["@type"] === "FAQPage") as {
     mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;

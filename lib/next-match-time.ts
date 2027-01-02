@@ -11,8 +11,16 @@ export type NextMatchTimeFields = {
 export type UpcomingFixtureTimeFields = {
   tournament: string;
   round: string;
+  opponent?: string;
   dateLabel: string;
   matchStartIso: string | null;
+  summary?: string;
+};
+
+export type AsbClassicDrawFields = {
+  opponentName: string | null;
+  opponentQualifier: boolean;
+  drawPublished: boolean;
 };
 
 function hasClockTime(iso: string | null | undefined) {
@@ -91,6 +99,62 @@ export function applyAsbClassicOpeningTimeToNextMatch<T extends NextMatchTimeFie
     matchStartIso: iso,
     matchTime: formatNextMatchUtcTime(iso),
     matchTimePhilippines: formatNextMatchPhilippinesTime(iso),
+  };
+}
+
+function asbDrawOpponent(guide: AsbClassicDrawFields) {
+  if (guide.opponentName?.trim()) return guide.opponentName.trim();
+  if (guide.opponentQualifier || guide.drawPublished) return "Qualifier";
+  return null;
+}
+
+export function asbClassicFixtureSummary(input: {
+  tournament: string;
+  opponent: string;
+  dateLabel: string;
+}) {
+  if (input.opponent === "Qualifier") {
+    return `The draw was published on 2 January. Alexandra Eala, the No. 3 seed, opens the ${input.tournament} in the first round against a qualifier${input.dateLabel !== "TBA" ? ` on ${input.dateLabel}` : ""}. The opponent's name will be added once qualifying ends.`;
+  }
+  if (!input.opponent || input.opponent === "TBA") {
+    return `Alexandra Eala is scheduled to play the ${input.tournament}${input.dateLabel !== "TBA" ? ` (${input.dateLabel})` : ""}. Her opponent will be added when the draw is published.`;
+  }
+  return `Alexandra Eala is scheduled to play ${input.opponent} at the ${input.tournament}${input.dateLabel !== "TBA" ? ` on ${input.dateLabel}` : ""}.`;
+}
+
+export function applyAsbClassicDrawToNextMatch<T extends NextMatchTimeFields & { opponent: string }>(
+  nextMatch: T | null,
+  guide: AsbClassicDrawFields
+): T | null {
+  if (!nextMatch) return null;
+  if (!isAsbClassicTournament(nextMatch.tournament)) return nextMatch;
+  if (!isAsbClassicOpener(nextMatch.round) && nextMatch.round !== "Round of 32") return nextMatch;
+  const opponent = asbDrawOpponent(guide);
+  if (!opponent && !guide.drawPublished) return nextMatch;
+  return {
+    ...nextMatch,
+    opponent: opponent ?? nextMatch.opponent,
+    round: !nextMatch.round || nextMatch.round === "TBA" ? "R32" : nextMatch.round,
+  };
+}
+
+export function applyAsbClassicDrawToFixture<T extends UpcomingFixtureTimeFields>(
+  fixture: T,
+  guide: AsbClassicDrawFields
+): T {
+  if (!isAsbClassicTournament(fixture.tournament)) return fixture;
+  if (!isAsbClassicOpener(fixture.round) && fixture.round !== "Round of 32") return fixture;
+  const opponent = asbDrawOpponent(guide) ?? fixture.opponent ?? "TBA";
+  const round = !fixture.round || fixture.round === "TBA" ? (guide.drawPublished ? "Round of 32" : fixture.round) : fixture.round;
+  return {
+    ...fixture,
+    opponent,
+    round,
+    summary: asbClassicFixtureSummary({
+      tournament: fixture.tournament,
+      opponent,
+      dateLabel: fixture.dateLabel,
+    }),
   };
 }
 

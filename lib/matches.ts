@@ -10,7 +10,13 @@ import {
   slugify,
   titleCase,
 } from "./format";
-import { formatNextMatchDate } from "./next-match-time";
+import {
+  asbClassicOpenerOpponent,
+  asbClassicOpenerRound,
+  drawHasBeenPublished,
+  isAsbClassic2027Match,
+} from "./asb-classic-2027";
+import { asbClassicFixtureSummary, formatNextMatchDate } from "./next-match-time";
 import { isExcludedMatchSlug, isOfficialMatch } from "./official-matches";
 import { getAllCanonicalMatches, getCanonicalMatches, type CanonicalMatch } from "./supabase";
 
@@ -186,17 +192,23 @@ export async function getUpcomingFixtures(): Promise<UpcomingFixture[]> {
   return source.map((match) => {
     const tournament = formatTournament(match.tournament_name) || "Upcoming tournament";
     const opponentRaw = opponentName(match);
-    const opponent = !opponentRaw || opponentRaw.toUpperCase() === "TBA" ? "TBA" : opponentRaw;
-    const round = match.round_name && match.round_name !== "TBA" ? roundText(match.round_name) : "TBA";
+    const asbOpener =
+      isAsbClassic2027Match(match) &&
+      (!match.round_name || ["TBA", "R32", "1"].includes(match.round_name.trim().toUpperCase()));
+    const drawPublished = asbOpener && drawHasBeenPublished();
+    const opponent = asbOpener
+      ? asbClassicOpenerOpponent(opponentRaw, drawPublished)
+      : !opponentRaw || opponentRaw.toUpperCase() === "TBA"
+        ? "TBA"
+        : opponentRaw;
+    const roundCode = asbOpener ? asbClassicOpenerRound(match.round_name, drawPublished) : match.round_name;
+    const round = roundCode && roundCode !== "TBA" ? roundText(roundCode) : "TBA";
     const matchIso = matchDateIso(match);
     const dateLabel = matchIso
       ? formatNextMatchDate(matchIso)
       : formatDateRange(match.tournament_start, match.tournament_end) || "TBA";
     const venue = match.venue ? titleCase(match.venue) : tournament === "ASB Classic" ? "Auckland" : null;
-    const summary =
-      opponent === "TBA"
-        ? `Alexandra Eala is scheduled to play the ${tournament}${dateLabel !== "TBA" ? ` (${dateLabel})` : ""}. Her opponent will be added when the draw is published.`
-        : `Alexandra Eala is scheduled to play ${opponent} at the ${tournament}${dateLabel !== "TBA" ? ` on ${dateLabel}` : ""}.`;
+    const summary = asbClassicFixtureSummary({ tournament, opponent, dateLabel });
     return {
       tournament,
       round,
